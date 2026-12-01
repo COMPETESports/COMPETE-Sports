@@ -169,6 +169,20 @@ export async function mergeVenues(
     where w.id = ${winnerId} and l.id = ${loserId}
       and w.latitude is null and l.latitude is not null`;
 
+  // Organizer links move too (30 Nov). organizer_venues cascades on
+  // delete, so without this every organizer who used the loser silently
+  // lost the venue from their profile. A stated link and a home flag
+  // survive the move; where both records were linked, the stronger wins.
+  await sql`
+    insert into organizer_venues (organizer_id, venue_id, is_home, source, note)
+    select organizer_id, ${winnerId}, is_home, source, note
+      from organizer_venues where venue_id = ${loserId}
+    on conflict (organizer_id, venue_id) do update set
+      is_home = organizer_venues.is_home or excluded.is_home,
+      source  = case when 'stated' in (organizer_venues.source, excluded.source)
+                     then 'stated' else 'event' end,
+      note    = coalesce(organizer_venues.note, excluded.note)`;
+
   await sql`delete from venues where id = ${loserId}`;
 
   revalidatePath('/admin/venues');

@@ -9,6 +9,7 @@ import { isSignedIn } from './auth';
 import { geocode } from './geocode';
 import { currentAccount } from './accounts';
 import { sendMail } from './mailer';
+import { linkVenueFromEvent } from './organizer-venue-links';
 
 /**
  * The Phase 1 admin-managed event entry workflow: create, edit and
@@ -261,7 +262,10 @@ export async function reviewSubmission(
     return { ok: false, message: 'Add a short reason — it goes in the email to the submitter.' };
   }
 
-  const [row] = await sql<{ name: string; slug: string; email: string | null; display_name: string | null }[]>`
+  const [row] = await sql<{
+    name: string; slug: string; organizer_id: string | null; venue_id: string | null;
+    email: string | null; display_name: string | null;
+  }[]>`
     update events e set
       status       = ${decision === 'approve' ? 'approved' : 'declined'},
       published_at = case when ${decision} = 'approve' and e.published_at is null then now() else e.published_at end,
@@ -270,8 +274,12 @@ export async function reviewSubmission(
     from events before
     left join accounts a on a.id = before.submitted_by
     where e.id = ${id} and before.id = e.id
-    returning e.name, e.slug, a.email, a.display_name`;
+    returning e.name, e.slug, e.organizer_id, e.venue_id, a.email, a.display_name`;
   if (!row) return { ok: false, message: 'That event no longer exists.' };
+
+  // Approved: now it is a fact, and the organizer's profile learns the
+  // venue. A declined submission teaches the CRM nothing.
+  if (decision === 'approve') await linkVenueFromEvent(row.organizer_id, row.venue_id);
 
   revalidatePath('/');
   revalidatePath('/admin/events');
@@ -511,6 +519,20 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
          and exists (select 1 from events e where e.organizer_id = o.id and e.status in ('approved','archived'))`;
     organizerId = picked?.id ?? null;
   }
+  // Staff picked an organizer from the search (30 Nov): use that exact
+  // record. Matching by a slug of the name is what this replaces -- a
+  // record whose slug was minted from an older spelling, or carries a
+  // suffix from a merge, would otherwise get a twin. The name must still
+  // agree, so a stale id left behind after retyping the name is ignored.
+  if (staff && /^[0-9a-f-]{36}$/i.test(pickedOrganizer) && input.organizer_name) {
+    const [picked] = await sql<{ id: string }[]>`
+      update organizers set
+        contact_email = coalesce(${input.organizer_email || null}, contact_email)
+       where id = ${pickedOrganizer}
+         and lower(trim(name)) = lower(trim(${input.organizer_name}))
+      returning id`;
+    organizerId = picked?.id ?? null;
+  }
   if (!organizerId && input.organizer_name) {
     const orgSlug = slugify(input.organizer_name);
     // organizers.contact_email is PUBLIC. A submitter's typed email is
@@ -679,6 +701,13 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
   await replaceLinks(eventId, sport.id, divisionSlugs, 'event_divisions', 'divisions', 'division_id');
   await replaceBrackets(eventId, sport.id, input.brackets);
   await replaceLeagueDates(eventId, isLeague ? input.league_dates : []);
+
+  // The organizer's profile learns the venue (30 Nov). Staff saves only:
+  // a public submission is linked when Tom approves it, not before.
+  if (staff) {
+    await linkVenueFromEvent(organizerId, venueId);
+    if (organizerId) revalidatePath(`/admin/organizers/${organizerId}`);
+  }
 
   revalidatePath('/');
   revalidatePath('/admin/events');

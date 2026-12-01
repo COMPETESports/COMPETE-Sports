@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState, useEffect, useRef, useState } from 'react';
+import { useActionState, useEffect, useMemo, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { saveEvent, submitEvent, type ActionState } from '@/lib/admin';
 import { DeleteEvent } from './DeleteEvent';
@@ -23,6 +23,7 @@ import { OrganizerPicker, type OrganizerOption } from './OrganizerPicker';
 import { PublicOrgName } from './PublicOrgName';
 import { VenueSearch } from './VenueSearch';
 import type { VenueOption } from './VenuePicker';
+import { venuesForOrganizer } from '@/lib/organizer-venue-options';
 import { labelFor } from '@/lib/field-labels';
 import type { ParsedListing } from '@/lib/parse-listing';
 
@@ -174,6 +175,33 @@ export function EventForm({
   const [autoFilled, setAutoFilled] = useState<Set<string>>(new Set());
   // Public form only: organizer, or a player adding it (23 Nov).
   const [role, setRole] = useState<string>('');
+
+  /**
+   * Which organizer the form is about, so the venue box can offer theirs.
+   * Tom, 30 Nov: "I want the boxes speaking to each other."
+   *
+   * A pick from the organizer search is the strongest signal, and holds
+   * only while the name box still says that organizer -- retype the name
+   * and the pick no longer applies. Without a pick, an exact name match
+   * counts, which covers editing an existing event and a name filled in
+   * by the paste box. Two organizers with the same name match neither:
+   * offering the wrong one's venues is worse than offering none.
+   */
+  const [pickedOrganizerId, setPickedOrganizerId] = useState('');
+  const organizer = useMemo(() => {
+    if (submitting) return null;
+    const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
+    const name = norm(v.organizer_name ?? '');
+    if (!name) return null;
+    const picked = options.organizers.find((o) => o.id === pickedOrganizerId);
+    if (picked && norm(picked.name) === name) return picked;
+    const same = options.organizers.filter((o) => norm(o.name) === name);
+    return same.length === 1 ? same[0] : null;
+  }, [submitting, v.organizer_name, pickedOrganizerId, options.organizers]);
+  const organizerVenues = useMemo(
+    () => venuesForOrganizer(organizer?.venues, options.venues),
+    [organizer, options.venues],
+  );
 
   const set = (
     key: keyof EventFormValues,
@@ -421,15 +449,21 @@ export function EventForm({
           <OrganizerPicker
             organizers={options.organizers}
             current={v.organizer_name}
-            onPick={(o) =>
+            onPick={(o) => {
+              setPickedOrganizerId(o.id);
               setV((prev) => ({
                 ...prev,
                 organizer_name: o.name,
                 organizer_email: o.contact_email ?? prev.organizer_email,
-              }))
-            }
+              }));
+            }}
           />
           )}
+          {/* Staff only. The public form has its own organizer_id, from
+              PublicOrgName, with its own rules about which records count.
+              Sending the id means saveEvent attaches the event to THIS
+              record, rather than re-deriving one from a slug of the name. */}
+          {!submitting && <input type="hidden" name="organizer_id" value={organizer?.id ?? ''} />}
           {/* Public form (Tom, 23 Nov): who is submitting decides what
               happens next -- an organizer is claiming the organization. */}
           {submitting && (
@@ -765,6 +799,8 @@ export function EventForm({
               Google place we already have reuses our venue. Tom, 17 Nov. */}
           <VenueSearch
             venues={options.venues}
+            organizerName={organizer?.name ?? null}
+            organizerVenues={organizerVenues}
             current={v.venue_name}
             onPickVenue={(venue, place) =>
               setV((prev) => ({

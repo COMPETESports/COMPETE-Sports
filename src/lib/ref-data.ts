@@ -1,4 +1,5 @@
 import { sql } from './db';
+import type { OrganizerVenueLink } from './organizer-venue-options';
 
 export interface RefOption {
   slug: string;
@@ -104,6 +105,9 @@ export interface OrganizerRefOption {
   /** Where they most recently ran something, to tell two similar names apart. */
   last_city: string | null;
   last_state: string | null;
+  /** The venues they use (organizer_venues), so picking them on the event
+   *  form can offer those first. Tom, 30 Nov. */
+  venues: OrganizerVenueLink[];
 }
 
 /**
@@ -127,7 +131,16 @@ export async function loadOrganizerOptions(): Promise<OrganizerRefOption[]> {
            (select v.city  from events e2 join venues v on v.id = e2.venue_id
              where e2.organizer_id = o.id order by e2.starts_on desc limit 1) as last_city,
            (select v.state from events e2 join venues v on v.id = e2.venue_id
-             where e2.organizer_id = o.id order by e2.starts_on desc limit 1) as last_state
+             where e2.organizer_id = o.id order by e2.starts_on desc limit 1) as last_state,
+           coalesce((
+             select json_agg(json_build_object(
+                      'venue_id', ov.venue_id,
+                      'is_home', ov.is_home,
+                      'source', ov.source,
+                      'events_here', (select count(*)::int from events e3
+                                       where e3.organizer_id = o.id and e3.venue_id = ov.venue_id)))
+               from organizer_venues ov
+              where ov.organizer_id = o.id), '[]'::json) as venues
       from organizers o
       left join events e on e.organizer_id = o.id
      group by o.id, o.name, o.contact_email

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadMaps, readComponents, type AddressComponent, type PlaceResult } from './PlacesAutocomplete';
 import type { VenueOption } from './VenuePicker';
+import { venueCountLabel, type OfferedVenue } from '@/lib/organizer-venue-options';
 
 /**
  * One search box for venues: COMPETE's own first, Google's underneath.
@@ -27,6 +28,13 @@ export interface VenueSearchProps {
   venues: VenueOption[];
   /** The venue name currently in the form. */
   current: string;
+  /**
+   * The organizer picked above, and the venues they use (home first).
+   * Tom, 30 Nov: pick the organizer and their venues are offered the
+   * moment this box is clicked, before anything is typed.
+   */
+  organizerName?: string | null;
+  organizerVenues?: OfferedVenue<VenueOption>[];
   /** An existing venue. `place` is set when it was picked via Google, for its exact pin. */
   onPickVenue: (venue: VenueOption, place: PlaceResult | null) => void;
   /** A place from Google that is not in the database yet. */
@@ -86,7 +94,14 @@ function findExisting(venues: VenueOption[], p: { place_id?: string; name: strin
   );
 }
 
-export function VenueSearch({ venues, current, onPickVenue, onPickPlace }: VenueSearchProps) {
+export function VenueSearch({
+  venues,
+  current,
+  organizerName = null,
+  organizerVenues = [],
+  onPickVenue,
+  onPickPlace,
+}: VenueSearchProps) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [google, setGoogle] = useState<Suggestion[]>([]);
@@ -99,7 +114,13 @@ export function VenueSearch({ venues, current, onPickVenue, onPickPlace }: Venue
   const box = useRef<HTMLDivElement>(null);
   const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
 
-  // Ours: name first, then city, then most-used.
+  const theirs = useMemo(
+    () => new Map(organizerVenues.map((o) => [o.venue.id, o])),
+    [organizerVenues],
+  );
+
+  // Ours: name first, then city; the organizer's own venues ahead of an
+  // equally good match elsewhere; then most-used.
   const ours = useMemo(() => {
     const q = norm(query);
     if (q.length < 2) return [];
@@ -111,10 +132,15 @@ export function VenueSearch({ venues, current, onPickVenue, onPickPlace }: Venue
         return { v, rank };
       })
       .filter((x) => x.rank >= 0)
-      .sort((a, b) => a.rank - b.rank || b.v.event_count - a.v.event_count)
+      .sort(
+        (a, b) =>
+          a.rank - b.rank ||
+          Number(theirs.has(b.v.id)) - Number(theirs.has(a.v.id)) ||
+          b.v.event_count - a.v.event_count,
+      )
       .slice(0, MAX_OURS)
       .map((x) => x.v);
-  }, [venues, query]);
+  }, [venues, query, theirs]);
 
   // Google: debounced, from 3 letters.
   useEffect(() => {
@@ -166,11 +192,16 @@ export function VenueSearch({ venues, current, onPickVenue, onPickPlace }: Venue
     .filter((v): v is VenueOption => !!v && !ours.some((o) => o.id === v.id));
   const oursAll = [...ours, ...googleKnown].slice(0, MAX_OURS);
 
+  // Nothing typed yet, organizer known: show their venues.
+  const browsing = query.trim().length < 2 && !!organizerName;
+
   type Row = { kind: 'ours'; v: VenueOption } | { kind: 'google'; s: Suggestion };
-  const rows: Row[] = [
-    ...oursAll.map((v) => ({ kind: 'ours' as const, v })),
-    ...googleNew.map((s) => ({ kind: 'google' as const, s })),
-  ];
+  const rows: Row[] = browsing
+    ? organizerVenues.map((o) => ({ kind: 'ours' as const, v: o.venue }))
+    : [
+        ...oursAll.map((v) => ({ kind: 'ours' as const, v })),
+        ...googleNew.map((s) => ({ kind: 'google' as const, s })),
+      ];
 
   // Close when clicking elsewhere.
   useEffect(() => {
@@ -237,7 +268,7 @@ export function VenueSearch({ venues, current, onPickVenue, onPickPlace }: Venue
     }
   }
 
-  const showList = open && query.trim().length >= 2;
+  const showList = open && (browsing || query.trim().length >= 2);
   const heading = 't-mono block px-4 pt-3 pb-1 text-[10px] uppercase tracking-[0.18em] text-[color:var(--faint)]';
   const rowClass = (i: number) =>
     `block w-full border-b px-4 py-2.5 text-left transition-colors last:border-b-0 hover:bg-[color:var(--raised)] ${
@@ -259,14 +290,55 @@ export function VenueSearch({ venues, current, onPickVenue, onPickPlace }: Venue
             else if (e.key === 'Enter') { e.preventDefault(); pick(rows[active]); }
             else if (e.key === 'Escape') setOpen(false);
           }}
-          placeholder="Venue name, address or city"
+          placeholder={
+            organizerName && organizerVenues.length
+              ? `Click for ${organizerName}'s venues, or type to search`
+              : 'Venue name, address or city'
+          }
           className="field"
           autoComplete="off"
           disabled={busy}
         />
       </label>
 
-      {showList && (
+      {showList && browsing && (
+        <div className="mt-2 overflow-hidden rounded-xl border" style={{ borderColor: 'var(--line)' }}>
+          <span className={heading}>{organizerName}&apos;s venues</span>
+          {organizerVenues.length === 0 ? (
+            <p className="px-4 pb-3 text-xs text-[color:var(--muted)]">
+              None on record yet. Type to search every venue and Google — the one
+              you pick is added to their profile when this event is saved.
+            </p>
+          ) : (
+            <ul>
+              {organizerVenues.map((o, i) => (
+                <li key={o.venue.id}>
+                  <button type="button" onClick={() => pick({ kind: 'ours', v: o.venue })} className={rowClass(i)} style={{ borderColor: 'var(--line)' }}>
+                    <span className="t-head flex flex-wrap items-baseline gap-2 text-sm text-[color:var(--ink)]">
+                      {o.venue.name}
+                      {o.is_home && (
+                        <span className="t-mono text-[10px] uppercase tracking-[0.15em]" style={{ color: 'var(--grass)' }}>
+                          Home
+                        </span>
+                      )}
+                    </span>
+                    <span className="block text-xs text-[color:var(--muted)]">
+                      {[o.venue.address_line, `${o.venue.city}, ${o.venue.state}`, o.venue.postal_code].filter(Boolean).join(' · ')}
+                      {' — '}
+                      {venueCountLabel(o.events_here, o.venue.event_count)}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="border-t px-4 py-2 text-[11px] text-[color:var(--faint)]" style={{ borderColor: 'var(--line)' }}>
+            Somewhere else? Type a name, address or city.
+          </p>
+        </div>
+      )}
+
+      {showList && !browsing && (
         <div className="mt-2 overflow-hidden rounded-xl border" style={{ borderColor: 'var(--line)' }}>
           <span className={heading}>Already on COMPETE</span>
           {oursAll.length === 0 ? (
@@ -276,7 +348,14 @@ export function VenueSearch({ venues, current, onPickVenue, onPickPlace }: Venue
               {oursAll.map((m, i) => (
                 <li key={m.id}>
                   <button type="button" onClick={() => pick({ kind: 'ours', v: m })} className={rowClass(i)} style={{ borderColor: 'var(--line)' }}>
-                    <span className="t-head block text-sm text-[color:var(--ink)]">{m.name}</span>
+                    <span className="t-head flex flex-wrap items-baseline gap-2 text-sm text-[color:var(--ink)]">
+                      {m.name}
+                      {theirs.has(m.id) && (
+                        <span className="t-mono text-[10px] uppercase tracking-[0.15em]" style={{ color: 'var(--grass)' }}>
+                          {organizerName ? `${organizerName}'s` : 'Theirs'}
+                        </span>
+                      )}
+                    </span>
                     <span className="block text-xs text-[color:var(--muted)]">
                       {[m.address_line, `${m.city}, ${m.state}`, m.postal_code].filter(Boolean).join(' · ')}
                       {m.event_count > 0 ? ` — ${m.event_count} event${m.event_count === 1 ? '' : 's'}` : ''}

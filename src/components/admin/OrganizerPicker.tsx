@@ -1,4 +1,5 @@
 'use client';
+import type { OrganizerVenueLink } from '@/lib/organizer-venue-options';
 
 import { useMemo, useState } from 'react';
 
@@ -24,6 +25,8 @@ export interface OrganizerOption {
   last_event: string | null;
   last_city: string | null;
   last_state: string | null;
+  /** The venues they use, for the event form's venue dropdown. */
+  venues?: OrganizerVenueLink[];
 }
 
 const MAX_SHOWN = 8;
