@@ -35,6 +35,10 @@ export interface VenueSearchProps {
    */
   organizerName?: string | null;
   organizerVenues?: OfferedVenue<VenueOption>[];
+  /** Replaces the line under the box, for screens with no address fields below. */
+  footnote?: string;
+  /** Venues not to offer -- e.g. the one events are being moved away from. */
+  excludeIds?: string[];
   /** An existing venue. `place` is set when it was picked via Google, for its exact pin. */
   onPickVenue: (venue: VenueOption, place: PlaceResult | null) => void;
   /** A place from Google that is not in the database yet. */
@@ -98,7 +102,9 @@ export function VenueSearch({
   venues,
   current,
   organizerName = null,
-  organizerVenues = [],
+  organizerVenues: offeredIn = [],
+  footnote,
+  excludeIds,
   onPickVenue,
   onPickPlace,
 }: VenueSearchProps) {
@@ -114,6 +120,11 @@ export function VenueSearch({
   const box = useRef<HTMLDivElement>(null);
   const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
 
+  const excluded = useMemo(() => new Set(excludeIds ?? []), [excludeIds]);
+  const organizerVenues = useMemo(
+    () => offeredIn.filter((o) => !excluded.has(o.venue.id)),
+    [offeredIn, excluded],
+  );
   const theirs = useMemo(
     () => new Map(organizerVenues.map((o) => [o.venue.id, o])),
     [organizerVenues],
@@ -125,6 +136,7 @@ export function VenueSearch({
     const q = norm(query);
     if (q.length < 2) return [];
     return venues
+      .filter((v) => !excluded.has(v.id))
       .map((v) => {
         const name = norm(v.name);
         const city = norm(v.city);
@@ -140,7 +152,7 @@ export function VenueSearch({
       )
       .slice(0, MAX_OURS)
       .map((x) => x.v);
-  }, [venues, query, theirs]);
+  }, [venues, query, theirs, excluded]);
 
   // Google: debounced, from 3 letters.
   useEffect(() => {
@@ -401,6 +413,7 @@ export function VenueSearch({
         {busy
           ? 'Getting the details from Google…'
           : message ??
+            footnote ??
             (current
               ? `Using “${current}”. Correct anything below and the change is saved to that venue.`
               : 'Pick one above. A Google pick also sets an exact map pin. Nothing found? Fill the fields below.')}

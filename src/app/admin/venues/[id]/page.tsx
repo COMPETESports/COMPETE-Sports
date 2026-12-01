@@ -4,6 +4,8 @@ import { isSignedIn } from '@/lib/auth';
 import { venueProfile, venueSiblings } from '@/lib/venues-admin';
 import { MergeVenue } from '@/components/admin/MergeVenue';
 import { DeleteVenue } from '@/components/admin/DeleteVenue';
+import { MergeInto } from '@/components/admin/MergeInto';
+import { loadVenueOptions } from '@/lib/ref-data';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Venue', robots: { index: false, follow: false } };
@@ -26,7 +28,7 @@ export default async function VenuePage({ params }: { params: Promise<{ id: stri
   if (!found) notFound();
 
   const { venue: v, organizers, events } = found;
-  const siblings = await venueSiblings(id);
+  const [siblings, allVenues] = await Promise.all([venueSiblings(id), loadVenueOptions()]);
   const exact = v.geo_precision === 'exact';
   const mapHref =
     v.latitude !== null && v.longitude !== null
@@ -79,6 +81,8 @@ export default async function VenuePage({ params }: { params: Promise<{ id: stri
       {siblings.length > 0 && (
         <MergeVenue winnerId={v.id} winnerName={v.name} siblings={siblings} />
       )}
+
+      <MergeInto venueId={v.id} venueName={v.name} eventCount={events.length} venues={allVenues} />
 
       {/* Who runs events here — the link Tom asked for on 4 Nov. */}
       <h2 className="t-kicker mt-8 text-[color:var(--muted)]">

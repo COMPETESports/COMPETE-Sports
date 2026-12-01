@@ -1184,3 +1184,122 @@ export async function createVenueFromPlace(
       : `${name} created and linked, but Google returned no coordinates.`,
   };
 }
+
+/**
+ * Move every event one organizer ran at one venue onto another venue.
+ *
+ * Tom, 30 Nov: Chucktown Volleyball's 20 events from the 2022 import sit on
+ * a venue called just "Charleston" -- the spreadsheet named a city, not a
+ * park -- and they all belong at Gahagan Park. Twenty one-at-a-time edits
+ * is the wrong tool, and a venue merge is too blunt when other organizers
+ * might share the record. This moves only THIS organizer's events.
+ *
+ * `fromVenueId` null means "the events with no venue at all".
+ *
+ * The target is either a venue we already hold, or a place picked from
+ * Google, which is created (with its exact pin) or reused by place id.
+ *
+ * Afterwards, so the systems agree:
+ *   - the organizer is linked to the new venue (home if they had none);
+ *   - an inferred link to the old venue is dropped once none of their
+ *     events are left there -- a link a person STATED is left alone;
+ *   - the answer says whether the old venue is now empty, so the screen
+ *     can offer to delete it.
+ */
+export async function moveOrganizerEvents(input: {
+  organizerId: string;
+  fromVenueId: string | null;
+  to:
+    | { kind: 'existing'; venueId: string }
+    | {
+        kind: 'place';
+        place: {
+          name: string; place_id: string; business_status: string; place_types: string[];
+          address_line: string; city: string; state: string; postal_code: string;
+          latitude: number | null; longitude: number | null;
+        };
+      };
+}): Promise<{
+  ok: boolean;
+  message: string;
+  moved?: number;
+  emptied?: { id: string; name: string } | null;
+}> {
+  if (!(await isSignedIn())) return { ok: false, message: 'Sign in first.' };
+  const uuid = /^[0-9a-f-]{36}$/i;
+  if (!uuid.test(input.organizerId)) return { ok: false, message: 'Unknown organizer.' };
+  if (input.fromVenueId && !uuid.test(input.fromVenueId)) return { ok: false, message: 'Unknown venue.' };
+
+  // ---- where they are going ----
+  let toId: string;
+  if (input.to.kind === 'existing') {
+    if (!uuid.test(input.to.venueId)) return { ok: false, message: 'Pick a venue to move them to.' };
+    toId = input.to.venueId;
+  } else {
+    const made = await createVenueFromPlace(input.organizerId, input.to.place);
+    if (!made.ok) return { ok: false, message: made.message };
+    const [row] = await sql<{ id: string }[]>`
+      select id from venues where google_place_id = ${input.to.place.place_id} limit 1`;
+    if (!row) return { ok: false, message: 'Google gave that place, but it could not be saved.' };
+    toId = row.id;
+  }
+  if (toId === input.fromVenueId) return { ok: false, message: 'They are already at that venue.' };
+
+  const [to] = await sql<{ name: string }[]>`select name from venues where id = ${toId}`;
+  if (!to) return { ok: false, message: 'That venue no longer exists.' };
+
+  // ---- move ----
+  const moved = await sql`
+    update events set venue_id = ${toId}, updated_at = now()
+     where organizer_id = ${input.organizerId}
+       and venue_id is not distinct from ${input.fromVenueId}`;
+  const n = moved.count ?? 0;
+  if (n === 0) return { ok: false, message: 'Nothing to move — those events have already gone.' };
+
+  // ---- keep the organizer's venue list true ----
+  await sql`
+    insert into organizer_venues (organizer_id, venue_id, source, is_home)
+    values (
+      ${input.organizerId}, ${toId}, 'event',
+      not exists (select 1 from organizer_venues
+                   where organizer_id = ${input.organizerId} and is_home)
+    )
+    on conflict (organizer_id, venue_id) do nothing`;
+
+  let emptied: { id: string; name: string } | null = null;
+  if (input.fromVenueId) {
+    // The old home, if it was one, passes to the new venue rather than
+    // leaving them with none.
+    const [dropped] = await sql<{ is_home: boolean }[]>`
+      delete from organizer_venues
+       where organizer_id = ${input.organizerId}
+         and venue_id = ${input.fromVenueId}
+         and source = 'event'
+      returning is_home`;
+    if (dropped?.is_home) {
+      await sql`
+        update organizer_venues set is_home = true
+         where organizer_id = ${input.organizerId} and venue_id = ${toId}
+           and not exists (select 1 from organizer_venues
+                            where organizer_id = ${input.organizerId} and is_home)`;
+    }
+
+    const [left] = await sql<{ id: string; name: string; events: number; links: number }[]>`
+      select v.id, v.name,
+             (select count(*)::int from events e where e.venue_id = v.id) as events,
+             (select count(*)::int from organizer_venues ov where ov.venue_id = v.id) as links
+        from venues v where v.id = ${input.fromVenueId}`;
+    if (left && left.events === 0) emptied = { id: left.id, name: left.name };
+  }
+
+  revalidatePath(`/admin/organizers/${input.organizerId}`);
+  revalidatePath('/admin/venues');
+  revalidatePath('/');
+
+  return {
+    ok: true,
+    moved: n,
+    emptied,
+    message: `Moved ${n} ${n === 1 ? 'event' : 'events'} to ${to.name}.`,
+  };
+}

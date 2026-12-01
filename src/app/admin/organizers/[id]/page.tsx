@@ -8,6 +8,8 @@ import { OrganizerVenues } from '@/components/admin/OrganizerVenues';
 import { OrganizerProfile } from '@/components/admin/OrganizerProfile';
 import { qualifySurfaces } from '@/lib/organizer-fields';
 import { DeleteOrganizer } from '@/components/admin/DeleteOrganizer';
+import { MoveEvents } from '@/components/admin/MoveEvents';
+import { venuesForOrganizer } from '@/lib/organizer-venue-options';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Organizer', robots: { index: false, follow: false } };
@@ -88,6 +90,17 @@ export default async function OrganizerPage({
     </>
   );
 
+  // The organizer's venues, home first, for "Move these events to…".
+  const offered = venuesForOrganizer(
+    linkedVenues.map((l) => ({
+      venue_id: l.venue_id,
+      is_home: l.is_home,
+      source: l.source === 'stated' ? 'stated' as const : 'event' as const,
+      events_here: l.events,
+    })),
+    allVenues,
+  );
+
   const historySlot = (
     <>
     {venues.length === 0 && (
@@ -125,6 +138,16 @@ export default async function OrganizerPage({
               location search.
             </p>
           )}
+
+          <MoveEvents
+            organizerId={o.id}
+            organizerName={o.name}
+            fromVenueId={v.venue_id}
+            fromName={v.venue_name ?? 'no venue'}
+            count={v.events.length}
+            venues={allVenues}
+            offered={offered}
+          />
 
           <ul className="mt-3 grid gap-1">
             {v.events.map((e) => (
