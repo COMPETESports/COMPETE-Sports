@@ -1292,9 +1292,12 @@ export async function moveOrganizerEvents(input: {
     if (left && left.events === 0) emptied = { id: left.id, name: left.name };
   }
 
-  revalidatePath(`/admin/organizers/${input.organizerId}`);
-  revalidatePath('/admin/venues');
-  revalidatePath('/');
+  // Revalidating re-renders this page the moment the action returns, which
+  // removes the venue group -- and with it the "delete the empty venue?"
+  // question before anyone can answer it (found 30 Nov, on Chucktown).
+  // So when that question is coming, the refresh waits for the answer:
+  // deleteVenue revalidates on its own, and "Keep it" calls finishMove.
+  if (!emptied) revalidateAfterMove(input.organizerId);
 
   return {
     ok: true,
@@ -1302,4 +1305,17 @@ export async function moveOrganizerEvents(input: {
     emptied,
     message: `Moved ${n} ${n === 1 ? 'event' : 'events'} to ${to.name}.`,
   };
+}
+
+function revalidateAfterMove(organizerId: string) {
+  revalidatePath(`/admin/organizers/${organizerId}`);
+  revalidatePath('/admin/venues');
+  revalidatePath('/');
+}
+
+/** "Keep it" after a move: the refresh moveOrganizerEvents held back. */
+export async function finishMove(organizerId: string): Promise<void> {
+  if (!(await isSignedIn())) return;
+  if (!/^[0-9a-f-]{36}$/i.test(organizerId)) return;
+  revalidateAfterMove(organizerId);
 }

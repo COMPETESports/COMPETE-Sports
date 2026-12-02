@@ -6,7 +6,7 @@ import { VenueSearch } from './VenueSearch';
 import type { VenueOption } from './VenuePicker';
 import type { PlaceResult } from './PlacesAutocomplete';
 import type { OfferedVenue } from '@/lib/organizer-venue-options';
-import { moveOrganizerEvents } from '@/lib/organizers-admin';
+import { finishMove, moveOrganizerEvents } from '@/lib/organizers-admin';
 import { deleteVenue } from '@/lib/venues-admin';
 
 /**
@@ -95,7 +95,12 @@ export function MoveEvents({
               <button type="button" onClick={removeEmpty} disabled={pending} className="btn-primary !py-2 !text-xs disabled:opacity-50">
                 {pending ? 'Deleting…' : `Delete ${emptied.name}`}
               </button>
-              <button type="button" onClick={() => { setEmptied(null); router.refresh(); }} className="btn-ghost !py-2 !text-xs">
+              <button
+                type="button"
+                disabled={pending}
+                onClick={() => start(async () => { await finishMove(organizerId); setEmptied(null); router.refresh(); })}
+                className="btn-ghost !py-2 !text-xs"
+              >
                 Keep it
               </button>
             </div>
