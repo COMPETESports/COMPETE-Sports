@@ -67,7 +67,7 @@ export default async function OrganizerPage({
             booking_platform: str(full.row.booking_platform),
             phone: str(full.row.phone), email: str(full.row.email),
             instagram: str(full.row.instagram), facebook: str(full.row.facebook),
-            tiktok: str(full.row.tiktok),
+            tiktok: str(full.row.tiktok), social: str(full.row.social),
             status: str(full.row.status) || 'prospect',
             status_note: str(full.row.status_note),
             next_action: str(full.row.next_action),

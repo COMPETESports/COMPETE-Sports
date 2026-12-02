@@ -22,6 +22,7 @@ import {
 import { EventCard } from '@/components/EventCard';
 import { AddToCalendar } from '@/components/AddToCalendar';
 import { SaveButton } from '@/components/account/SaveButton';
+import { ShareButton } from '@/components/ShareButton';
 import { currentAccount } from '@/lib/accounts';
 import { getRelation } from '@/lib/my-events';
 import { GENDER_LABELS } from '@/lib/types';
@@ -182,6 +183,10 @@ export default async function EventDetailPage({
               eventId={event.id}
               relation={relation}
               returnTo={`/events/${event.slug}`}
+            />
+            <ShareButton
+              url={`${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.joincompete.com'}/events/${event.slug}`}
+              title={event.name}
             />
             <a
               href={mapsUrl(event)}

@@ -87,15 +87,145 @@ export function OrganizerProfile({
   const [saved, setSaved] = useState<OrganizerProfileForm>(initial);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
-  const set = <K extends keyof OrganizerProfileForm>(k: K, v: OrganizerProfileForm[K]) =>
-    setForm((p) => ({ ...p, [k]: v }));
 
   // Compared against the last saved state rather than the first render,
   // so the marker clears after a save instead of sticking until reload.
-  const norm = (f: OrganizerProfileForm) =>
-    JSON.stringify({ ...f, sport_slugs: [...f.sport_slugs].sort(), surface_slugs: [...f.surface_slugs].sort() });
-  const dirty = norm(form) !== norm(saved);
+  const dirty = profileKey(form) !== profileKey(saved);
 
+  const TABS: Array<[TabId, string, number | null]> = [
+    ['info', 'Organization Information', null],
+    ['contacts', 'Contacts', contacts.length],
+    ['pipeline', 'Pipeline', null],
+    ['venues', 'Venues', venueAddresses.length],
+    ['history', 'Event History', eventCount],
+  ];
+
+  return (
+    <>
+      <TabBar tabs={TABS} tab={tab} setTab={setTab}
+        flagged={dirty ? ['info', 'pipeline'] : []}>
+        {/* Not a panel: opens the event form with this organizer filled in. */}
+        <Link href={`/admin/events/new?organizer=${id}`}
+          className="t-head ml-auto whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-[13px]"
+          style={{ color: 'var(--grass)' }}>
+          + New event
+        </Link>
+      </TabBar>
+
+      {tab === 'info' && (
+        <InfoPanel form={form} setForm={setForm} sports={sports} surfaces={surfaces}
+          categories={categories} venueAddresses={venueAddresses} offeringsNote={offeringsNote} />
+      )}
+
+      {tab === 'contacts' && (
+        <section className="panel mt-5 p-5">
+          <p className="text-xs text-[color:var(--muted)]">
+            Open a person with the arrow and type straight into it — the
+            committee that runs a tournament is rarely one person.
+          </p>
+          <ContactList id={id} contacts={contacts} />
+        </section>
+      )}
+
+      {tab === 'pipeline' && <PipelinePanel id={id} form={form} setForm={setForm} />}
+
+      {tab === 'venues' && <div>{venuesSlot}</div>}
+      {tab === 'history' && <div>{historySlot}</div>}
+
+      {(tab === 'info' || tab === 'pipeline') && (
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button type="button" disabled={pending || !dirty}
+            onClick={() => start(async () => {
+              const res = await saveOrganizerProfile(id, form);
+              setMsg({ ok: res.ok, text: res.message });
+              if (res.ok) setSaved(form);
+            })}
+            className="btn-primary disabled:opacity-40">
+            {pending ? 'Saving…' : dirty ? 'Save organization' : 'Saved'}
+          </button>
+          {dirty && (
+            <Tiny disabled={pending} onClick={() => { setForm(saved); setMsg(null); }}>
+              Undo changes
+            </Tiny>
+          )}
+          {msg && (
+            <span role="status" className="text-sm"
+              style={{ color: msg.ok ? 'var(--grass)' : 'var(--coral-ink)' }}>
+              {msg.text}
+            </span>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Order-insensitive fingerprint of the form, for "unsaved changes". */
+export function profileKey(f: OrganizerProfileForm): string {
+  return JSON.stringify({ ...f, sport_slugs: [...f.sport_slugs].sort(), surface_slugs: [...f.surface_slugs].sort() });
+}
+
+/* ==================================================================== */
+
+/**
+ * The tab strip. Shared with "+ New organization" (Tom, 1 Dec: "laid out
+ * like the organizer profile"), so the two screens cannot drift apart.
+ */
+export function TabBar<T extends string>({
+  tabs, tab, setTab, flagged = [], children,
+}: {
+  tabs: Array<[T, string, number | null]>;
+  tab: T;
+  setTab: (t: T) => void;
+  /** Tabs holding unsaved changes, marked with a dot. */
+  flagged?: T[];
+  /** Extra items at the right-hand end (e.g. "+ New event"). */
+  children?: React.ReactNode;
+}) {
+  return (
+    <nav className="mt-6 flex gap-1 overflow-x-auto border-b"
+      style={{ borderColor: 'var(--line)' }} aria-label="Organizer sections">
+      {tabs.map(([key, label, count]) => {
+        const on = tab === key;
+        return (
+          <button key={key} type="button" onClick={() => setTab(key)}
+            aria-current={on ? 'page' : undefined}
+            className="t-head whitespace-nowrap border-b-2 px-3 py-2.5 text-[13px] transition-colors"
+            style={{
+              borderColor: on ? 'var(--grass)' : 'transparent',
+              color: on ? 'var(--ink)' : 'var(--muted)',
+            }}>
+            {label}
+            {count !== null && (
+              <span className="t-mono ml-1.5 text-[11px]" style={{ color: 'var(--faint)' }}>
+                {count}
+              </span>
+            )}
+            {flagged.includes(key) && <span style={{ color: 'var(--beach)' }} title="Unsaved changes"> •</span>}
+          </button>
+        );
+      })}
+      {children}
+    </nav>
+  );
+}
+
+type SetForm = React.Dispatch<React.SetStateAction<OrganizerProfileForm>>;
+
+/** Organization Information: identity, address, sports, links. */
+export function InfoPanel({
+  form, setForm, sports, surfaces, categories, venueAddresses, offeringsNote,
+}: {
+  form: OrganizerProfileForm;
+  setForm: SetForm;
+  sports: SportOpt[];
+  surfaces: SurfaceOpt[];
+  categories: { category: string; n: number }[];
+  venueAddresses: VenueAddress[];
+  offeringsNote: string | null;
+}) {
+  const set = <K extends keyof OrganizerProfileForm>(k: K, v: OrganizerProfileForm[K]) =>
+    setForm((p) => ({ ...p, [k]: v }));
   // Surfaces belong to a sport, so only the ones for the sports actually
   // selected are offered. A pickleball-only organization is never shown
   // "Grass", the same rule the event filters follow.
@@ -127,233 +257,175 @@ export function OrganizerProfile({
       postal_code: v.postal_code ?? p.postal_code,
     }));
 
-  const TABS: Array<[TabId, string, number | null]> = [
-    ['info', 'Organization Information', null],
-    ['contacts', 'Contacts', contacts.length],
-    ['pipeline', 'Pipeline', null],
-    ['venues', 'Venues', venueAddresses.length],
-    ['history', 'Event History', eventCount],
-  ];
-
   return (
-    <>
-      <nav className="mt-6 flex gap-1 overflow-x-auto border-b"
-        style={{ borderColor: 'var(--line)' }} aria-label="Organizer sections">
-        {TABS.map(([key, label, count]) => {
-          const on = tab === key;
-          const flag = dirty && (key === 'info' || key === 'pipeline');
-          return (
-            <button key={key} type="button" onClick={() => setTab(key)}
-              aria-current={on ? 'page' : undefined}
-              className="t-head whitespace-nowrap border-b-2 px-3 py-2.5 text-[13px] transition-colors"
-              style={{
-                borderColor: on ? 'var(--grass)' : 'transparent',
-                color: on ? 'var(--ink)' : 'var(--muted)',
-              }}>
-              {label}
-              {count !== null && (
-                <span className="t-mono ml-1.5 text-[11px]" style={{ color: 'var(--faint)' }}>
-                  {count}
-                </span>
-              )}
-              {flag && <span style={{ color: 'var(--beach)' }} title="Unsaved changes"> •</span>}
+    <section className="panel mt-5 p-5">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Name" v={form.name} on={(x) => set('name', x)} className="sm:col-span-2" />
+        {/* Type to search the types already in use, or enter a new one. */}
+        <Field label="Type" v={form.category} on={(x) => set('category', x)}
+          list="organizer-types" placeholder="Start typing to search…"
+          hint="Pick an existing type so they group together; type a new one if none fit." />
+        <datalist id="organizer-types">
+          {categories.map((c) => (
+            <option key={c.category} value={c.category}>{`${c.n} ${c.n === 1 ? 'organizer' : 'organizers'}`}</option>
+          ))}
+        </datalist>
+        <Field label="Registration platform" v={form.booking_platform}
+          on={(x) => set('booking_platform', x)} hint="LeagueApps, paper, none…" />
+        <Field label="Phone" v={form.phone} on={(x) => set('phone', x)} type="tel" />
+        <Field label="Email" v={form.email} on={(x) => set('email', x)} type="email" />
+      </div>
+
+      {/* Looked up rather than typed. Every venue in this database sat
+          on an approximate pin because addresses were hand-entered;
+          the same mistake is available here one field at a time. */}
+      <h3 className="t-head mt-6 text-sm text-[color:var(--muted)]">Address</h3>
+      <p className="mt-1 text-xs text-[color:var(--faint)]">
+        Search Google and the four fields below fill themselves.
+      </p>
+      <div className="mt-2">
+        <PlacesAutocomplete
+          onPick={(place) =>
+            setForm((p) => ({
+              ...p,
+              address: place.address_line || p.address,
+              city: place.city || p.city,
+              state: place.state || p.state,
+              postal_code: place.postal_code || p.postal_code,
+            }))
+          }
+        />
+      </div>
+
+      {venueAddresses.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="t-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--faint)]">
+            or copy from a venue
+          </span>
+          {venueAddresses.slice(0, 4).map((v) => (
+            <button key={v.venue_id} type="button" onClick={() => useAddress(v)}
+              className="t-mono border px-2.5 py-1 text-[11px]"
+              style={{ borderColor: 'var(--line-strong)', color: 'var(--muted)' }}>
+              {v.name}{v.is_home ? ' ★' : ''}
             </button>
-          );
-        })}
-        {/* Not a panel: opens the event form with this organizer filled in. */}
-        <Link href={`/admin/events/new?organizer=${id}`}
-          className="t-head ml-auto whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-[13px]"
-          style={{ color: 'var(--grass)' }}>
-          + New event
-        </Link>
-      </nav>
-
-      {tab === 'info' && (
-        <section className="panel mt-5 p-5">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Name" v={form.name} on={(x) => set('name', x)} className="sm:col-span-2" />
-            {/* Type to search the types already in use, or enter a new one. */}
-            <Field label="Type" v={form.category} on={(x) => set('category', x)}
-              list="organizer-types" placeholder="Start typing to search…"
-              hint="Pick an existing type so they group together; type a new one if none fit." />
-            <datalist id="organizer-types">
-              {categories.map((c) => (
-                <option key={c.category} value={c.category}>{`${c.n} ${c.n === 1 ? 'organizer' : 'organizers'}`}</option>
-              ))}
-            </datalist>
-            <Field label="Registration platform" v={form.booking_platform}
-              on={(x) => set('booking_platform', x)} hint="LeagueApps, paper, none…" />
-            <Field label="Phone" v={form.phone} on={(x) => set('phone', x)} type="tel" />
-            <Field label="Email" v={form.email} on={(x) => set('email', x)} type="email" />
-          </div>
-
-          {/* Looked up rather than typed. Every venue in this database sat
-              on an approximate pin because addresses were hand-entered;
-              the same mistake is available here one field at a time. */}
-          <h3 className="t-head mt-6 text-sm text-[color:var(--muted)]">Address</h3>
-          <p className="mt-1 text-xs text-[color:var(--faint)]">
-            Search Google and the four fields below fill themselves.
-          </p>
-          <div className="mt-2">
-            <PlacesAutocomplete
-              onPick={(place) =>
-                setForm((p) => ({
-                  ...p,
-                  address: place.address_line || p.address,
-                  city: place.city || p.city,
-                  state: place.state || p.state,
-                  postal_code: place.postal_code || p.postal_code,
-                }))
-              }
-            />
-          </div>
-
-          {venueAddresses.length > 0 && (
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="t-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--faint)]">
-                or copy from a venue
-              </span>
-              {venueAddresses.slice(0, 4).map((v) => (
-                <button key={v.venue_id} type="button" onClick={() => useAddress(v)}
-                  className="t-mono border px-2.5 py-1 text-[11px]"
-                  style={{ borderColor: 'var(--line-strong)', color: 'var(--muted)' }}>
-                  {v.name}{v.is_home ? ' ★' : ''}
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Field label="Address" v={form.address} on={(x) => set('address', x)}
-              className="sm:col-span-2" />
-            <Field label="City" v={form.city} on={(x) => set('city', x)} />
-            <Field label="State" v={form.state} on={(x) => set('state', x.toUpperCase())}
-              maxLength={2} hint="Two letters, like MO" />
-            <Field label="ZIP" v={form.postal_code} on={(x) => set('postal_code', x)} />
-            <Field label="Courts" v={form.courts} on={(x) => set('courts', x)}
-              hint="Free text — “8 sand, 2 indoor”" />
-          </div>
-
-          {/* An organization can run more than one sport. 'both' used to be
-              a single-select pretending to be a multi-select. */}
-          <h3 className="t-head mt-6 text-sm text-[color:var(--muted)]">Sports</h3>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {sports.map((s) => (
-              <Check key={s.slug} label={s.name}
-                on={form.sport_slugs.includes(s.slug)}
-                toggle={() => toggle('sport_slugs', s.slug)} />
-            ))}
-          </div>
-
-          <h3 className="t-head mt-5 text-sm text-[color:var(--muted)]">Surfaces they run on</h3>
-          {form.sport_slugs.length === 0 ? (
-            <p className="mt-2 text-xs text-[color:var(--faint)]">
-              Pick a sport first — surfaces belong to one.
-            </p>
-          ) : (
-            <div className="mt-2 flex flex-wrap gap-2">
-              {offered.map((s) => (
-                <Check key={`${s.sport_slug}-${s.slug}`}
-                  label={form.sport_slugs.length > 1 ? `${s.name} (${s.sport_slug})` : s.name}
-                  on={form.surface_slugs.includes(surfaceKey(s))}
-                  toggle={() => toggle('surface_slugs', surfaceKey(s))} />
-              ))}
-            </div>
-          )}
-
-          {offeringsNote && (
-            <div className="mt-4 border-l-2 pl-3" style={{ borderColor: 'var(--line-strong)' }}>
-              <p className="t-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--faint)]">
-                From research
-              </p>
-              <p className="mt-0.5 text-[13px] text-[color:var(--muted)]">{offeringsNote}</p>
-            </div>
-          )}
-
-          <h3 className="t-head mt-6 text-sm text-[color:var(--muted)]">Digital presence</h3>
-          <div className="mt-3 grid gap-4 sm:grid-cols-2">
-            <LinkField label="Website" kind="web" v={form.website_url}
-              on={(x) => set('website_url', x)} placeholder="joincompete.com" />
-            <LinkField label="Instagram" kind="instagram" v={form.instagram}
-              on={(x) => set('instagram', x)} placeholder="@handle" />
-            <LinkField label="Facebook" kind="facebook" v={form.facebook}
-              on={(x) => set('facebook', x)} />
-            <LinkField label="TikTok" kind="tiktok" v={form.tiktok}
-              on={(x) => set('tiktok', x)} placeholder="@handle" />
-          </div>
-        </section>
-      )}
-
-      {tab === 'contacts' && (
-        <section className="panel mt-5 p-5">
-          <p className="text-xs text-[color:var(--muted)]">
-            Open a person with the arrow and type straight into it — the
-            committee that runs a tournament is rarely one person.
-          </p>
-          <ContactList id={id} contacts={contacts} />
-        </section>
-      )}
-
-      {tab === 'pipeline' && (
-        <section className="panel mt-5 p-5">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Pick label="Status" v={form.status} on={(x) => set('status', x)}
-              options={ORGANIZER_STATUSES.map((s) => [s, ORGANIZER_STATUS_LABEL[s]])}
-              hint={ORGANIZER_STATUS_HINT[form.status]} />
-            <Pick label="Confidence" v={form.confidence_score}
-              on={(x) => set('confidence_score', x)}
-              options={[['', 'Not judged yet'], ...CONFIDENCE]}
-              hint="Separate from status — the stage says where the conversation is, this says whether it is going anywhere" />
-            <Field label="Why" v={form.status_note} on={(x) => set('status_note', x)}
-              hint="Especially for “not a fit”, so the same dead end is not walked twice" />
-            <Field label="Next action" v={form.next_action} on={(x) => set('next_action', x)} />
-            <Field label="By when" v={form.next_action_on} on={(x) => set('next_action_on', x)}
-              type="date" hint="Anything dated sorts to the top of the list" />
-          </div>
-
-          {/* One click from a follow-up date to Tom's calendar (15 Nov). It
-              reads what is on screen, so it works before saving too. */}
-          <FollowUpLink id={id} name={form.name} action={form.next_action}
-            date={form.next_action_on} phone={form.phone} />
-
-          <label className="mt-4 grid gap-1">
-            <span className="t-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[color:var(--faint)]">
-              Notes
-            </span>
-            <textarea rows={8} value={form.notes}
-              onChange={(e) => set('notes', e.target.value)} className="field-area" />
-          </label>
-        </section>
-      )}
-
-      {tab === 'venues' && <div>{venuesSlot}</div>}
-      {tab === 'history' && <div>{historySlot}</div>}
-
-      {(tab === 'info' || tab === 'pipeline') && (
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <button type="button" disabled={pending || !dirty}
-            onClick={() => start(async () => {
-              const res = await saveOrganizerProfile(id, form);
-              setMsg({ ok: res.ok, text: res.message });
-              if (res.ok) setSaved(form);
-            })}
-            className="btn-primary disabled:opacity-40">
-            {pending ? 'Saving…' : dirty ? 'Save organization' : 'Saved'}
-          </button>
-          {dirty && (
-            <Tiny disabled={pending} onClick={() => { setForm(saved); setMsg(null); }}>
-              Undo changes
-            </Tiny>
-          )}
-          {msg && (
-            <span role="status" className="text-sm"
-              style={{ color: msg.ok ? 'var(--grass)' : 'var(--coral-ink)' }}>
-              {msg.text}
-            </span>
-          )}
+          ))}
         </div>
       )}
-    </>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <Field label="Address" v={form.address} on={(x) => set('address', x)}
+          className="sm:col-span-2" />
+        <Field label="City" v={form.city} on={(x) => set('city', x)} />
+        <Field label="State" v={form.state} on={(x) => set('state', x.toUpperCase())}
+          maxLength={2} hint="Two letters, like MO" />
+        <Field label="ZIP" v={form.postal_code} on={(x) => set('postal_code', x)} />
+        <Field label="Courts" v={form.courts} on={(x) => set('courts', x)}
+          hint="Free text — “8 sand, 2 indoor”" />
+      </div>
+
+      {/* An organization can run more than one sport. 'both' used to be
+          a single-select pretending to be a multi-select. */}
+      <h3 className="t-head mt-6 text-sm text-[color:var(--muted)]">Sports</h3>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {sports.map((s) => (
+          <Check key={s.slug} label={s.name}
+            on={form.sport_slugs.includes(s.slug)}
+            toggle={() => toggle('sport_slugs', s.slug)} />
+        ))}
+      </div>
+
+      <h3 className="t-head mt-5 text-sm text-[color:var(--muted)]">Surfaces they run on</h3>
+      {form.sport_slugs.length === 0 ? (
+        <p className="mt-2 text-xs text-[color:var(--faint)]">
+          Pick a sport first — surfaces belong to one.
+        </p>
+      ) : (
+        <div className="mt-2 flex flex-wrap gap-2">
+          {offered.map((s) => (
+            <Check key={`${s.sport_slug}-${s.slug}`}
+              label={form.sport_slugs.length > 1 ? `${s.name} (${s.sport_slug})` : s.name}
+              on={form.surface_slugs.includes(surfaceKey(s))}
+              toggle={() => toggle('surface_slugs', surfaceKey(s))} />
+          ))}
+        </div>
+      )}
+
+      {offeringsNote && (
+        <div className="mt-4 border-l-2 pl-3" style={{ borderColor: 'var(--line-strong)' }}>
+          <p className="t-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--faint)]">
+            From research
+          </p>
+          <p className="mt-0.5 text-[13px] text-[color:var(--muted)]">{offeringsNote}</p>
+        </div>
+      )}
+
+      <h3 className="t-head mt-6 text-sm text-[color:var(--muted)]">Digital presence</h3>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2">
+        <LinkField label="Website" kind="web" v={form.website_url}
+          on={(x) => set('website_url', x)} placeholder="joincompete.com" />
+        <LinkField label="Instagram" kind="instagram" v={form.instagram}
+          on={(x) => set('instagram', x)} placeholder="@handle" />
+        <LinkField label="Facebook" kind="facebook" v={form.facebook}
+          on={(x) => set('facebook', x)} />
+        <LinkField label="TikTok" kind="tiktok" v={form.tiktok}
+          on={(x) => set('tiktok', x)} placeholder="@handle" />
+        <LinkField label="Other (X, YouTube, Discord…)" kind="web" v={form.social}
+          on={(x) => set('social', x)} />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Pipeline: where the conversation is, and what happens next. With no
+ * `id` yet (a new organization) the calendar link waits for the save,
+ * because its event links back to the profile.
+ */
+export function PipelinePanel({
+  id, form, setForm,
+}: {
+  id: string | null;
+  form: OrganizerProfileForm;
+  setForm: SetForm;
+}) {
+  const set = <K extends keyof OrganizerProfileForm>(k: K, v: OrganizerProfileForm[K]) =>
+    setForm((p) => ({ ...p, [k]: v }));
+  return (
+    <section className="panel mt-5 p-5">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Pick label="Status" v={form.status} on={(x) => set('status', x)}
+          options={ORGANIZER_STATUSES.map((s) => [s, ORGANIZER_STATUS_LABEL[s]])}
+          hint={ORGANIZER_STATUS_HINT[form.status]} />
+        <Pick label="Confidence" v={form.confidence_score}
+          on={(x) => set('confidence_score', x)}
+          options={[['', 'Not judged yet'], ...CONFIDENCE]}
+          hint="Separate from status — the stage says where the conversation is, this says whether it is going anywhere" />
+        <Field label="Why" v={form.status_note} on={(x) => set('status_note', x)}
+          hint="Especially for “not a fit”, so the same dead end is not walked twice" />
+        <Field label="Next action" v={form.next_action} on={(x) => set('next_action', x)} />
+        <Field label="By when" v={form.next_action_on} on={(x) => set('next_action_on', x)}
+          type="date" hint="Anything dated sorts to the top of the list" />
+      </div>
+
+      {/* One click from a follow-up date to Tom's calendar (15 Nov). It
+          reads what is on screen, so it works before saving too. */}
+      {id ? (
+        <FollowUpLink id={id} name={form.name} action={form.next_action}
+          date={form.next_action_on} phone={form.phone} />
+      ) : (
+        <p className="mt-3 text-[11px] text-[color:var(--faint)]">
+          The “Add to Google Calendar” button appears here once the organization is created.
+        </p>
+      )}
+
+      <label className="mt-4 grid gap-1">
+        <span className="t-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[color:var(--faint)]">
+          Notes
+        </span>
+        <textarea rows={8} value={form.notes}
+          onChange={(e) => set('notes', e.target.value)} className="field-area" />
+      </label>
+    </section>
   );
 }
 
@@ -609,7 +681,7 @@ function Check({ label, on, toggle }: { label: string; on: boolean; toggle: () =
   );
 }
 
-function Chevron({ open }: { open: boolean }) {
+export function Chevron({ open }: { open: boolean }) {
   return (
     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"
       className="shrink-0 transition-transform duration-150"
@@ -620,7 +692,7 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-function Field({
+export function Field({
   label, v, on, hint, type = 'text', maxLength, placeholder, className = '', list,
 }: {
   label: string; v: string; on: (v: string) => void; hint?: string;
@@ -659,7 +731,7 @@ function Pick({
   );
 }
 
-function Tiny({
+export function Tiny({
   children, onClick, disabled, danger,
 }: {
   children: React.ReactNode; onClick: () => void; disabled?: boolean; danger?: boolean;

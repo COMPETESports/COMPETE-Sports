@@ -18,6 +18,9 @@ import { linkVenueFromEvent } from './organizer-venue-links';
 
 import { OPEN_PLAY_MAX_WEEKS } from './series-dates';
 
+// Shown when a typed time box held something that is not a time.
+const TIME_MESSAGE = 'Not a time — try 8am, 8:30 pm or 0830.';
+
 const EventInput = z.object({
   id: z.string().uuid().optional(),
   name: z.string().trim().min(3, 'Give the event a name.').max(200),
@@ -27,13 +30,13 @@ const EventInput = z.object({
   starts_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Pick a start date.'),
   ends_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).or(z.literal('')).optional(),
   // Weekly tip-off time. A league plays at the same time every week.
-  start_time: z.string().regex(/^\d{2}:\d{2}$/).or(z.literal('')).nullish(),
+  start_time: z.string().regex(/^\d{2}:\d{2}$/, TIME_MESSAGE).or(z.literal('')).nullish(),
   // Tournament only. "8am check-in, 9am first serve" is how a flyer reads.
-  check_in_time: z.string().regex(/^\d{2}:\d{2}$/).or(z.literal('')).nullish(),
+  check_in_time: z.string().regex(/^\d{2}:\d{2}$/, TIME_MESSAGE).or(z.literal('')).nullish(),
   // The captain's meeting, kept separate from check-in. Never required.
-  meeting_time: z.string().regex(/^\d{2}:\d{2}$/).or(z.literal('')).nullish(),
+  meeting_time: z.string().regex(/^\d{2}:\d{2}$/, TIME_MESSAGE).or(z.literal('')).nullish(),
   // Open play is advertised as "6 to 9"; a tournament ends when it ends.
-  end_time: z.string().regex(/^\d{2}:\d{2}$/).or(z.literal('')).nullish(),
+  end_time: z.string().regex(/^\d{2}:\d{2}$/, TIME_MESSAGE).or(z.literal('')).nullish(),
   is_ongoing: z.boolean().default(false),
   // League shape - see 015_league_schedule.sql. 0 = Sunday.
   league_days: z.array(z.number().int().min(0).max(6)).max(7).default([]),

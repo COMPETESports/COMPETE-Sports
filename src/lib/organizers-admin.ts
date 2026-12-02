@@ -51,24 +51,27 @@ const KEY_SQL = sql`
   )`;
 
 /**
- * New organization by hand (Tom, 22 Nov) -- the organizer list's answer to
- * "+ New event". Checks for a likely duplicate first, by the same name key
- * the duplicate review uses, and only creates on a second "create anyway".
- * Returns the new id so the page can open its profile for the rest.
+ * New organization by hand.
+ *
+ * 22 Nov: a short form. 1 Dec (Tom): laid out exactly like the organizer
+ * profile -- Information, Contacts, Pipeline, Venues -- so everything
+ * already known goes in at once, and saved with one button. Nothing is
+ * written until that button, so a half-filled draft never leaves a
+ * half-made organization behind.
+ *
+ * A likely duplicate is shown first, by the same name key the duplicate
+ * review uses, and creation only goes ahead on "none of these".
  */
-export interface NewOrganizerInput {
-  name: string;
-  city: string;
-  state: string;
-  website: string;
-  category: string;
-  instagram: string;
-  facebook: string;
-  tiktok: string;
-  social: string;
-  contact: { first: string; last: string; title: string; email: string; phone: string };
-  /** Their primary (home) venue: one we already have, or a Google place. */
-  venue: { kind: 'existing'; id: string } | { kind: 'place'; place: PlacePayload } | null;
+export interface NewOrganizerDraft {
+  form: OrganizerProfileForm;
+  contacts: Array<{
+    name: string; title: string; email: string; phone: string; notes: string; is_primary: boolean;
+  }>;
+  /** Venues they use: ones we already hold, or Google places to create. */
+  venues: Array<
+    | { kind: 'existing'; id: string; is_home: boolean }
+    | { kind: 'place'; place: PlacePayload; is_home: boolean }
+  >;
   force: boolean;
 }
 
@@ -78,21 +81,28 @@ type PlacePayload = {
   latitude: number | null; longitude: number | null;
 };
 
-export async function createOrganizer(input: NewOrganizerInput): Promise<
-  | { ok: true; id: string }
-  | { ok: false; message: string; matches?: { id: string; name: string; city: string | null; state: string | null; events: number }[] }
+type DuplicateMatch = { id: string; name: string; city: string | null; state: string | null; events: number };
+
+export async function createOrganizerFull(input: NewOrganizerDraft): Promise<
+  | { ok: true; id: string; notes: string[] }
+  | { ok: false; message: string; matches?: DuplicateMatch[] }
 > {
   if (!(await isSignedIn())) return { ok: false, message: 'Sign in first.' };
-  const name = input.name.trim().slice(0, 200);
+  const f = input.form;
+  const name = f.name.trim().slice(0, 200);
   if (name.length < 2) return { ok: false, message: 'Give the organization a name.' };
-  const state = input.state.trim().toUpperCase().slice(0, 2);
-  if (state && !/^[A-Z]{2}$/.test(state)) return { ok: false, message: 'State is two letters, e.g. MO.' };
-  let website = input.website.trim();
-  if (website && !/^https?:\/\//i.test(website)) website = `https://${website}`;
+
+  // Checked before anything is written, with the same rules the profile's
+  // Save uses, so a bad state code cannot leave an organization half made.
+  const problem = profileProblem(f);
+  if (problem) return { ok: false, message: problem };
+  if (input.contacts.some((c) => !c.name.trim())) {
+    return { ok: false, message: 'Every contact needs a name (or remove the empty one).' };
+  }
 
   if (!input.force) {
     const key = name.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/(volleyball|vb|sports|s)+$/, '');
-    const matches = await sql<{ id: string; name: string; city: string | null; state: string | null; events: number }[]>`
+    const matches = await sql<DuplicateMatch[]>`
       select o.id, o.name, o.city, o.state,
              (select count(*)::int from events e where e.organizer_id = o.id) as events
         from organizers o
@@ -105,53 +115,54 @@ export async function createOrganizer(input: NewOrganizerInput): Promise<
   }
 
   const base = name
-    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
     .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'organization';
   const [clash] = await sql<{ id: string }[]>`select id from organizers where slug = ${base}`;
   const slug = clash ? `${base}-${Date.now().toString(36).slice(-4)}` : base;
 
-  const t = (v: string, max = 200) => v.trim().slice(0, max) || null;
-  const [row] = await sql<{ id: string }[]>`
-    insert into organizers (slug, name, city, state, website_url)
-    values (${slug}, ${name}, ${t(input.city, 80)}, ${state || null}, ${website || null})
-    returning id`;
-  await sql`
-    insert into organizer_private (organizer_id, origin, category, instagram, facebook, tiktok, social)
-    values (${row.id}, 'manual', ${t(input.category, 80)}, ${t(input.instagram)}, ${t(input.facebook)},
-            ${t(input.tiktok)}, ${t(input.social, 500)})
-    on conflict (organizer_id) do nothing`;
+  let website = f.website_url.trim();
+  if (website && !/^https?:\/\//i.test(website)) website = `https://${website}`;
 
-  // Primary contact (private table), marked primary.
-  const c = input.contact;
-  const contactName = `${c.first.trim()} ${c.last.trim()}`.trim();
-  if (contactName) {
-    await sql`
-      insert into organizer_contacts (organizer_id, name, title, email, phone, is_primary)
-      values (${row.id}, ${contactName.slice(0, 160)}, ${t(c.title, 80)}, ${t(c.email, 254)},
-              ${t(c.phone, 40)}, true)`;
+  const [row] = await sql<{ id: string }[]>`
+    insert into organizers (slug, name)
+    values (${slug}, ${name})
+    returning id`;
+
+  // The rest is exactly the profile's own Save, so a new organization and
+  // an edited one cannot end up stored differently.
+  const saved = await saveOrganizerProfile(row.id, { ...f, name, website_url: website });
+  const notes: string[] = [];
+  if (!saved.ok) notes.push(saved.message);
+
+  // Contacts in the order given. addOrganizerContact makes the first one
+  // primary when nobody was ticked, and stands down the old primary when
+  // a later one is.
+  for (const c of input.contacts) {
+    const res = await addOrganizerContact(row.id, c);
+    if (!res.ok) notes.push(`${c.name}: ${res.message}`);
   }
 
-  // Primary venue: link it and mark it home.
-  let venueNote = '';
-  if (input.venue?.kind === 'existing') {
-    await linkVenue(row.id, input.venue.id);
-    await sql`update organizer_venues set is_home = true
-               where organizer_id = ${row.id} and venue_id = ${input.venue.id}`;
-  } else if (input.venue?.kind === 'place') {
-    const res = await createVenueFromPlace(row.id, input.venue.place);
-    if (res.ok) {
-      await sql`update organizer_venues ov set is_home = true
-                  from venues v
-                 where ov.venue_id = v.id and ov.organizer_id = ${row.id}
-                   and v.google_place_id = ${input.venue.place.place_id}`;
+  let homeId: string | null = null;
+  for (const v of input.venues) {
+    if (v.kind === 'existing') {
+      const res = await linkVenue(row.id, v.id);
+      if (!res.ok) { notes.push(res.message); continue; }
+      if (v.is_home) homeId = v.id;
     } else {
-      venueNote = res.message;
+      const res = await createVenueFromPlace(row.id, v.place);
+      if (!res.ok) { notes.push(`${v.place.name}: ${res.message}`); continue; }
+      if (v.is_home) {
+        const [made] = await sql<{ id: string }[]>`
+          select id from venues where google_place_id = ${v.place.place_id} limit 1`;
+        homeId = made?.id ?? homeId;
+      }
     }
   }
-  if (venueNote) console.info(`[new organizer] venue not saved: ${venueNote}`);
+  if (homeId) await setHomeVenue(row.id, homeId);
 
+  if (notes.length) console.info(`[new organizer ${row.id}] ${notes.join(' | ')}`);
   revalidatePath('/admin/organizers');
-  return { ok: true, id: row.id };
+  return { ok: true, id: row.id, notes };
 }
 
 export async function listOrganizers(): Promise<OrganizerRow[]> {
@@ -863,6 +874,34 @@ function orNull(v: string | undefined): string | null {
   return t === '' ? null : t;
 }
 
+/**
+ * What is wrong with a profile form, or null. Shared by Save and by
+ * "+ New organization", which must refuse before it writes anything.
+ */
+function profileProblem(f: OrganizerProfileForm): string | null {
+  // organizers.state is guarded by a two-letter check constraint, so a
+  // half-typed "Mis" has to be refused here rather than blow up as a
+  // database error the form cannot explain.
+  const state = orNull(f.state)?.toUpperCase() ?? null;
+  if (state !== null && !/^[A-Z]{2}$/.test(state)) {
+    return 'State must be the two-letter code, like MO.';
+  }
+  if (!ORGANIZER_STATUSES.includes(f.status as (typeof ORGANIZER_STATUSES)[number])) {
+    return 'That is not one of the five statuses.';
+  }
+  // '' means not yet judged. 0 is a decision, so it must survive as 0.
+  const raw = (f.confidence_score ?? '').trim();
+  const score = raw === '' ? null : Number(raw);
+  if (score !== null && (!Number.isInteger(score) || score < 0 || score > 5)) {
+    return 'Confidence has to be one of the six steps.';
+  }
+  const due = orNull(f.next_action_on);
+  if (due !== null && !/^\d{4}-\d{2}-\d{2}$/.test(due)) {
+    return 'The next-action date needs to be a real date.';
+  }
+  return null;
+}
+
 /** Everything one organization is: public record, private record, people. */
 export async function organizerFull(id: string) {
   if (!(await isSignedIn())) return null;
@@ -909,29 +948,12 @@ export async function saveOrganizerProfile(
   const name = f.name.trim();
   if (!name) return { ok: false, message: 'An organization needs a name.' };
 
-  // organizers.state is guarded by a two-letter check constraint, so a
-  // half-typed "Mis" has to be refused here rather than blow up as a
-  // database error the form cannot explain.
+  const problem = profileProblem(f);
+  if (problem) return { ok: false, message: problem };
   const state = orNull(f.state)?.toUpperCase() ?? null;
-  if (state !== null && !/^[A-Z]{2}$/.test(state)) {
-    return { ok: false, message: 'State must be the two-letter code, like MO.' };
-  }
-
-  if (!ORGANIZER_STATUSES.includes(f.status as (typeof ORGANIZER_STATUSES)[number])) {
-    return { ok: false, message: 'That is not one of the five statuses.' };
-  }
-
-  // '' means not yet judged. 0 is a decision, so it must survive as 0.
   const raw = (f.confidence_score ?? '').trim();
   const score = raw === '' ? null : Number(raw);
-  if (score !== null && (!Number.isInteger(score) || score < 0 || score > 5)) {
-    return { ok: false, message: 'Confidence has to be one of the six steps.' };
-  }
-
   const due = orNull(f.next_action_on);
-  if (due !== null && !/^\d{4}-\d{2}-\d{2}$/.test(due)) {
-    return { ok: false, message: 'The next-action date needs to be a real date.' };
-  }
 
   await sql`
     update organizers set
@@ -951,13 +973,14 @@ export async function saveOrganizerProfile(
   await sql`
     insert into organizer_private (
       organizer_id, category, sport_slugs, surface_slugs, address, postal_code, courts,
-      booking_platform, phone, email, instagram, facebook, tiktok,
+      booking_platform, phone, email, instagram, facebook, tiktok, social,
       status, status_note, next_action, next_action_on, notes, confidence_score, origin
     ) values (
       ${id}, ${orNull(f.category)}, ${sports}, ${surfaces}, ${orNull(f.address)},
       ${orNull(f.postal_code)}, ${orNull(f.courts)},
       ${orNull(f.booking_platform)}, ${orNull(f.phone)}, ${orNull(f.email)},
       ${orNull(f.instagram)}, ${orNull(f.facebook)}, ${orNull(f.tiktok)},
+      ${orNull(f.social)?.slice(0, 500) ?? null},
       ${f.status}, ${orNull(f.status_note)}, ${orNull(f.next_action)},
       ${due}, ${orNull(f.notes)}, ${score}, 'manual'
     )
@@ -969,7 +992,7 @@ export async function saveOrganizerProfile(
       booking_platform = excluded.booking_platform,
       phone = excluded.phone, email = excluded.email,
       instagram = excluded.instagram, facebook = excluded.facebook,
-      tiktok = excluded.tiktok,
+      tiktok = excluded.tiktok, social = excluded.social,
       status = excluded.status, status_note = excluded.status_note,
       next_action = excluded.next_action, next_action_on = excluded.next_action_on,
       notes = excluded.notes,

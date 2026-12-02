@@ -133,6 +133,8 @@ export interface OrganizerProfileForm {
   instagram: string;
   facebook: string;
   tiktok: string;
+  /** Anything else — X, YouTube, Discord. Free text. */
+  social: string;
   status: string;
   status_note: string;
   next_action: string;

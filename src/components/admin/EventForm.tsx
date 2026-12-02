@@ -6,6 +6,7 @@ import { useFormStatus } from 'react-dom';
 import { saveEvent, submitEvent, type ActionState } from '@/lib/admin';
 import { DeleteEvent } from './DeleteEvent';
 import { PasteBox } from './PasteBox';
+import { TimeText } from './TimeText';
 import { OPEN_PLAY_MAX_WEEKS } from '@/lib/series-dates';
 import {
   BracketBuilder,
@@ -616,10 +617,10 @@ export function EventForm({
               />
 
               <Field label="Starts at" error={err('start_time')}>
-                <input type="time" name="start_time" step={300} {...text('start_time')} className="field" />
+                <TimeText name="start_time" value={v.start_time} onChange={(t) => set('start_time', t)} />
               </Field>
               <Field label="Ends at" error={err('end_time')}>
-                <input type="time" name="end_time" step={300} {...text('end_time')} className="field" />
+                <TimeText name="end_time" value={v.end_time} onChange={(t) => set('end_time', t)} />
               </Field>
 
               <input type="hidden" name="ends_on" value={seasonEnd} />
@@ -668,10 +669,11 @@ export function EventForm({
 
           {/* Every event type has a start time; only a tournament has a
               check-in. Tom, 3 Nov: "8am check-in, 9am first serve" is how
-              a flyer reads, so both belong on the form. step={300} gives
-              5-minute increments rather than all 1,440 minutes in a day;
-              the server still accepts any HH:MM so an existing 7:03 start
-              loaded for editing is not mangled. */}
+              a flyer reads, so both belong on the form. Every time on this
+              form is a typed box (TimeText) since 1 Dec -- Tom did not like
+              the clock pop-up, for tournaments, leagues or open play. The
+              server accepts any HH:MM, so an existing 7:03 start loaded for
+              editing is shown as "7:03 AM", not rounded. */}
           {v.event_type === 'tournament' && (
             <>
               <Field
@@ -680,12 +682,10 @@ export function EventForm({
                 error={err('check_in_time')}
                 auto={isAuto('check_in_time')}
               >
-                <input
-                  type="time"
+                <TimeText
                   name="check_in_time"
-                  step={300}
-                  {...text('check_in_time')}
-                  className="field"
+                  value={v.check_in_time}
+                  onChange={(t) => set('check_in_time', t)}
                 />
               </Field>
               <Field
@@ -694,12 +694,10 @@ export function EventForm({
                 error={err('meeting_time')}
                 auto={isAuto('meeting_time')}
               >
-                <input
-                  type="time"
+                <TimeText
                   name="meeting_time"
-                  step={300}
-                  {...text('meeting_time')}
-                  className="field"
+                  value={v.meeting_time}
+                  onChange={(t) => set('meeting_time', t)}
                 />
               </Field>
             </>
@@ -712,12 +710,10 @@ export function EventForm({
             error={err('start_time')}
             auto={isAuto('start_time')}
           >
-            <input
-              type="time"
+            <TimeText
               name="start_time"
-              step={300}
-              {...text('start_time')}
-              className="field"
+              value={v.start_time}
+              onChange={(t) => set('start_time', t)}
             />
           </Field>
           )}
