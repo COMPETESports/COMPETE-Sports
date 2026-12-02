@@ -44,7 +44,7 @@ event.
   SHA-256 stored, revocable)
 - Geocoding from a **bundled US postal table** (`zipcodes` npm). No Mapbox,
   no key, no bill — deliberately removed 2 Oct.
-- Playwright e2e + `node --test` units. **38 e2e + 13 unit, all passing.**
+- Playwright e2e + `node --test` units. **61 unit tests passing (1 Dec).**
 
 ### Commands
 ```bash
@@ -93,7 +93,7 @@ Other settled points:
 
 ## Decisions that are closed
 
-Written up fully in the claude.ai Project (`claude/decisions-locked.md`).
+Written up fully in `docs/claude/decisions-locked.md`.
 Short version — do not rebuild these without Tom reopening them:
 
 - **Ratings and reviews: cut.** Cold start, moderation liability, and
@@ -195,28 +195,50 @@ src/lib/
   legal.ts          entity, governing state, contact address
   organizers-admin.ts  the organizer list, profile, merge, contacts, venues
   organizer-fields.ts  types + constants for the above ('use server' split)
-  venues-admin.ts      venue list, merge, profile, delete
+  venues-admin.ts      venue list, merge (carries organizer links), profile, delete
+  organizer-venue-links.ts    linkVenueFromEvent — every save teaches the CRM
+  organizer-venue-options.ts  which venues to offer once an organizer is picked
   read-flyer.ts        the vision model that reads an event flyer
   crm.ts               RETIRED 9 Nov — reads work, all writes refuse
-supabase/           001 → 022, run in order. 016 is DELETED, not missing —
+supabase/           001 → 031, run in order. 016 is DELETED, not missing —
                     020 superseded it; the gap in the numbering is deliberate.
+docs/claude/        the long-form project docs (moved from claude.ai, 1 Dec)
+docs/project-files/ the SOW PDF
 scripts/            seed + the 2022-24 import pipeline
 tests/              *.spec.ts = Playwright, *.test.ts = node:test
 DEPLOY.md           step-by-step deployment
 ```
 
-**The long-form docs are NOT files on disk.** They live in the claude.ai
-Project knowledge base and are read with the Projects tool
-(`project_read`), never with Read/Glob/Grep. A path like
-`claude/work-split.md` is a Project doc path, not a filesystem path —
-looking for it on disk finds nothing. A session not attached to the
-COMPETE SPORTS Project cannot see them at all, and should ask rather
-than guess.
+**The long-form docs live in `docs/claude/`.** Since 1 Dec 2026 (the move
+to Claude Code) they are ordinary files in this repo and the master copy.
+Before that they lived only in the claude.ai Project "COMPETE SPORTS", and
+were copied here byte for byte (all 38, verified by checksum). Wherever an
+older doc or commit says `claude/<name>.md`, read `docs/claude/<name>.md`.
+`docs/claude/README.md` is the index.
 
 The ones worth reading, and only when a task needs them:
-`work-split.md` (everything outstanding, this week by day),
-`running-locally.md` (migrations and the dev server),
-`decisions-locked.md`, `design-system.md`, `dictionary.md`.
+- `docs/claude/work-split.md` — everything outstanding
+- `docs/claude/events-to-enter.md` — confirmed events to add, with sources,
+  plus the event-entry checklist
+- `docs/claude/working-with-tom.md` — Tom's full saved preferences
+- `docs/claude/scheduled-tasks.md` — what runs on its own, and the session
+  routines
+- `docs/claude/running-locally.md` — migrations and the dev server
+- `decisions-locked.md`, `design-system.md`, `dictionary.md`
+
+The SOW PDF is `docs/project-files/COMPETE SOW _ 09.2026.pdf`. It is a
+roadmap only, not a contract.
+
+**Still on claude.ai, not in the repo** (open them while signed in):
+- **Build progress page** — https://claude.ai/artifact/FW4ahP1wzYvYbCXzKF1ZR4
+- **Operating agreement draft** — https://claude.ai/artifact/K1AMUUcPzSfJ1GxvMgwWKK
+- **Legal scope for Polsinelli** — https://claude.ai/artifact/QMubBj7D67tDHhhtenv51c
+- **Privacy and terms (21 Oct text)** — https://claude.ai/artifact/4aYLLBzdNwbpEDK4MdxSud
+
+**The weekly "2027 schedule watch" scheduled task** (Mondays 6:47 AM
+Central) still writes its report to the claude.ai Project doc
+`claude/2027-schedule-watch.md`. The repo copy is a 1 Dec snapshot; see
+`docs/claude/scheduled-tasks.md`.
 
 ---
 
@@ -252,17 +274,26 @@ The ones worth reading, and only when a task needs them:
 - **Any SQL or Terminal command** gets one sentence on what it does, then
   the full how-to — which file, how to open it, where to paste it. Never
   assume he knows a step. He has asked for this more than once.
-- He commits and pushes through **GitHub Desktop**. Claude's shell has no
-  git identity and cannot commit for him — hand him a summary line and a
-  description instead. Commit frequently; that is his standing rule.
+- He commits and pushes through **GitHub Desktop**. Hand him a summary line
+  and a description, each in its own code block. Commit frequently; that is
+  his standing rule. (In Claude Code, Claude *can* commit from his Mac, but
+  only when Tom asks it to. Until he says otherwise, GitHub Desktop stays
+  his way.)
 - **Progress update at the start and end of every session**, in the
   build-progress page format.
 - Disagree *before* building, not after.
-- **Never run `npm install`** from Claude's Linux shell — it would replace
-  his macOS binaries. `tsc` runs fine; `npm run build` and the tests can
-  only run on his Mac.
+- **Claude Code runs on Tom's Mac** (since 1 Dec 2026). So `npm run build`,
+  `npm run test:unit` and the e2e tests now run directly — **run the build
+  and unit tests before handing over a commit**, rather than asking Tom to.
+  The old rule about never running `npm install` from a Linux shell no
+  longer applies. Still, don't add or upgrade packages without asking Tom.
 - **Migrations:** Claude writes the numbered `.sql`; Tom pastes it into the
   Supabase SQL Editor himself. Claude never runs one.
+- **Explain any new tool or term before asking him to use it.** Plain
+  language, short chunks, one step at a time. Full list in
+  `docs/claude/working-with-tom.md`.
+- **Honest data:** only verified information goes into the database. Leave
+  a field blank rather than guess.
 
 ---
 
@@ -291,8 +322,11 @@ assurance check** — standing instruction, 15 Nov 2026.
    a stale date on that page is the failure, not a missed task.
 3. **Keep the Google Calendar in step.** Every dated task is also an
    all-day event on **tommy@joincompete.com**'s calendar (calendarId
-   `tommy@joincompete.com`), written through the Google Calendar connector,
-   which is signed in as Tom's personal Gmail and has edit rights to the
+   `tommy@joincompete.com`). It is written through the Google Calendar
+   connector. In Claude Code, claude.ai connectors appear under `/mcp` when
+   Tom is logged in with his claude.ai account. If it is missing there, say
+   so rather than skipping the step. The connector is signed in as Tom's
+   personal Gmail and has edit rights to the
    business calendar (shared 17 Nov). Tom sees it in both accounts. NOT the
    "COMPETE" calendar inside the personal account. Moving a date on the page means
    moving the calendar event too; finishing a task means deleting it.
@@ -304,10 +338,14 @@ assurance check** — standing instruction, 15 Nov 2026.
 **At the end**, after the check, in this order:
 1. **Show what was built** — a screenshot or short walkthrough of each new
    feature. Tom is a visual learner; a feature he has not seen is not done.
-2. **Glossary** — add any new term from the session to the Project doc
-   `claude/dictionary.md` (read it first; write the whole doc back).
-3. **Progress page** — the build-progress artifact updated in place with
-   two reports: this session, and the whole project.
+2. **Glossary** — add any new term from the session to
+   `docs/claude/dictionary.md`.
+3. **Progress page** — the build-progress artifact
+   (https://claude.ai/artifact/FW4ahP1wzYvYbCXzKF1ZR4) updated in place
+   with two reports: this session, and the whole project. If this Claude
+   Code session has no tool that can edit claude.ai artifacts, write the
+   two reports in the chat instead. Tom then pastes them into a short
+   claude.ai chat that updates the page.
 4. **Hand-off note** — update "State, as of" below, so a brand-new
    conversation starts fully briefed.
 5. **Commit** — the build check, then the GitHub Desktop summary +
@@ -318,22 +356,53 @@ assurance check** — standing instruction, 15 Nov 2026.
    free, no notifications: what was done, tomorrow's tasks (Tom's and the
    next session's), and the build-progress link.
 
-## State, as of 23 Nov 2026 (end of session)
+## State, as of 1 Dec 2026 (end of session — the move to Claude Code)
 
 **Live at https://www.joincompete.com.** Always use www.joincompete.com/admin
 (Vercel one-off deployment URLs are not on the Google key's list). Email via
 Resend works; receiving stays off.
 
-**Data:** Migrations 001–030 run (016 deleted on purpose); next is **031** (player profile round two). Live 23 Nov 4:29 PM: 63 upcoming events in 13 states, 27 in 2027, 591 all seasons, 1,588 orgs (108 listed), 186 venues (32 exact pins) — read from /api/stats. Tom entered the
-Belleville IL events, Missouri Sand Volleyball events and a Stratman event
-on 21 Nov. Research doc for adding events: "Adult volleyball events near
-St. Louis — winter 2026–27" (Docs artifact E3tEVWPhc6swcWWZuf3zCV) —
-~25 confirmed, the rest "check first".
+**Data:** Migrations 001–031 run (016 deleted on purpose). **Next is 032**
+(player profile round two — it was 031 until 30 Nov). Live 1 Dec 7:07 PM
+Central, from /api/stats: 63 upcoming events in 14 states, 28 in 2027, 595
+all seasons, 1,582 orgs (107 listed), 195 venues (42 exact pins), 2,762
+brackets.
 
-**How Tom runs migrations (settled 21 Nov — do NOT overcomplicate):** open
-the .sql file, copy all, paste into the Supabase web SQL editor, Run. No
-psql, no Homebrew, nothing local. Terminal is for `cd ~/Desktop/COMPETE-Sports`
-then npm/git only. Explain any new term or tool BEFORE giving a command.
+**This chat moved to Claude Code on 1 Dec.** Everything from the claude.ai
+Project is now in `docs/claude/` (see "Where things are"). The weekly watch
+task keeps running in claude.ai.
+
+**Built 30 Nov – 1 Dec (all pushed; last code commit fc3f370):**
+- **Organizer ↔ venue, the boxes talk to each other.** On the event form,
+  picking an organizer makes the venue box offer that organizer's venues on
+  click (home first, then most used), with counts like "3 of theirs · 12 in
+  all". `organizer-venue-options.ts` (pure, tested), `VenueSearch` props
+  `organizerName` / `organizerVenues` / `excludeIds` / `footnote`.
+- **Staff saves attach the picked organizer by id**, not by a slug of the
+  name (hidden `organizer_id` on the staff form, name must still match).
+- **Every staff save and every approved submission links its venue to the
+  organizer** (`linkVenueFromEvent` in `organizer-venue-links.ts`,
+  source 'event'; the first venue becomes home if the organizer has none).
+  Pending and declined submissions teach the CRM nothing.
+- **Migration 031** caught up the links for events saved since 4 Nov: 175
+  links, 114 organizers, each with exactly one home.
+- **Bulk move.** Organizer → Event History → "Move these N events to…" on
+  every venue group, including "No venue recorded"
+  (`moveOrganizerEvents`). Only that organizer's events move. It offers to
+  delete the old venue once it is empty. The refresh is held back until
+  that question is answered (`finishMove`). Used live: Chucktown's 20
+  "Charleston" events moved to Gahagan Park (now 42).
+- **Venue page: "Merge this venue into another…"** with a search, for
+  city-named placeholders (`MergeInto`). `mergeVenues` now carries organizer
+  links across instead of losing them to the cascade.
+- 61 unit tests pass (`tests/organizer-venues.test.ts` is new).
+
+**Checked 1 Dec — no duplicate events.** Same-name groups are different
+nights: Fire Fighters Mon/Tue/Wed/Thu/Fri/Sun, Winter 1 Mon/Wed/Sun,
+Washington Wed/Thu, Chucktown Sat/Sun, and KC Revco a biweekly series.
+Several slugs carry the wrong weekday (e.g. the Tuesday league's slug says
+"monday-league") because slugs are minted from the first name saved. That
+is cosmetic, but worth knowing.
 
 **Built 22–23 Nov (all pushed; last commit c051e67):**
 - **Public "List an event" (/submit)** — verified accounts only, full EventForm in
@@ -384,19 +453,48 @@ then npm/git only. Explain any new term or tool BEFORE giving a command.
   orange, then calamansi yellow — rejected). Watch whether Wenge is too
   dark on the dark map. Homepage title centered.
 - Eggnog background: ON HOLD (Tom didn't like it).
-- Tests: 56 unit tests pass (run in VM with a separate tsx in /tmp;
-  project node_modules are macOS binaries).
+- Tests: 56 unit tests passed at the time.
 
 **Decided earlier (see specs):** tournament rules and profile decisions in
-`claude/tournament-engine-spec.md` and `claude/sports-and-player-profile-spec.md`.
+`docs/claude/tournament-engine-spec.md` and `docs/claude/sports-and-player-profile-spec.md`.
 
-**Business (Tom's), all still open and due — review at session start:**
-SS-4 fax (ref 101), choose lawyer (Pete, Polsinelli), rotate DB password,
-bank visit Tue 24 9 AM (needs EIN — call first),
-calls to Flannagan's and Players Sport & Social, terms & privacy, venue
-pins, remaining 2027 events; operating agreement Mon 23.
+**Business (Tom's) — review at session start, dates are on the progress
+page and the calendar:** SS-4 fax for the EIN (ref 101; set for 30 Nov 2 PM —
+confirm it went), choose the lawyer (Pete, Polsinelli; BAMSL for referrals),
+operating agreement, terms & privacy questions, rotate the DB password,
+calls to Flannagan's and Players Sport & Social, Together Credit Union
+business account (only once the EIN arrives).
 
-**Next, in order — start here:**
+**Left undone on 1 Dec — do these first in Claude Code:**
+1. **Delete the 5 empty placeholder venues** — Tom approved this on 1 Dec.
+   The admin session had signed out before it could be done. They are
+   "Charleston" (Charleston SC, 0 events) and four named "Grass" (Charleston
+   SC, Greenville SC, Hendersonville TN, Knoxville TN). Each venue page has
+   the delete button; check it still says 0 events first.
+2. **Enter the confirmed events** in `docs/claude/events-to-enter.md`: CCA
+   Indianapolis (14), Springfield-Greene (3), LXC Louisville (2), Franklin TN
+   (3). **The CCA Dec 4 tournament closes Dec 3.** Tom plans to enter these
+   himself. Use the checklist at the top of that file.
+3. **Venue pins** for venues with upcoming events (`/admin/venues/pins`).
+4. **Delete `OrganizerList.tsx` and `OrganizerDetails.tsx`** if still unused
+   (from work-split A7).
+
+**New requests from Tom (1 Dec) — build these first:**
+- **Share button on event pages.** On phones, open the native share sheet
+  (Web Share API: Messages, WhatsApp, etc). On desktop, fall back to "Copy
+  link" with a "Link copied" confirmation. The link preview (og image) is
+  already built. ~30 min.
+- **Typed time fields.** Check-in, Captain's meeting and First serve become
+  plain text boxes, with no clock pop-up. Tom didn't like the look. Accept
+  "8am", "8:30 pm" and "0830", and tidy to "8:30 AM" on blur. Proposed doing
+  the same for the league start/end time — **confirm with Tom.** He may
+  brainstorm a nicer design later. ~30 min.
+- **"+ New organization" laid out like the organizer profile.** Same tabs
+  and fields — Organization Information, Contacts, Pipeline, Venues (Event
+  History appears after the first event). Fill any tab and save once. Keep
+  the duplicate-name warning. It replaces NewOrganizerForm. 2–3 hours.
+
+**Next, in order, after those:**
 0. **SECURITY & DATA PROTECTION REVIEW — highest priority (Tom, 19 Nov),
    still not started.** Sign-up/sign-in abuse (Turnstile), admin auth
    (single shared ADMIN_PASSWORD?), secrets and the unrotated DB password,
@@ -406,8 +504,10 @@ pins, remaining 2027 events; operating agreement Mon 23.
 1. **"My submitted events"** page (status, edit/cancel/reschedule) and the
    **organizer "claim" flow** for people who tick "I run this event".
 2. **Explain Cloudflare Turnstile** (Tom asked).
-3. **Player profile round two** — three pages, migration **031**.
+3. **Player profile round two** — three pages, migration **032**.
 4. Tournament engine pieces 4–7 while Tom works.
 5. Organizer pages → `VenueSearch` (15 min).
+6. **Tom asked to be reminded** to decide on a recurring progress-page
+   check-in (a scheduled task). Ask once.
 
 Dated tasks: build-progress artifact (top) and tommy@joincompete.com's calendar.
