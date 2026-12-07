@@ -6,7 +6,6 @@ import { revalidatePath } from 'next/cache';
 import {
   AGE_BRACKETS,
   accountByEmail,
-  claimOwnOrganizer,
   consumeToken,
   currentAccount,
   emailProblem,
@@ -538,25 +537,10 @@ export async function saveHost(_prev: FormState, data: FormData): Promise<FormSt
     about,
   });
 
-  // An organizer already in the database is matched on the account's OWN
-  // confirmed address, never on the contact email typed above. Organizer
-  // contact emails are printed on every event page, so trusting the typed
-  // field would let anyone claim somebody else's events by copying an address
-  // off the site.
-  const claim = await claimOwnOrganizer(account);
-
+  // Matching an account to an organizer by email address was switched off
+  // on 7 Dec: an organizer page now comes only through a claim that Tom
+  // checks by phone, then a claim code (see organizer-pages.ts).
   revalidatePath('/account/host');
-
-  if (claim.status === 'claimed') {
-    return { notice: 'Saved — and the events already listed under your email are now yours.' };
-  }
-  if (claim.status === 'unverified') {
-    return {
-      notice:
-        'Saved. There are events already listed under your email — confirm your ' +
-        'email address and they will be attached to this profile.',
-    };
-  }
   return { notice: 'Saved.' };
 }
 

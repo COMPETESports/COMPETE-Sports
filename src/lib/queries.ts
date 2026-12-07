@@ -732,3 +732,22 @@ export async function setEventFeatured(id: string, featured: boolean): Promise<v
           else null end
     where id = ${id}`;
 }
+
+/**
+ * An organizer's upcoming events, for their public page (7 Dec). The
+ * discovery view carries no organizer id, so the filter is a subquery
+ * on events (a join would make playsBetween's bare column names
+ * ambiguous); everything shown is still read from the view, the same way a
+ * search result is.
+ */
+export async function getOrganizerUpcomingEvents(organizerId: string): Promise<DiscoveryEvent[]> {
+  const rows = await sql<DiscoveryEvent[]>`
+    select *, null::double precision as distance_miles
+      from event_discovery
+     where id in (select id from events where organizer_id = ${organizerId})
+       and status = 'approved'
+       and ${playsBetween(today(), null)}
+     order by ${nextOn(today())}
+     limit 60`;
+  return rows.map(normalise);
+}

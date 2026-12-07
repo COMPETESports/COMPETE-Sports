@@ -14,6 +14,7 @@ import { isSignedIn } from '@/lib/auth';
 const SECTIONS = [
   { href: '/admin/events', label: 'Events', note: 'Enter and publish' },
   { href: '/admin/organizers', label: 'Organizers', note: 'Who runs them' },
+  { href: '/admin/claims', label: 'Claims', note: 'Organizers asking for their page' },
   { href: '/admin/venues', label: 'Venues', note: 'Where they happen' },
   { href: '/admin/players', label: 'Players', note: 'Who has signed up' },
   { href: '/admin/compliance', label: 'Compliance', note: 'Age and consent' },

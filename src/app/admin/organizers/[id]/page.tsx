@@ -10,6 +10,8 @@ import { qualifySurfaces } from '@/lib/organizer-fields';
 import { DeleteOrganizer } from '@/components/admin/DeleteOrganizer';
 import { MoveEvents } from '@/components/admin/MoveEvents';
 import { venuesForOrganizer } from '@/lib/organizer-venue-options';
+import { getOrganizerAccess } from '@/lib/organizer-pages';
+import { OrganizerAccess } from '@/components/admin/OrganizerAccess';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Organizer', robots: { index: false, follow: false } };
@@ -35,12 +37,13 @@ export default async function OrganizerPage({
   const found = await organizerProfile(id);
   if (!found) notFound();
 
-  const [linkedVenues, allVenues, full, taxonomy, categories] = await Promise.all([
+  const [linkedVenues, allVenues, full, taxonomy, categories, access] = await Promise.all([
     organizerVenues(id),
     loadVenueOptions(),
     organizerFull(id),
     loadSportSurfaceOptions(),
     organizerCategories(),
+    getOrganizerAccess(id),
   ]);
 
   // organizerProfile already proved this organizer exists and the caller
@@ -192,6 +195,8 @@ export default async function OrganizerPage({
       </p>
 
       <MergeOrganizer winnerId={o.id} winnerName={o.name} siblings={siblings} />
+
+      {access && o.slug && <OrganizerAccess organizerId={o.id} slug={o.slug} access={access} />}
 
       <OrganizerProfile
         id={o.id}

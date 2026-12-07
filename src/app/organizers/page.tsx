@@ -49,8 +49,8 @@ export default async function OrganizersPage() {
             players to you.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/join?as=organizer" className="btn-primary !py-3">
-              List your events
+            <Link href="/account/host" className="btn-primary !py-3">
+              Claim your page
             </Link>
             <Link href="/events" className="btn-ghost !py-3">
               See what is on COMPETE
@@ -71,7 +71,7 @@ export default async function OrganizersPage() {
           />
           <Point
             title="Your contact details stay private"
-            body="We publish your event and a link to your own page. Your phone number and email are never shown publicly and never sold — they exist so we can reach you, not so anyone else can."
+            body="We publish your event and a link to your own page. Your phone number and email are never sold, and stay off the site unless you choose to show them."
           />
         </section>
 
@@ -83,10 +83,10 @@ export default async function OrganizersPage() {
               you are listing events or playing in them.
             </Step>
             <Step n={2} title="Tell us who you are">
-              Organization name, how players reach you, and where you run
-              events. If COMPETE already lists events under your name, this is
-              where you claim them — they become yours to correct and keep
-              current.
+              Find your organization and send a claim. A real person at
+              COMPETE calls you, then texts you a claim code — nothing on your
+              page changes until you enter it. If COMPETE already lists events
+              under your name, they become yours to keep current.
             </Step>
             <Step n={3} title="Add your events">
               Date, venue, formats, divisions, entry fee, and where to
@@ -118,7 +118,7 @@ export default async function OrganizersPage() {
             Players are never charged to find your event.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/join?as=organizer" className="btn-primary">
+            <Link href="/account/host" className="btn-primary">
               Get started
             </Link>
             <Link href="/submit" className="btn-ghost">

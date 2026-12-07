@@ -25,6 +25,7 @@ import { SaveButton } from '@/components/account/SaveButton';
 import { ShareButton } from '@/components/ShareButton';
 import { currentAccount } from '@/lib/accounts';
 import { getRelation } from '@/lib/my-events';
+import { getEventOrganizerLink } from '@/lib/organizer-pages';
 import { GENDER_LABELS } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -86,6 +87,10 @@ export default async function EventDetailPage({
 
   const account = await currentAccount();
   const relation = account ? await getRelation(account.id, event.id) : null;
+  // Where the organizer's name links, and the email to show -- only one the
+  // organizer chose to show (Tom, 7 Dec: emails stay off the public site
+  // unless they decide otherwise).
+  const organizerLink = await getEventOrganizerLink(event.id);
 
   // Search engines show tournaments as events when the page says so plainly.
   const jsonLd = {
@@ -296,7 +301,18 @@ export default async function EventDetailPage({
                 <Detail label="Payout / prizes" value={event.payout_text} small />
               )}
               {event.organizer_name && (
-                <Detail label="Organizer" value={event.organizer_name} small />
+                organizerLink ? (
+                  <div>
+                    <dt className="t-mono text-[10px] uppercase tracking-[0.15em] text-[color:var(--faint)]">Organizer</dt>
+                    <dd className="mt-1 text-sm">
+                      <Link href={`/organizers/${organizerLink.slug}`} className="text-[color:var(--surf-ink)] hover:underline">
+                        {event.organizer_name} →
+                      </Link>
+                    </dd>
+                  </div>
+                ) : (
+                  <Detail label="Organizer" value={event.organizer_name} small />
+                )
               )}
             </dl>
 
@@ -316,14 +332,14 @@ export default async function EventDetailPage({
             </p>
           </div>
 
-          {event.organizer_email && (
+          {organizerLink?.email && (
             <div className="panel p-5">
               <p className="t-kicker mb-2 text-[color:var(--muted)]">Questions</p>
               <a
-                href={`mailto:${event.organizer_email}?subject=${encodeURIComponent(event.name)}`}
+                href={`mailto:${organizerLink.email}?subject=${encodeURIComponent(event.name)}`}
                 className="break-all text-sm text-[color:var(--surf-ink)] hover:underline"
               >
-                {event.organizer_email}
+                {organizerLink.email}
               </a>
             </div>
           )}

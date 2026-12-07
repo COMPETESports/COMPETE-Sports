@@ -10,6 +10,7 @@ import { geocode } from './geocode';
 import { currentAccount } from './accounts';
 import { sendMail } from './mailer';
 import { linkVenueFromEvent } from './organizer-venue-links';
+import { getManagedOrganizer, logTrustedPublish, type ManagedOrganizer } from './organizer-pages';
 
 /**
  * The Phase 1 admin-managed event entry workflow: create, edit and
@@ -212,6 +213,7 @@ export async function matchPublicOrganizers(
 
 /** Submissions one account can make in 24 hours. */
 const SUBMISSIONS_PER_DAY = 5;
+const ORGANIZER_SUBMISSIONS_PER_DAY = 30;
 
 /**
  * The public submission form (22 Nov 2026). Signed-in accounts with a
@@ -232,17 +234,24 @@ export async function submitEvent(
     };
   }
 
+  // Before migration 032 runs there are no managed organizers, and the
+  // public form must keep working.
+  const managed = await getManagedOrganizer(account.id).catch(() => null);
+  // An organizer posting a season of their own events needs more room
+  // than a player sharing one they heard about.
+  const limit = managed ? ORGANIZER_SUBMISSIONS_PER_DAY : SUBMISSIONS_PER_DAY;
+
   const [{ n }] = await sql<{ n: number }[]>`
     select count(*)::int as n from events
      where submitted_by = ${account.id} and submitted_at > now() - interval '1 day'`;
-  if (n >= SUBMISSIONS_PER_DAY) {
+  if (n >= limit) {
     return {
       ok: false,
-      message: `That's ${SUBMISSIONS_PER_DAY} events in the last day, which is the limit for now. Try again tomorrow, or email hello@joincompete.com.`,
+      message: `That's ${limit} events in the last day, which is the limit for now. Try again tomorrow, or email hello@joincompete.com.`,
     };
   }
 
-  const result = await persistEvent(formData, { kind: 'submission', accountId: account.id });
+  const result = await persistEvent(formData, { kind: 'submission', accountId: account.id, managed });
   if (result.ok && result.saved) {
     console.info(`[submission] ${result.saved.id} from account ${account.id}`);
   }
@@ -323,7 +332,18 @@ export async function reviewSubmission(
  * not change anything that already exists: an existing venue's address and
  * pin, or an existing organizer's name and email, stay as staff left them.
  */
-type SaveMode = { kind: 'staff' } | { kind: 'submission'; accountId: string };
+type SaveMode =
+  | { kind: 'staff' }
+  | {
+      kind: 'submission';
+      accountId: string;
+      /**
+       * The organizer this account runs, if a claim code made it theirs
+       * (7 Dec). Their own events attach to their own page; a Trusted
+       * organizer's go live without review, and each is logged.
+       */
+      managed?: ManagedOrganizer | null;
+    };
 
 /**
  * NOT exported, on purpose. In a 'use server' file every exported async
@@ -397,8 +417,15 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
   }
   const input = parsed.data;
   // A submission is always 'pending' -- set here, after validation, so the
-  // form can never ask for anything else.
-  const status: string = staff ? input.status : 'pending';
+  // form can never ask for anything else. The one exception: a Trusted
+  // organizer posting under their own organization (Tom, 7 Dec), whose
+  // events go live at once and are logged.
+  const pickedOrganizerEarly = String(formData.get('organizer_id') ?? '');
+  const ownOrganizer =
+    mode.kind === 'submission' && mode.managed && pickedOrganizerEarly === mode.managed.id
+      ? mode.managed
+      : null;
+  const status: string = staff ? input.status : ownOrganizer?.trusted ? 'approved' : 'pending';
 
   // The public form asks who to contact at the organization (Tom, 22 Nov),
   // so Tom can confirm the event before approving it. Required there.
@@ -512,10 +539,14 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
 
   // ---- organizer ----
   let organizerId: string | null = null;
+  // An organizer posting their own event: it goes on their organization,
+  // whether or not it has a public event yet. The id was checked against
+  // the account in submitEvent, not taken from the form on trust.
+  if (ownOrganizer) organizerId = ownOrganizer.id;
   // A submitter who picked an existing organization from the matches gets
   // that record -- but only one already public on COMPETE, so the id can't
   // be used to attach an event to an arbitrary CRM record.
-  if (!staff && /^[0-9a-f-]{36}$/i.test(pickedOrganizer)) {
+  if (!staff && !organizerId && /^[0-9a-f-]{36}$/i.test(pickedOrganizer)) {
     const [picked] = await sql<{ id: string }[]>`
       select o.id from organizers o
        where o.id = ${pickedOrganizer}
@@ -716,11 +747,26 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
   revalidatePath('/admin/events');
   const [saved] = await sql<{ slug: string }[]>`select slug from events where id = ${eventId}`;
 
+  if (ownOrganizer?.trusted && status === 'approved' && mode.kind === 'submission') {
+    await logTrustedPublish({
+      organizerId: ownOrganizer.id, accountId: mode.accountId,
+      eventId, eventName: input.name, venueId,
+    });
+    revalidatePath(`/organizers/${ownOrganizer.slug}`);
+    return {
+      ok: true,
+      message: 'Live now — it’s in COMPETE search and on your page.',
+      saved: { id: eventId, slug: saved?.slug ?? '', status },
+    };
+  }
+
   if (!staff) {
     revalidatePath('/admin');
     return {
       ok: true,
-      message: 'Thanks — your event is in the review queue. We will email you when it is approved.',
+      message: ownOrganizer
+        ? 'Sent for review — usually live within a day. It’s listed under “Your events” meanwhile.'
+        : 'Thanks — your event is in the review queue. We will email you when it is approved.',
       saved: { id: eventId, slug: saved?.slug ?? '', status },
     };
   }

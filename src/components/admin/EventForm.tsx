@@ -126,6 +126,7 @@ export function EventForm({
   values,
   options,
   mode = 'staff',
+  asOrganizer,
 }: {
   values: EventFormValues;
   /**
@@ -134,6 +135,13 @@ export function EventForm({
    * status, draft or delete controls.
    */
   mode?: 'staff' | 'submit';
+  /**
+   * Submit mode, from an organizer's own page (7 Dec): the event is theirs,
+   * so the organization is fixed and the "who's submitting" and contact
+   * questions are skipped. The server checks the account really manages
+   * this organizer; this only shapes the form.
+   */
+  asOrganizer?: OrganizerOption;
   options: {
     surfaces: RefOption[];
     formats: FormatOption[];
@@ -190,7 +198,7 @@ export function EventForm({
    */
   const [pickedOrganizerId, setPickedOrganizerId] = useState('');
   const organizer = useMemo(() => {
-    if (submitting) return null;
+    if (submitting) return asOrganizer ?? null;
     const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
     const name = norm(v.organizer_name ?? '');
     if (!name) return null;
@@ -198,7 +206,7 @@ export function EventForm({
     if (picked && norm(picked.name) === name) return picked;
     const same = options.organizers.filter((o) => norm(o.name) === name);
     return same.length === 1 ? same[0] : null;
-  }, [submitting, v.organizer_name, pickedOrganizerId, options.organizers]);
+  }, [submitting, asOrganizer, v.organizer_name, pickedOrganizerId, options.organizers]);
   const organizerVenues = useMemo(
     () => venuesForOrganizer(organizer?.venues, options.venues),
     [organizer, options.venues],
@@ -465,9 +473,21 @@ export function EventForm({
               Sending the id means saveEvent attaches the event to THIS
               record, rather than re-deriving one from a slug of the name. */}
           {!submitting && <input type="hidden" name="organizer_id" value={organizer?.id ?? ''} />}
+          {asOrganizer && (
+            <div className="sm:col-span-2">
+              <input type="hidden" name="organizer_id" value={asOrganizer.id} />
+              <input type="hidden" name="organizer_name" value={asOrganizer.name} />
+              <input type="hidden" name="submitter_role" value="organizer" />
+              <p className="label">Organization</p>
+              <p className="t-head mt-1 text-base">{asOrganizer.name}</p>
+              <p className="mt-1 text-xs text-[color:var(--muted)]">
+                Listed on your page and in COMPETE search once it&apos;s live.
+              </p>
+            </div>
+          )}
           {/* Public form (Tom, 23 Nov): who is submitting decides what
               happens next -- an organizer is claiming the organization. */}
-          {submitting && (
+          {submitting && !asOrganizer && (
             <fieldset className="sm:col-span-2">
               <legend className="label">Who&apos;s submitting? {err('submitter_role') && (
                 <span className="text-[color:var(--coral-ink)]"> — {err('submitter_role')}</span>
@@ -501,6 +521,7 @@ export function EventForm({
               </div>
             </fieldset>
           )}
+          {!asOrganizer && (
           <Field
             label="Organization name"
             hint={submitting ? 'Start typing — pick it if it’s already on COMPETE.' : undefined}
@@ -514,6 +535,7 @@ export function EventForm({
               <input name="organizer_name" {...text('organizer_name')} className="field" />
             )}
           </Field>
+          )}
           {!submitting && (
             <Field label="Organizer email" error={err('organizer_email')} auto={isAuto('organizer_email')}>
               <input type="email" name="organizer_email" {...text('organizer_email')} className="field" />
@@ -521,7 +543,7 @@ export function EventForm({
           )}
           {/* Public form only (Tom, 22 Nov): who to contact to confirm the
               event. Stored privately, never shown on the site. */}
-          {submitting && (
+          {submitting && !asOrganizer && (
             <>
               {/* Stacked, one per row, in the order someone reads a business
                   card (Tom, 22 Nov). */}

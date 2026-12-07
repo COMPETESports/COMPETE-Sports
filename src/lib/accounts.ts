@@ -609,47 +609,6 @@ export async function saveHostProfile(
   });
 }
 
-/**
- * Links a host to an organizer already in the database, so the events they
- * have run stay attached to them.
- *
- * The match is against the account's **own confirmed** email address, not
- * the contact email typed into the form. Organizer contact emails are public
- * — they are printed on every event page — so trusting the typed field would
- * let anybody claim Gateway Beach Series by typing its address, and the
- * "unclaimed only" rule would then lock the real organizer out permanently.
- *
- * Returns 'unverified' when the address matches but the account has not
- * confirmed its email yet, so the caller can say what is missing rather than
- * silently doing nothing.
- */
-export async function claimOwnOrganizer(
-  account: Account,
-): Promise<{ status: 'claimed'; organizerId: string } | { status: 'none' | 'unverified' }> {
-  const candidates = await sql<{ id: string }[]>`
-    select o.id from organizers o
-     where lower(o.contact_email) = ${normaliseEmail(account.email)}
-       and not exists (select 1 from host_profiles h where h.organizer_id = o.id)
-     limit 1
-  `;
-  const organizerId = candidates[0]?.id;
-  if (!organizerId) return { status: 'none' };
-  if (!account.email_verified_at) return { status: 'unverified' };
-
-  // The unique index on host_profiles.organizer_id is the real arbiter, so
-  // two people racing for the same organizer cannot both win. Losing the
-  // race is not an error worth showing anybody.
-  try {
-    await sql`
-      update host_profiles set organizer_id = ${organizerId}
-       where account_id = ${account.id}
-    `;
-  } catch {
-    return { status: 'none' };
-  }
-  return { status: 'claimed', organizerId };
-}
-
 // ---------------------------------------------------------------------
 // SMS consent
 // ---------------------------------------------------------------------

@@ -649,6 +649,25 @@ export async function mergeOrganizers(
     update prospect_interactions set organizer_id = ${winnerId}
      where organizer_id = ${loserId}`;
 
+  // ---- organizer pages (032, 7 Dec) ----
+  // Followers follow the organization. A player following both keeps one.
+  await sql`
+    insert into organizer_follows (account_id, organizer_id, created_at)
+    select account_id, ${winnerId}, created_at
+      from organizer_follows where organizer_id = ${loserId}
+    on conflict (account_id, organizer_id) do nothing`;
+  // The page's manager moves across only if the winner has none: one
+  // manager per organization, and a merge must not hand anyone a page
+  // that somebody else already runs.
+  await sql`
+    update host_profiles set organizer_id = ${winnerId}
+     where organizer_id = ${loserId}
+       and not exists (select 1 from host_profiles where organizer_id = ${winnerId})`;
+  await sql`update organizer_claims set organizer_id = ${winnerId} where organizer_id = ${loserId}`;
+  await sql`
+    insert into organizer_access_log (organizer_id, actor, action, detail)
+    values (${winnerId}, 'staff', 'merged', ${`Merged "${loser.name}" into this organization.`})`;
+
   await sql`delete from organizers where id = ${loserId}`;
 
   revalidatePath('/admin/organizers');
