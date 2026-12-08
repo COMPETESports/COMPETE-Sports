@@ -359,6 +359,30 @@ really do run one bracket across several days.
 
 ---
 
+## One event per day — 8 Dec 2026
+
+Tom, settling the Waupaca Boatride question left open in
+`event-submission-spec.md` §3: *"Saturday and Sunday events although similar, need to be listed as individual events because a player may only want to view one day and play - they may not register for both days."*
+
+**A tournament weekend or festival is entered as one event per day.** Each
+day has its own offerings (SSOVA: men's/women's Saturday, coed Sunday;
+Waupaca: grass doubles and coed quads Friday, triples Saturday, coed and
+reverse coed Sunday). A player looking for "this Saturday" should see only
+Saturday. This applies to large organizers too: SSOVA's ~35 weekends are
+~70 events.
+
+- Make the next day with **Duplicate** (the 28 Oct main path).
+- An event has one venue, so a day split across venues is one event per
+  venue.
+- **Still one event:** a bracket that genuinely spans days on one
+  registration (pool Saturday, playoffs Sunday; AVP qualifier → main draw).
+  That keeps the multi-day branch and `bracket_date`.
+- The **event series umbrella** is now the way to group the days under one
+  name ("Waupaca Boatride 2027"), so seventy SSOVA listings don't read as
+  seventy unrelated tournaments. Not built yet.
+
+---
+
 ## Submission form — one change from the wireframe
 
 The frame marks **every** section Required, amenities included. An organizer

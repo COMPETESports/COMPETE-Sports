@@ -12,6 +12,11 @@ Simple, effective, efficient.** Every decision below is measured against it.
 
 ---
 
+> **8 Dec 2026, Tom:** back-to-back days are **always** separate events,
+> one per day, including Waupaca Boatride and SSOVA weekends. One event
+> across days only where one registration covers a bracket that spans the
+> days. See `decisions-locked.md`, "One event per day".
+
 ## Part 0 — What "multi-day" actually means · 28 October
 
 Three attempts went past the real distinction. Tom named it:

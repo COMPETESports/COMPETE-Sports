@@ -75,6 +75,11 @@ Signed organizer partners are explicitly *not* a launch requirement.
   off their plate, so they can focus on running the event and on the
   player experience.
 
+**And to build real community** (Tom, 8 Dec 2026): use digital technology
+to create and strengthen *in-person* community — relationships, new
+friendships and connections made through what we love doing together.
+The app is the doorway; the court is where it happens.
+
 ### Core operating values
 
 *Tom, 8 Dec 2026.* COMPETE's operating values are founded in Christian
@@ -424,7 +429,9 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 7 Dec 2026 | Player and organizer emails are branded: the COMPETE logo, one look, a plain-text copy always sent with them | Tom |
 | 7 Dec 2026 | Password fields get a Show / Hide button; profile choices stack in one column on desktop and phone | Tom |
 | 8 Dec 2026 | **Mission** set: serve players by making events easier to discover, and serve organizers by taking the admin work off their plate so they can focus on the event and the player experience | Tom |
+| 8 Dec 2026 | Mission adds the goal of using digital technology to create in-person community: relationships, friendships and connections through playing together | Tom |
 | 8 Dec 2026 | **Core operating values founded in Christian values** (seven values, the Fruit of the Spirit, creating value for stakeholders), §2 | Tom |
+| 8 Dec 2026 | **One event per day.** Weekends and festivals are listed one event per day, because each day has its own offerings and players register by day (settles the Waupaca question from 28 Oct). The event series umbrella groups them | Tom |
 
 ---
 
@@ -511,6 +518,7 @@ its date is moved, with a "moved from" note, rather than left stale.
 | ~~T7~~ | ~~Run migration 035~~ **Done 7 Dec** (Volleyball live; 21 sports coming soon) | T | ✅ |
 | T8 | Re-send a test claim and approve it: check the claimant lands in Contacts | T + C | Open |
 | T9 | Check the email preview page (Admin → /admin/email-preview) and a real confirm email | T | Open |
+| T10 | Event series umbrella: group per-day events under one name (Waupaca Boatride 2027; SSOVA's ~70 days) | C | Needed before entering SSOVA in bulk |
 
 ### For the lawyer, when engaged
 
@@ -544,3 +552,4 @@ account (§E). Also: highlights (user video) before that feature is built.
 | 7 Dec 2026 | D1 held until after launch; D2 decided (volleyball only); no earlier plan to merge |
 | 7 Dec 2026 | End of session: T6/T7 closed, T8/T9 added, branded emails and Show/Hide logged, §1 numbers re-read |
 | 8 Dec 2026 | §2 becomes Mission, values and vision: the mission and core operating values added |
+| 8 Dec 2026 | One-event-per-day rule logged; T10 (event series) added |

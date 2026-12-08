@@ -7,7 +7,7 @@ that is confirmed and not yet on COMPETE.
 
 **When research finds more:** add rows here.
 
-Last updated **1 Dec 2026**. Every row below was re-read against its source
+Last updated **8 Dec 2026** (nine organizers researched). Every row below was re-read against its source
 page on **30 Nov 2026**.
 
 Other research, for leads that still need a call first:
@@ -154,6 +154,157 @@ Notes:
 - **Registration status:** Coed Rec and Trinity say "Internet Registration
   has not begun yet". Women's says "closed to further registration". Say so
   in the notes.
+
+---
+
+## Research 8 Dec 2026 — nine organizers Tom named
+
+Tom asked (8 Dec) for 2027 dates for nine organizers. Each was read from
+the organizer's own site or its registration site (VolleyballLife) on
+8 Dec 2026. **Five have 2027 dates. Four haven't published yet** (see
+"Not published yet" below). No date here is guessed.
+
+**Rule for everything below (Tom, 8 Dec 2026): one event per day.** A
+weekend or a festival is entered as one event per day, because each day
+has its own offerings and a player may play only one of them. Use
+**Duplicate** to make the next day. The only exception is a bracket that
+genuinely runs across days on one registration (marked "spans days"
+below), which stays one multi-day event.
+
+### Waupaca Boatride — Oshkosh, WI (grass + sand, 8 events)
+
+Brighton Acres, 4057 Fisk Ave, Oshkosh WI (check the ZIP: the site shows
+both 54094 and 54904). Registration opens spring 2027 at
+https://waupaca.volleyballlife.com. Fees not published yet. Source for
+every row: https://waupacaboatride.com/ (2027 schedule on the home page)
+and https://waupacaboatride.com/registration.html. Tiers seen in 2026: A,
+AA, B, BB, BBB, plus an "X" overflow division.
+
+| ✓ | Day | Event | Venue | Brackets |
+|---|---|---|---|---|
+| | Wed–Fri, Jul 7–9 | AVP Sand Doubles (**spans days**: qualifier Wed, main draw Thu–Fri) | Brighton Acres | Sand · men's and women's doubles · Open |
+| | Fri, Jul 9 | Waupaca Boatride — Friday Grass | Brighton Acres | Grass doubles (men's, women's), 8:00 AM · coed quads, 8:00 AM |
+| | Fri, Jul 9 | Waupaca Boatride — Men's Sand Doubles | Brighton Acres | Sand · men's doubles, non-Open, 8:30 AM |
+| | Fri, Jul 9 | Waupaca Boatride — Women's Sand Doubles | The Bar, Oshkosh | Sand · women's doubles, non-Open, 8:30 AM |
+| | Fri, Jul 9 | Waupaca Boatride — Under 6' Sand Doubles | Rev's Bowl Bar & Grill, Oshkosh | Sand · doubles · sub-format **Shorties** (under 6 ft), 8:30 AM |
+| | Sat, Jul 10 | Waupaca Boatride — Triples | Brighton Acres | Grass · men's and women's triples, 8:00 AM |
+| | Sun, Jul 11 | Waupaca Boatride — Sunday Grass | Brighton Acres | Grass · coed doubles, 9:00 AM · **reverse coed** quads, 9:00 AM |
+| | Sun, Jul 11 | Waupaca Boatride — Coed Sand Doubles ⚠️ | Brighton Acres | Sand · coed doubles |
+
+Notes:
+- **Friday's sand doubles play at three venues**, so they are three
+  events (an event has one venue). The Bar and Rev's Bowl need venues made
+  from Google.
+- **⚠️ Sunday coed sand doubles** has a registration link but is missing
+  from the 2027 schedule on the home page. Check before entering.
+- Skipped: the Thursday clinics (not a tournament, league or open play) and
+  the juniors events.
+
+### Pottstown Rumble — Pottstown, PA (grass, 4 events)
+
+Pottstown Memorial Park, 75 W King St, Pottstown PA 19464 (main field;
+satellite fields too). Registration opens through VolleyballLife: May 1
+(Friday divisions + Pro), May 2 (Saturday), May 3 (Sunday), 7 PM each.
+Main-field surcharge $25/team Sat–Sun ($50 quads). AVP Silver or Gold
+membership required. Source: https://www.pottstownrumble.com/registration
+
+| ✓ | Day | Event | Brackets and fees |
+|---|---|---|---|
+| | Fri, Jun 25 | Pottstown Rumble — Friday | Triples men's and women's B, BB, A, AA, + men's AAA, $165/team · Masters doubles men's/women's 40+, 50+, $110/team · 60+ King of the Grass (individual) |
+| | Sat, Jun 26 | Pottstown Rumble — Saturday | Doubles men's and women's B, BB, A, AA, + men's BBB, $110/team |
+| | Sun, Jun 27 | Pottstown Rumble — Sunday | Coed doubles B, BB, BBB, A, AA, $110/team · quads gender-blind B, BB, A, AA, $220/team |
+| | Fri–Sun, Jun 25–27 | Pottstown Rumble — Pro Doubles (**spans days**) ⚠️ | Men's and women's Pro doubles, $210/team |
+
+⚠️ Pro doubles is listed as "Fri-Sat/Sat-Sun": probably one gender plays
+Fri–Sat and the other Sat–Sun, but the page doesn't say which. It may be
+two events. Check with the organizer before entering.
+
+### SSOVA — St. Pete Beach and the Tampa Bay beaches, FL (beach, 2 events a weekend)
+
+Sunshine State Outdoor Volleyball Association. **The 2027 calendar is
+published.** The registration site (https://ssova.volleyballlife.com/events)
+prints the year on each listing, and https://www.ssova.com/schedule gives
+the days:
+
+- **Saturday = men's and women's doubles**, Open and AAA–B. Check-in
+  7:30–8:00 AM, play 8:30 AM. Register by Thursday 5 PM (Open) or Friday
+  5 PM.
+- **Sunday = coed doubles** (adults), same times. Register by Saturday
+  5 PM. (Juniors also play Sunday, but skip them.)
+
+Divisions: Open (pro), AAA, AA, A, BB, B. **Fees: Open $150 per team, all
+other adult divisions $85 per team.** AVP America Silver membership
+required ($35/yr). So **each weekend below is two events**: "SSOVA Men's &
+Women's Doubles — <beach>" on Saturday and "SSOVA Coed Doubles — <beach>"
+on Sunday. Enter the Saturday one, then **Duplicate** it for Sunday.
+
+St. Pete Beach weekends (Upham Beach Park, 6850 Beach Plaza, St Pete Beach
+FL 33706, unless noted). Sat ✓ and Sun ✓ are ticked separately:
+
+| Sat ✓ | Sun ✓ | Sat / Sun (2027) | Notes |
+|---|---|---|---|
+| | | Jan 9 / Jan 10 | |
+| | | Jan 16 / Jan 17 | |
+| | | Feb 6 / Feb 7 | Valentines theme |
+| | | Feb 27 / Feb 28 | |
+| | | Mar 13 / Mar 14 | at Crabby Bill's |
+| | | Mar 20 / Mar 21 | at Crabby Bill's · St. Patty's theme |
+| | | Apr 17 / Apr 18 | |
+| | | May 1 / May 2 | Cinco de Mayo theme |
+| | | May 8 / May 9 | |
+| | | Jun 5 / Jun 6 | Under the Sea theme |
+| | | Jun 26 / Jun 27 | |
+| | | Jul 10 / Jul 11 | Red, White & Blue theme |
+| | | Jul 31 / Aug 1 | SSOVA Championships |
+| | | Aug 14 / Aug 15 | |
+| | | Sep 11 / Sep 12 | Luau theme |
+| | | Oct 30 / Oct 31 | Halloween theme |
+| | | Nov 13 / Nov 14 | |
+| | | Dec 4 / Dec 5 | |
+| | | Dec 18 / Dec 19 | Christmas theme |
+
+Other SSOVA 2027 weekends, same Saturday/Sunday split:
+- **Coquina Beach, Anna Maria Island:** Jan 30–31 (Gasparilla theme),
+  Feb 20–21 (also Spring College Club Nationals), Mar 6–7, Apr 3–4 (USAV
+  BNQ), May 21–23 (AVP Heritage event, 3 days, check the split), Jun 19–20,
+  Aug 7–8, Sep 4–5.
+- **Gulfport Beach Courts:** Apr 10–11 (veterans charity; **plus a 4s
+  men's/women's/coed event on Sat Apr 10**, its own event), Jul 17–18,
+  Aug 28–29, Oct 9–10, Nov 6–7 (VetSports charity).
+- **Clearwater Beach:** Oct 2–3 (Fall College Nationals), Nov 20–21
+  (Sheraton Sand Key).
+- Dec 10–12 Samara, Costa Rica trip: not a US event, skip.
+
+**Also upcoming now (2026):** Christmas theme, Sat Dec 19 (M/W) and Sun
+Dec 20 (coed), Upham Beach. Note: the schedule page shows "Dec 5/6
+Treasure Island" for 2026, but the registration site doesn't list it.
+Check before entering.
+
+### Hyden Beach — Spring Hill, TN (sand, 3 adult events)
+
+The site says **Spring Hill**, not Franklin: 5191 Joe Peay Rd, Spring Hill
+TN 37174, six outdoor sand courts.
+
+| ✓ | Event | Dates | Format | Source |
+|---|---|---|---|---|
+| | Adult AVPA King and Queen of the Court | **Sun, Mar 7, 2027** | Adults, individual (1s) | https://hydenbeach.volleyballlife.com/event/42984 |
+| | AVPA Coed Doubles | **Sat, Mar 20, 2027** | Adults, coed 2s | https://hydenbeach.volleyballlife.com/event/42985 |
+| | AVPA M/W Doubles | **Sun, Mar 21, 2027** | Adults, men's and women's 2s | https://hydenbeach.volleyballlife.com/event/42986 |
+
+Fees and divisions are on the event pages (registration needed to see
+some). **2027 leagues: "coming soon"** on hydenbeach.com. **Also upcoming
+now (2026):** Adult AVPA King and Queen of the Court, Sat Dec 12, 2026.
+The other 2027 listings are juniors-only (skipped).
+
+### Not published yet — check again
+
+| Organizer | What we know | Pattern | Where to check |
+|---|---|---|---|
+| **Seaside Beach Volleyball**, Seaside OR | 2026: Wed–Sun Aug 5–9 (44th year). Doubles/triples/quads, Open to Novice, Masters 35+/45+/55+. 2026 fees: doubles $230, triples $240, quads $260 per team | Early August | https://www.seasidebeachvolleyball.com , https://seaside.volleyballlife.com/events |
+| **FUDS = Emerald Coast Volleyball** (the Fudpucker's 4-player tournament), Okaloosa Island, Fort Walton Beach FL | 2026 Volleyball Week Apr 22–26 at The Boardwalk on Okaloosa Island: doubles + Fudpucker 4-player, Open/A/BB/B; $60/player ($120/player M/W 4-player). Fall Classic Oct 15–19, 2025 | Late April week; mid-October Fall Classic | https://ecv-website.vercel.app/ , https://emeraldcoast.volleyballlife.com |
+| **Motherlode Volleyball Classic**, Aspen CO (LetsGO Volleyball) | 2026: Sep 4–7 at Wagner, Rio Grande and Koch Lumber Parks; doubles, triples, coed doubles; AVP Contender. 53rd year | Labor Day weekend (2027: Labor Day is Mon Sep 6) | https://letsgovolleyball.com/ (motherlodevolleyball.com no longer resolves) |
+| **Nashville Beach**, Joelton TN | 49 adult tournaments in the past year, nearly every weekend Sep–Nov 2026: coed and M/W doubles AA/A/BB, Dino, King & Queen. **No 2027 events posted yet** | Weekly weekend doubles, spring–fall | https://nashville.volleyballlife.com/events |
+| **Bluegrass Blaze**, Lexington KY | Co-hosts the annual **Bluegrass Battle** (grass) at Southland Park, 625 Hill N Dale Rd. 2026: Sat–Sun May 16–17; trips, quads, coed 6s, B/C/D levels; $40/player | Mid-May weekend | Facebook "Bluegrass Blaze Volleyball" (no website found) |
 
 ---
 

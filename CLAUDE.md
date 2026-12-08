@@ -22,7 +22,9 @@ Organizers get their events in front of players.
 **Mission** (Tom, 8 Dec 2026): serve people. Make it easier for players to
 discover events to take part in, and partner with organizers to take the
 administrative work off their plate so they can focus on running the event
-and the player experience.
+and the player experience. And use digital technology to create and
+strengthen in-person community: relationships, new friendships and
+connections through what we love doing in person.
 
 **Core operating values are founded in Christian values** (Tom, 8 Dec
 2026): integrity, justice, servant leadership, excellence and diligence,
@@ -145,6 +147,13 @@ Short version — do not rebuild these without Tom reopening them:
   brackets can only come from organizer submission.**
 - Where a control fires, record what it did, at the time it did it — do not
   infer it later from state.
+
+**One event per day** (Tom, 8 Dec 2026). A tournament weekend or festival
+is entered as one event per day, because each day has its own offerings and
+players register by day (SSOVA: men's/women's Saturday, coed Sunday). Use
+Duplicate for the next day. Only a bracket that genuinely spans days on one
+registration stays a single multi-day event. Group the days with the event
+series umbrella (not built yet).
 
 **Colour is semantic.** Each playing surface owns a neon hue everywhere it
 appears: beach orange, grass green, indoor blue, turf purple (also the

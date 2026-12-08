@@ -118,7 +118,13 @@ decided.**
 
 ---
 
-## 3. Surface, Waupaca Boatride, and the umbrella question — OPEN
+## 3. Surface, Waupaca Boatride, and the umbrella question — DECIDED 8 Dec 2026
+
+> **Decided by Tom, 8 Dec 2026: one event per day.** Each day of
+> Waupaca Boatride (and every SSOVA Saturday and Sunday) is its own event,
+> because each day has unique offerings and players register by day. The
+> event series umbrella groups them. See `decisions-locked.md`, "One event
+> per day". The discussion below is kept as history.
 
 ### What Tom raised
 
