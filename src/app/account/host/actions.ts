@@ -82,8 +82,13 @@ export async function requestClaim(_prev: HostState, data: FormData): Promise<Ho
   const role = roleRaw === 'owner' || roleRaw === 'director' || roleRaw === 'staff' ? roleRaw : null;
   if (!role) return { error: 'Pick your role.' };
 
+  const email = normaliseEmail(str(data, 'email'));
+  if (!email) return { error: 'Your email, please.' };
+  const emailIssue = emailProblem(email);
+  if (emailIssue) return { error: `Email: ${emailIssue.toLowerCase()}` };
+
   const phone = normalisePhone(str(data, 'phone'));
-  if (!phone.ok) return { error: `Mobile number: ${phone.error.toLowerCase()}` };
+  if (!phone.ok) return { error: `Cell phone: ${phone.error.toLowerCase()}` };
 
   const proof = cleanUrl(str(data, 'proof_url'));
   if (proof === false) return { error: 'That link doesn’t look right.' };
@@ -94,7 +99,7 @@ export async function requestClaim(_prev: HostState, data: FormData): Promise<Ho
   }
 
   const res = await createClaim(account.id, {
-    organizerId, organizationName, fullName, role, phoneE164: phone.e164, proofUrl: proof,
+    organizerId, organizationName, fullName, role, email, phoneE164: phone.e164, proofUrl: proof,
   });
   if (!res.ok) return { error: res.message };
   revalidatePath('/account/host');

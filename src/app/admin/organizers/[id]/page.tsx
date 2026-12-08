@@ -196,8 +196,6 @@ export default async function OrganizerPage({
 
       <MergeOrganizer winnerId={o.id} winnerName={o.name} siblings={siblings} />
 
-      {access && o.slug && <OrganizerAccess organizerId={o.id} slug={o.slug} access={access} />}
-
       <OrganizerProfile
         id={o.id}
         contacts={full.contacts}
@@ -209,6 +207,7 @@ export default async function OrganizerPage({
         eventCount={total}
         venuesSlot={venuesSlot}
         historySlot={historySlot}
+        infoSlot={access && o.slug ? <OrganizerAccess organizerId={o.id} slug={o.slug} access={access} /> : null}
         initial={initial}
       />
 

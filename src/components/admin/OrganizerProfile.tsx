@@ -67,8 +67,10 @@ type TabId = 'info' | 'contacts' | 'pipeline' | 'venues' | 'history';
  */
 export function OrganizerProfile({
   id, initial, contacts, sports, surfaces, offeringsNote,
-  venueAddresses, venuesSlot, historySlot, eventCount, categories = [],
+  venueAddresses, venuesSlot, historySlot, eventCount, categories = [], infoSlot,
 }: {
+  /** Shown at the top of Organization Information: who runs the page and who claimed it. */
+  infoSlot?: React.ReactNode;
   /** Types already in use, most common first, for the Type picker. */
   categories?: { category: string; n: number }[];
   id: string;
@@ -112,6 +114,7 @@ export function OrganizerProfile({
         </Link>
       </TabBar>
 
+      {tab === 'info' && infoSlot}
       {tab === 'info' && (
         <InfoPanel form={form} setForm={setForm} sports={sports} surfaces={surfaces}
           categories={categories} venueAddresses={venueAddresses} offeringsNote={offeringsNote} />

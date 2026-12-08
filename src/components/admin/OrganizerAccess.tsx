@@ -3,10 +3,14 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { trust, unmanage } from '@/app/admin/claims/actions';
-import type { OrganizerAccess as Access } from '@/lib/organizer-pages';
+import Link from 'next/link';
+import type { OrganizerAccess as Access, OrganizerClaimRow } from '@/lib/organizer-pages';
 
 /**
- * Who runs this organizer's page, and whether they're Trusted (7 Dec).
+ * Who runs this organizer's page, who has asked to, and whether they're
+ * Trusted (7 Dec). Sits at the top of the Organization Information tab so
+ * the claimant's name, role, email and cell are on the first screen of the
+ * record (Tom, 7 Dec), not only in the CRM notes.
  * Trusted is switched by hand once a relationship exists; it lets their
  * events go live without review, and each such publish is in the history.
  */
@@ -76,6 +80,16 @@ export function OrganizerAccess({ organizerId, slug, access }: { organizerId: st
       ) : (
         <p className="text-sm text-[color:var(--muted)]">Nobody manages this page yet.</p>
       )}
+      {access.claims.length > 0 && (
+        <div className="grid gap-2">
+          <p className="t-kicker text-[color:var(--muted)]">Who claimed this page</p>
+          <ul className="grid gap-2">
+            {access.claims.map((c) => (
+              <ClaimantRow key={c.id} c={c} isManager={c.account_id === access.manager_account_id} />
+            ))}
+          </ul>
+        </div>
+      )}
       {access.history.length > 0 && (
         <details>
           <summary className="cursor-pointer text-sm">History ({access.history.length})</summary>
@@ -91,5 +105,43 @@ export function OrganizerAccess({ organizerId, slug, access }: { organizerId: st
         </details>
       )}
     </section>
+  );
+}
+
+const CLAIM_STATUS: Record<string, string> = {
+  requested: 'Waiting for our call', needs_info: 'Needs more info', approved: 'Code sent',
+  claimed: 'Claimed', denied: 'Denied', expired: 'Code expired', withdrawn: 'Withdrawn',
+};
+
+function ClaimantRow({ c, isManager }: { c: OrganizerClaimRow; isManager: boolean }) {
+  const label = c.status === 'claimed'
+    ? (isManager ? 'Manages the page' : 'Claimed · since removed')
+    : CLAIM_STATUS[c.status] ?? c.status;
+  // Not the surface hues: green and blue mean grass and indoor here.
+  const chip = c.status === 'claimed' && isManager ? 'chip-accent'
+    : ['requested', 'needs_info', 'approved'].includes(c.status) ? 'chip-warn' : 'chip-muted';
+  const email = c.email ?? c.account_email;
+  return (
+    <li className="grid gap-1 rounded-xl border-2 border-[color:var(--line)] px-3 py-2 text-sm sm:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="min-w-0">
+        <p>
+          <strong>{c.full_name}</strong>
+          <span className="text-[color:var(--muted)]"> · {c.role_label}</span>
+        </p>
+        <p className="text-[color:var(--muted)]">
+          <a href={`mailto:${email}`} className="break-all hover:underline">{email}</a>
+          {' · '}
+          <a href={`tel:${c.phone}`} className="hover:underline">{c.phone}</a>
+        </p>
+        {c.email && c.email !== c.account_email && (
+          <p className="text-xs text-[color:var(--faint)]">Signs in as {c.account_email}</p>
+        )}
+      </div>
+      <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+        <span className={chip}>{label}</span>
+        <span className="t-mono text-[11px] text-[color:var(--faint)]">{(c.claimed_at ?? c.created_at).slice(0, 10)}</span>
+        <Link href={`/admin/claims/${c.id}`} className="text-xs underline">Review ↗</Link>
+      </div>
+    </li>
   );
 }

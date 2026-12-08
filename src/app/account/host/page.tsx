@@ -91,7 +91,7 @@ export default async function HostPage({
               Your claim code expired before it was used. Send the request again and we&apos;ll issue a new one.
             </div>
           )}
-          <ClaimForm initial={initial} />
+          <ClaimForm initial={initial} accountEmail={account.email} />
         </>
       )}
 

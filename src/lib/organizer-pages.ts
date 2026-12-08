@@ -10,6 +10,7 @@ import {
 } from './claim-code';
 import { linkVenueFromEvent } from './organizer-venue-links';
 import { STATES } from './parse-listing';
+import { displayPhone } from './phone';
 
 /**
  * Organizer pages (Tom, 7 Dec 2026): the claim process, trust, follows,
@@ -150,6 +151,7 @@ export interface ClaimRequest {
   organizationName: string;
   fullName: string;
   role: 'owner' | 'director' | 'staff';
+  email: string;
   phoneE164: string;
   proofUrl: string | null;
 }
@@ -166,10 +168,10 @@ export async function createClaim(
   }
   const [row] = await sql<{ id: string }[]>`
     insert into organizer_claims
-      (account_id, organizer_id, organization_name, full_name, role, phone_e164,
+      (account_id, organizer_id, organization_name, full_name, role, email, phone_e164,
        proof_url, adult_confirmed)
     values (${accountId}, ${req.organizerId}, ${req.organizationName}, ${req.fullName},
-            ${req.role}, ${req.phoneE164}, ${req.proofUrl}, true)
+            ${req.role}, ${req.email}, ${req.phoneE164}, ${req.proofUrl}, true)
     returning id`;
   await log({
     organizerId: req.organizerId, claimId: row.id, accountId,
@@ -320,6 +322,8 @@ export interface ClaimDetail {
   organization_name: string;
   full_name: string;
   role: string;
+  /** What they typed on the claim; null on claims sent before migration 033. */
+  email: string | null;
   phone_e164: string;
   proof_url: string | null;
   status: ClaimStatus;
@@ -349,7 +353,7 @@ export async function getClaimDetail(id: string): Promise<ClaimDetail | null> {
            (a.email_verified_at is not null) as account_email_verified,
            a.created_at::text as account_created_at,
            c.organizer_id, o.slug as organizer_slug, o.name as organizer_name,
-           c.organization_name, c.full_name, c.role, c.phone_e164, c.proof_url,
+           c.organization_name, c.full_name, c.role, to_jsonb(c)->>'email' as email, c.phone_e164, c.proof_url,
            c.status, c.checklist, c.message,
            c.code_issued_at::text, c.code_expires_at::text, c.code_attempts, c.created_at::text,
            (select a2.email from host_profiles h join accounts a2 on a2.id = h.account_id
@@ -374,6 +378,59 @@ export async function getClaimDetail(id: string): Promise<ClaimDetail | null> {
     select occurred_at::text, actor, action, detail from organizer_access_log
      where claim_id = ${id} order by occurred_at`;
   return { ...row, checklist: row.checklist ?? {}, contacts: [...contacts], history: [...history] };
+}
+
+export const CLAIM_ROLE_LABEL: Record<string, string> = {
+  owner: 'Owner / director',
+  director: 'Tournament director',
+  staff: 'Staff',
+};
+
+/**
+ * Puts the claimant in the organization's Contacts once Tom has approved
+ * them (Tom, 7 Dec: "their contact needs to automatically be added").
+ *
+ * At approval, not at request: by then Tom has called a number he found
+ * himself, so the CRM only ever gains people who checked out. A claim
+ * that is denied or withdrawn leaves Contacts untouched.
+ *
+ * If the person is already a contact (same email or same phone digits)
+ * that row is filled in and noted rather than duplicated. They become the
+ * primary contact only when the organization has none.
+ */
+async function addClaimantContact(organizerId: string, claim: ClaimDetail): Promise<void> {
+  const email = claim.email ?? claim.account_email;
+  const phone = displayPhone(claim.phone_e164) ?? claim.phone_e164;
+  const digits = claim.phone_e164.replace(/\D/g, '').slice(-10);
+  const title = CLAIM_ROLE_LABEL[claim.role] ?? claim.role;
+  const stamp = new Date().toLocaleDateString('en-US', {
+    timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric',
+  });
+  const note = `Claimed the organizer page · approved after a call, ${stamp}.`;
+
+  const [existing] = await sql<{ id: string }[]>`
+    select id from organizer_contacts
+     where organizer_id = ${organizerId}
+       and (lower(email) = lower(${email})
+            or right(regexp_replace(coalesce(phone, ''), '[^0-9]', '', 'g'), 10) = ${digits})
+     order by is_primary desc, created_at
+     limit 1`;
+  if (existing) {
+    await sql`
+      update organizer_contacts set
+        title = coalesce(nullif(title, ''), ${title}),
+        email = coalesce(nullif(email, ''), ${email}),
+        phone = coalesce(nullif(phone, ''), ${phone}),
+        notes = case when coalesce(notes, '') = '' then ${note} else notes || ${`\n${note}`} end,
+        updated_at = now()
+       where id = ${existing.id}`;
+    return;
+  }
+  await sql`
+    insert into organizer_contacts (organizer_id, name, title, email, phone, notes, is_primary)
+    values (${organizerId}, ${claim.full_name}, ${title}, ${email}, ${phone}, ${note},
+            not exists (select 1 from organizer_contacts
+                         where organizer_id = ${organizerId} and is_primary))`;
 }
 
 export const CHECKLIST = [
@@ -455,6 +512,7 @@ export async function decideClaim(opts: {
         code_issued_at = now(), code_expires_at = ${expires},
         code_attempts = 0, decided_at = now()
        where id = ${claim.id}`;
+    await addClaimantContact(organizerId!, claim);
     await log({ ...base, action: 'approved_code_issued',
                 detail: notes ? `Call notes: ${notes}` : 'No call notes.' });
     return { ok: true, code };
@@ -484,13 +542,32 @@ export interface OrganizerAccess {
   trusted_note: string | null;
   /** /organizers/<slug> only exists once an event is approved or archived. */
   has_public_page: boolean;
+  manager_account_id: string | null;
+  /** Everyone who has asked to run this page, newest first (Tom, 7 Dec). */
+  claims: OrganizerClaimRow[];
   history: { occurred_at: string; actor: string; action: string; detail: string | null }[];
+}
+
+export interface OrganizerClaimRow {
+  id: string;
+  account_id: string;
+  full_name: string;
+  role_label: string;
+  /** Typed on the claim; null on claims from before migration 033. */
+  email: string | null;
+  account_email: string;
+  phone: string;
+  status: ClaimStatus;
+  created_at: string;
+  claimed_at: string | null;
 }
 
 export async function getOrganizerAccess(organizerId: string): Promise<OrganizerAccess | null> {
   try {
-    const [row] = await sql<Omit<OrganizerAccess, 'history'>[]>`
-      select (select a.email from host_profiles h join accounts a on a.id = h.account_id
+    const [row] = await sql<Omit<OrganizerAccess, 'history' | 'claims'>[]>`
+      select (select h.account_id from host_profiles h
+               where h.organizer_id = o.id limit 1) as manager_account_id,
+             (select a.email from host_profiles h join accounts a on a.id = h.account_id
                where h.organizer_id = o.id limit 1) as manager_email,
              (select a.display_name from host_profiles h join accounts a on a.id = h.account_id
                where h.organizer_id = o.id limit 1) as manager_name,
@@ -504,7 +581,26 @@ export async function getOrganizerAccess(organizerId: string): Promise<Organizer
     const history = await sql<OrganizerAccess['history']>`
       select occurred_at::text, actor, action, detail from organizer_access_log
        where organizer_id = ${organizerId} order by occurred_at desc limit 30`;
-    return { ...row, history: [...history] };
+    // to_jsonb(c)->>'email' rather than c.email so this still reads before
+    // migration 033 adds the column.
+    const claims = await sql<(Omit<OrganizerClaimRow, 'role_label' | 'phone'> & { role: string; phone_e164: string })[]>`
+      select c.id, c.account_id, c.full_name, c.role, to_jsonb(c)->>'email' as email,
+             a.email as account_email, c.phone_e164, c.status,
+             c.created_at::text, c.claimed_at::text
+        from organizer_claims c
+        join accounts a on a.id = c.account_id
+       where c.organizer_id = ${organizerId}
+       order by c.created_at desc
+       limit 20`;
+    return {
+      ...row,
+      claims: claims.map(({ role, phone_e164, ...c }) => ({
+        ...c,
+        role_label: CLAIM_ROLE_LABEL[role] ?? role,
+        phone: displayPhone(phone_e164) ?? phone_e164,
+      })),
+      history: [...history],
+    };
   } catch {
     return null; // 032 not run yet
   }

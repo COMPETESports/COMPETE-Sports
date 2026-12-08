@@ -9,7 +9,7 @@ import type { ClaimableOrganizer } from '@/lib/organizer-pages';
  * request only -- nothing public changes, and nothing from the CRM is
  * shown here. Tom calls before anything else happens.
  */
-export function ClaimForm({ initial }: { initial: ClaimableOrganizer | null }) {
+export function ClaimForm({ initial, accountEmail }: { initial: ClaimableOrganizer | null; accountEmail: string }) {
   const [state, action, pending] = useActionState<HostState, FormData>(requestClaim, null);
   const [picked, setPicked] = useState<ClaimableOrganizer | null>(initial);
   const [notListed, setNotListed] = useState(false);
@@ -111,7 +111,7 @@ export function ClaimForm({ initial }: { initial: ClaimableOrganizer | null }) {
         <input name="full_name" className="field" autoComplete="name" maxLength={120} required />
       </label>
       <label className="grid">
-        <span className="label">Your role</span>
+        <span className="label">Your role with the organization</span>
         <select name="role" className="field" required defaultValue="">
           <option value="" disabled>Pick one</option>
           <option value="owner">Owner / director</option>
@@ -120,7 +120,13 @@ export function ClaimForm({ initial }: { initial: ClaimableOrganizer | null }) {
         </select>
       </label>
       <label className="grid">
-        <span className="label">Mobile number</span>
+        <span className="label">Email</span>
+        <input name="email" type="email" className="field" autoComplete="email" maxLength={254}
+          defaultValue={accountEmail} required />
+        <span className="mt-1 text-xs text-[color:var(--faint)]">The address we should reach you at about this organization. Not shown on the site unless you choose to later.</span>
+      </label>
+      <label className="grid">
+        <span className="label">Cell phone</span>
         <input name="phone" type="tel" inputMode="tel" className="field" autoComplete="tel" required />
         <span className="mt-1 text-xs text-[color:var(--faint)]">We call this number and text your claim code to it. Never shown on the site.</span>
       </label>

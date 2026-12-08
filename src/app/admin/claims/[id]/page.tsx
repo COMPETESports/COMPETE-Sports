@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { isSignedIn } from '@/lib/auth';
-import { CHECKLIST, getClaimDetail } from '@/lib/organizer-pages';
+import { CHECKLIST, CLAIM_ROLE_LABEL, getClaimDetail } from '@/lib/organizer-pages';
 import { loadOrganizerOptions } from '@/lib/ref-data';
 import { displayPhone } from '@/lib/phone';
 import { formatDate } from '@/lib/format';
@@ -44,8 +44,9 @@ export default async function ClaimReviewPage({ params }: { params: Promise<{ id
         <div className="panel p-5">
           <p className="t-kicker mb-2 text-[color:var(--muted)]">What the claimant typed</p>
           <dl className="grid gap-1 text-sm">
-            <Row k="Name" v={`${c.full_name} · ${c.role}`} />
-            <Row k="Mobile" v={displayPhone(c.phone_e164) ?? c.phone_e164} />
+            <Row k="Name" v={`${c.full_name} · ${CLAIM_ROLE_LABEL[c.role] ?? c.role}`} />
+            <Row k="Email" v={c.email ?? '— (not asked before 7 Dec)'} />
+            <Row k="Cell" v={displayPhone(c.phone_e164) ?? c.phone_e164} />
             <Row k="Proof" v={c.proof_url ? <a href={c.proof_url} target="_blank" rel="noopener noreferrer nofollow" className="break-all underline">{c.proof_url}</a> : '—'} />
             <Row k="Account" v={`${c.account_email}${c.account_email_verified ? ' · confirmed' : ' · NOT confirmed'} · since ${formatDate(c.account_created_at.slice(0, 10), 'short')}`} />
             <Row k="Adult" v="Said yes (18+)" />
@@ -56,7 +57,7 @@ export default async function ClaimReviewPage({ params }: { params: Promise<{ id
           {c.organizer_id ? (
             <dl className="grid gap-1 text-sm">
               <Row k="CRM phone" v={c.crm_phone ?? '—'} match={!!c.crm_phone && digits(c.crm_phone) === digits(c.phone_e164)} />
-              <Row k="CRM email" v={c.crm_email ?? '—'} />
+              <Row k="CRM email" v={c.crm_email ?? '—'} match={!!c.crm_email && !!c.email && c.crm_email.toLowerCase() === c.email.toLowerCase()} />
               <Row k="Website" v={c.crm_website ?? c.public_website ?? '—'} />
               <Row k="Facebook" v={c.crm_facebook ?? '—'} />
               <Row k="Instagram" v={c.crm_instagram ?? '—'} />
