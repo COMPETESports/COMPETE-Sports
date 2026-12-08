@@ -8,6 +8,7 @@ import {
   type FormState,
 } from '@/app/account/actions';
 import { MIN_PASSWORD_LENGTH } from '@/lib/password-rules';
+import { PasswordInput } from '@/components/PasswordInput';
 
 export function ForgotForm() {
   const [state, action] = useActionState<FormState, FormData>(requestPasswordReset, null);
@@ -53,10 +54,9 @@ export function ResetForm({ token }: { token: string }) {
         <label className="label" htmlFor="password">
           New password
         </label>
-        <input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           required
           minLength={MIN_PASSWORD_LENGTH}
           autoComplete="new-password"

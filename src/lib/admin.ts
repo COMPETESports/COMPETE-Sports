@@ -18,6 +18,7 @@ import { getManagedOrganizer, logTrustedPublish, type ManagedOrganizer } from '.
  */
 
 import { OPEN_PLAY_MAX_WEEKS } from './series-dates';
+import { eventDeclined, eventLive } from './emails';
 
 // Shown when a typed time box held something that is not a time.
 const TIME_MESSAGE = 'Not a time — try 8am, 8:30 pm or 0830.';
@@ -302,24 +303,13 @@ export async function reviewSubmission(
   }
 
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
-  const hello = row.display_name ? `Hi ${row.display_name.split(' ')[0]},` : 'Hi,';
-  const sent = await sendMail(
-    decision === 'approve'
-      ? {
-          to: row.email,
-          subject: `Your event is live on COMPETE: ${row.name}`,
-          text:
-            `${hello}\n\nThanks for adding ${row.name}. It's approved and live:\n\n` +
-            `${site}/events/${row.slug}\n\nKeep them coming.\n\nTom, COMPETE\n`,
-        }
-      : {
-          to: row.email,
-          subject: `About the event you submitted: ${row.name}`,
-          text:
-            `${hello}\n\nThanks for submitting ${row.name}. We didn't publish it this time:\n\n` +
-            `${note}\n\nIf that's fixable, you're welcome to submit it again at ${site}/submit.\n\nTom, COMPETE\n`,
-        },
-  );
+  const firstName = row.display_name ? row.display_name.split(' ')[0] : null;
+  const sent = await sendMail({
+    to: row.email,
+    ...(decision === 'approve'
+      ? eventLive({ firstName, eventName: row.name, link: `${site}/events/${row.slug}` })
+      : eventDeclined({ firstName, eventName: row.name, note: note ?? '', submitLink: `${site}/submit` })),
+  });
   const verb = decision === 'approve' ? 'Approved and live' : 'Declined';
   return sent.ok
     ? { ok: true, message: `${verb}. ${row.email} has been emailed.` }

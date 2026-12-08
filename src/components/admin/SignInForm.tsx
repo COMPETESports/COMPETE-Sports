@@ -3,6 +3,7 @@
 import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { signIn } from '@/app/admin/actions';
+import { PasswordInput } from '@/components/PasswordInput';
 
 export function SignInForm() {
   const [state, action] = useActionState(signIn, null);
@@ -13,10 +14,9 @@ export function SignInForm() {
         <label className="label" htmlFor="password">
           Staff password
         </label>
-        <input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           required
           autoFocus
           autoComplete="current-password"

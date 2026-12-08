@@ -18,6 +18,9 @@ import type {
  * nothing — the tick itself is the data, and it is how COMPETE learns which
  * sport to add next.
  *
+ * Choices sit in one vertical column on every screen size (Tom, 7 Dec
+ * 2026): easier to scan than chips wrapping side by side. See .choice-stack.
+ *
  * Everything is held in state, and a choice is only SENT when it is on the
  * screen. So unticking a sport by accident and ticking it again loses
  * nothing, while saving with it unticked drops its answers. The same rule
@@ -151,7 +154,7 @@ export function WhatYouPlay({ sports, surfaces, formats, divisions, selected, ge
                           <p className="t-mono mb-1.5 text-[10px] uppercase tracking-[0.15em] text-[color:var(--faint)]">
                             {GENDER_LABEL[g]}
                           </p>
-                          <div className="flex flex-wrap gap-2">
+                          <div className="choice-stack">
                             {sportFormats
                               .filter((f) => f.gender === g)
                               .map((f) => (
@@ -201,7 +204,7 @@ function SportGroup({ label, children }: { label: string; children: React.ReactN
       <legend className="t-mono mb-1.5 text-[10px] uppercase tracking-[0.15em] text-[color:var(--faint)]">
         {label}
       </legend>
-      <div className="flex flex-wrap gap-2">{children}</div>
+      <div className="choice-stack">{children}</div>
     </fieldset>
   );
 }
@@ -225,7 +228,7 @@ function ChipGroup({
   return (
     <fieldset className="mt-5">
       <legend className="label">{label}</legend>
-      <div className="flex flex-wrap gap-2">
+      <div className="choice-stack">
         {rows.map((row) => (
           <Chip
             key={row.id}

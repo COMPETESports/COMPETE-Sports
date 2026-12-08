@@ -633,6 +633,13 @@
   }
 
   /* --- multi-select toggle -------------------------------------------- */
+  /* A player's choices -- sports, surfaces, formats, levels, age, gender --
+     in one vertical column at every screen size (Tom, 7 Dec 2026). Each
+     choice keeps its own width rather than stretching edge to edge. */
+  .choice-stack {
+    @apply flex flex-col items-start gap-2;
+  }
+
   .toggle-chip {
     @apply cursor-pointer rounded-full border px-3 py-1.5 text-[12px] uppercase tracking-[0.08em] transition-colors;
     font-family: 'Fredoka Variable', 'Fredoka', system-ui, sans-serif;

@@ -6,9 +6,10 @@
  * works end to end in development and on a preview deploy before any email
  * provider exists, and the day the key is added nothing else changes.
  *
- * Deliberately no HTML. A password-reset email that is one sentence and a
- * link is less likely to land in spam than a designed one, and there is
- * nothing here worth designing yet.
+ * Player-facing emails carry a designed HTML version plus the plain-text
+ * copy (Tom, 7 Dec 2026; see email-layout.ts). Sending both is what keeps a
+ * designed email out of spam: a message that is only HTML looks like a
+ * newsletter blast to a filter. Staff alerts stay text only.
  */
 
 const FROM = process.env.MAIL_FROM ?? 'COMPETE <hello@joincompete.com>';
@@ -17,6 +18,8 @@ export interface Mail {
   to: string;
   subject: string;
   text: string;
+  /** Optional designed version. The text copy is always sent too. */
+  html?: string;
 }
 
 export async function sendMail(mail: Mail): Promise<{ ok: boolean; detail?: string }> {
@@ -45,7 +48,10 @@ export async function sendMail(mail: Mail): Promise<{ ok: boolean; detail?: stri
         Authorization: `Bearer ${key}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ from: FROM, to: [mail.to], subject: mail.subject, text: mail.text }),
+      body: JSON.stringify({
+        from: FROM, to: [mail.to], subject: mail.subject, text: mail.text,
+        ...(mail.html ? { html: mail.html } : {}),
+      }),
       cache: 'no-store',
     });
     if (!response.ok) {

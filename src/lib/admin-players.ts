@@ -5,6 +5,7 @@ import { sendMail } from './mailer';
 import { recordAgeBracketChange } from './compliance';
 import { AGE_BRACKETS, type AgeBracket } from './account-fields';
 import { releaseAccountFromOrganizers } from './organizer-pages';
+import { confirmEmailFromStaff } from './emails';
 
 /**
  * Staff changes to player accounts. Tom, 19 Nov 2026.
@@ -150,14 +151,7 @@ export async function updatePlayer(
 async function sendConfirmation(id: string, email: string) {
   const token = await issueToken(id, 'email_verify', 60 * 48);
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
-  return sendMail({
-    to: email,
-    subject: 'Confirm your COMPETE email',
-    text:
-      `Confirm this address so we can send you event details and password ` +
-      `resets:\n\n${site}/verify-email?token=${token}\n\n` +
-      `The link is good for 48 hours. If you did not ask for this, ignore it.\n`,
-  });
+  return sendMail({ to: email, ...confirmEmailFromStaff(`${site}/verify-email?token=${token}`) });
 }
 
 export async function resendPlayerConfirmation(id: string): Promise<Outcome> {

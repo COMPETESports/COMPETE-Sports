@@ -6,9 +6,10 @@ import { resendVerification } from '@/app/account/actions';
 /**
  * Shown until the address is confirmed.
  *
- * Confirming matters for two concrete things, so the banner says both rather
- * than nagging: without it there is no password reset, and an organizer cannot
- * be matched to the events already listed under their email.
+ * Says plainly what an unconfirmed address blocks, rather than nagging
+ * (reworded with Tom, 7 Dec 2026): password reset, listing an event, and
+ * claiming an organization's page. The old line about matching events to
+ * an organizer by email went when that auto-match was removed (7 Dec).
  */
 export function VerifyBanner({ email }: { email: string }) {
   const [pending, start] = useTransition();
@@ -18,9 +19,9 @@ export function VerifyBanner({ email }: { email: string }) {
     <div className="panel tone-warn p-5">
       <p className="t-head text-base">Confirm your email</p>
       <p className="mt-2 text-sm leading-relaxed">
-        We sent a link to <strong>{email}</strong>. Until you click it we cannot
-        reset your password if you forget it, and we cannot attach any events
-        already listed under that address to your organizer profile.
+        COMPETE sent a link to <strong>{email}</strong>. Click it to confirm your
+        email. Until you do, we can&apos;t reset your password if you forget it,
+        and you can&apos;t list an event or claim your organization&apos;s page.
       </p>
 
       {message ? (

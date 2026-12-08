@@ -132,7 +132,7 @@ export function ProfileForm({
       <section className="panel p-5">
         <fieldset>
           <legend className="label">Age range — required</legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="choice-stack">
             {AGE_BRACKETS.map((option) => (
               <label key={option.value} className="toggle-chip">
                 <input
@@ -154,7 +154,7 @@ export function ProfileForm({
 
         <fieldset className="mt-5">
           <legend className="label">Gender — optional</legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="choice-stack">
             {GENDER_OPTIONS.filter((o) => o.value !== 'undisclosed').map((option) => {
               const on = gender === option.value;
               return (

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { signIn, type FormState } from '@/app/account/actions';
+import { PasswordInput } from '@/components/PasswordInput';
 
 export function SignInForm({
   next,
@@ -55,10 +56,9 @@ export function SignInForm({
           <label className="label" htmlFor="password">
             Password
           </label>
-          <input
+          <PasswordInput
             id="password"
             name="password"
-            type="password"
             required
             autoComplete="current-password"
             className="field"

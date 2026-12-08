@@ -36,6 +36,7 @@ import { recordAgeBracketChange, notifyAgeBracketChange } from '@/lib/compliance
 import { tooManyAttempts } from '@/lib/rate-limit';
 import { botReason } from '@/lib/bot-check';
 import { setRelation, type EventRelation } from '@/lib/my-events';
+import { confirmEmail, passwordReset } from '@/lib/emails';
 
 export type FormState = { error?: string; notice?: string } | null;
 
@@ -133,11 +134,7 @@ export async function register(_prev: FormState, data: FormData): Promise<FormSt
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
   const sent = await sendMail({
     to: email,
-    subject: 'Confirm your COMPETE email',
-    text:
-      `Welcome to COMPETE.\n\nConfirm this address so we can send you event ` +
-      `details and password resets:\n\n${site}/verify-email?token=${token}\n\n` +
-      `The link is good for 48 hours. If you did not sign up, ignore this.\n`,
+    ...confirmEmail({ link: `${site}/verify-email?token=${token}`, welcome: true }),
   });
 
   // Carry a failed send to the next page, so it is not announced as sent.
@@ -198,12 +195,7 @@ export async function requestPasswordReset(
     const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
     const sent = await sendMail({
       to: email,
-      subject: 'Reset your COMPETE password',
-      text:
-        `Someone asked to reset the password for this COMPETE account.\n\n` +
-        `${site}/reset-password?token=${token}\n\n` +
-        `The link works once and expires in an hour. If this was not you, ` +
-        `nothing has changed and you can ignore this.\n`,
+      ...passwordReset(`${site}/reset-password?token=${token}`),
     });
 
     // Loud in the log, quiet on the page. Telling this visitor that delivery
@@ -289,11 +281,7 @@ export async function resendVerification(): Promise<FormState> {
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
   const sent = await sendMail({
     to: account.email,
-    subject: 'Confirm your COMPETE email',
-    text:
-      `Confirm this address so we can send you event details and password ` +
-      `resets:\n\n${site}/verify-email?token=${token}\n\n` +
-      `The link is good for 48 hours.\n`,
+    ...confirmEmail({ link: `${site}/verify-email?token=${token}`, welcome: false }),
   });
 
   // Say what actually happened. This used to report "Sent" whatever the

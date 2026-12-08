@@ -7,6 +7,7 @@ import { register, type FormState } from '@/app/account/actions';
 import { AGE_BRACKETS } from '@/lib/account-fields';
 import { MIN_PASSWORD_LENGTH } from '@/lib/password-rules';
 import { HONEYPOT_FIELD, STARTED_FIELD } from '@/lib/bot-check';
+import { PasswordInput } from '@/components/PasswordInput';
 
 /**
  * Sign-up.
@@ -69,10 +70,9 @@ export function JoinForm() {
         <label className="label" htmlFor="password">
           Password
         </label>
-        <input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           required
           minLength={MIN_PASSWORD_LENGTH}
           autoComplete="new-password"
@@ -103,7 +103,7 @@ export function JoinForm() {
       </div>
       <fieldset>
         <legend className="label">Age range</legend>
-        <div className="flex flex-wrap gap-2">
+        <div className="choice-stack">
           {AGE_BRACKETS.map((option) => (
             <label key={option.value} className="toggle-chip">
               <input
