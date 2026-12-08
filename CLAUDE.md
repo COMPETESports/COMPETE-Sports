@@ -209,6 +209,12 @@ tests/              *.spec.ts = Playwright, *.test.ts = node:test
 DEPLOY.md           step-by-step deployment
 ```
 
+**`BUSINESS-PLAN.md` (repo root) is the living business plan** (Tom,
+7 Dec 2026): dated decision log, documents built, outstanding items with
+owners. Update it in any session that makes a business or product
+decision, closes an item in its §13, or changes a headline number — add a
+dated line, never rewrite an old decision.
+
 **The long-form docs live in `docs/claude/`.** Since 1 Dec 2026 (the move
 to Claude Code) they are ordinary files in this repo and the master copy.
 Before that they lived only in the claude.ai Project "COMPETE SPORTS", and
@@ -356,7 +362,9 @@ assurance check** — standing instruction, 15 Nov 2026.
    two reports in the chat instead. Tom then pastes them into a short
    claude.ai chat that updates the page.
 4. **Hand-off note** — update "State, as of" below, so a brand-new
-   conversation starts fully briefed.
+   conversation starts fully briefed. **And the business plan**
+   (`BUSINESS-PLAN.md`): new dated decisions in §11, §13 items closed or
+   added, §1 numbers re-read from /api/stats, a line in §15.
 5. **Commit** — the build check, then the GitHub Desktop summary +
    description.
 6. **End-of-day summary on the calendar** (Tom, 19 Nov) — an event on

@@ -10,6 +10,9 @@ Wherever an older doc says `claude/<name>.md`, it means
 
 ## Start here
 
+**The business plan is `BUSINESS-PLAN.md` at the top of the project** —
+the living master for decisions, documents and open items (7 Dec 2026).
+
 | File | What it is |
 |---|---|
 | `work-split.md` | Everything outstanding, sorted into "with Claude" and "alone" |
