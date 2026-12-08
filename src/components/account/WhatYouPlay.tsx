@@ -11,7 +11,8 @@ import type {
 /**
  * "What you play", sport by sport. Tom, 15 Nov 2026.
  *
- * Sports come in three groups: Live (volleyball), Next (pickleball) and
+ * Sports come in up to three groups: Live (volleyball), Next (none since
+ * 7 Dec 2026 -- volleyball only, next sport chosen from demand) and
  * Coming soon (A–Z). Ticking a live or next sport opens its own section with
  * that sport's surfaces, formats and divisions; a coming-soon sport opens
  * nothing — the tick itself is the data, and it is how COMPETE learns which
@@ -92,9 +93,9 @@ export function WhatYouPlay({ sports, surfaces, formats, divisions, selected, ge
     <section className="panel p-5">
       <h2 className="t-head text-lg">What you play</h2>
       <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)]">
-        Volleyball is live. Pickleball is next. Other sports are coming
-        soon — tick the ones you play and we add them by demand. Everything
-        here is optional, and it only ever narrows what we show you.
+        Volleyball is live. Other sports are coming — tick the ones you
+        play and we add them by demand. Everything here is optional, and it
+        only ever narrows what we show you.
       </p>
 
       <div className="mt-5 grid gap-4">

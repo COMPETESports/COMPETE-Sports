@@ -25,7 +25,7 @@ Living document. Started 7 Dec 2026. Owner: Tom Heimrich.
 ## 1 · The business in one page
 
 **What it is.** An event discovery platform for adult recreational sports
-in the United States, starting with volleyball. Players find tournaments,
+in the United States. Volleyball only, for the foreseeable future. Players find tournaments,
 leagues and open play in one place instead of across a dozen Facebook
 groups. Organizers get their events in front of players.
 
@@ -34,7 +34,7 @@ Instagram and Facebook, where they go unseen. 83% of surveyed organizers
 named *getting enough teams to register* as their biggest pain.
 
 **Who pays.** Players are the product; organizers are the customer.
-Nothing is charged at launch. (Pricing detail and an open question: §4.)
+Nothing is charged at launch, and pricing is held until after launch and traction (§4).
 
 **What it does not do yet.** COMPETE does not take registrations or
 payments. It links out to whatever the organizer already uses. That is a
@@ -154,12 +154,12 @@ $10–20 a year do not reach a full-time income. 1,000 paying organizers at
 $15 is $15,000 a year. Free listings are the right wedge. Revisit the
 model at ~500 events and real traffic, not before.
 
-> ⚠️ **Open: who the $10 / $15 / $20 tiers are for.** `survey-findings.md`
-> (1 Oct) describes them as *player* tiers (local / regional / national).
-> `CLAUDE.md` and `decisions-locked.md` describe them as the *organizer*
-> fee ("revenue comes from the supply side at $10/$15/$20 annual"). The
-> 18 Nov vision lists organizer fees and a possible single player
-> subscription. Needs one clear answer from Tom. See §13.
+**Pricing is deliberately undecided** (Tom, 7 Dec 2026). No price, tier
+or who-pays-what is set until the site has launched and is gaining
+traction, so the decision is made from real usage rather than guessed.
+The $10 / $15 / $20-a-year figures from 1 Oct are a reference point from
+the survey only. (Older documents call them player tiers in one place and
+organizer fees in another; neither is a decision.)
 
 ---
 
@@ -215,9 +215,11 @@ kept only because the order is sound.*
 9. League operations: scheduling, standings, forfeits
 10. Gamification and subscriptions
 
-**Sport scope:** volleyball first. Pickleball is paused until volleyball
-is strongly built out (31 Oct 2026). See the open item in §13; some
-project text still says "volleyball and pickleball".
+**Sport scope: volleyball only** (confirmed 7 Dec 2026). COMPETE launches
+with volleyball and grows focused on volleyball for the foreseeable
+future. The next sport is not chosen in advance. It will be the one
+the data supports. Players can tick other sports on their profile, and
+Admin → Demand counts them; that is the data.
 
 ---
 
@@ -368,6 +370,9 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 7 Dec 2026 | Closing an account erases the person and frees the email; only legal records stay | this session |
 | 7 Dec 2026 | Every database migration starts with a 5-second lock limit, after one froze the site for ~10 minutes | this session |
 | 7 Dec 2026 | This business plan becomes the living master, kept in the project folder | this session |
+| 7 Dec 2026 | **Pricing undecided until after launch and traction.** Supersedes treating the 1 Oct $10/$15/$20 tiers as a plan | Tom |
+| 7 Dec 2026 | **Volleyball only** at launch and for the foreseeable future. The next sport is chosen from data, not in advance. Pickleball is no longer "next" | Tom |
+| 7 Dec 2026 | The plan starts here; no earlier business plan is merged in | Tom |
 
 ---
 
@@ -394,7 +399,6 @@ All in `docs/claude/` unless noted.
 | Legal scope for Polsinelli | claude.ai artifact QMubBj7D67tDHhhtenv51c | Nov 2026 | Ready |
 | Privacy and terms (21 Oct text) | claude.ai artifact 4aYLLBzdNwbpEDK4MdxSud | 21 Oct 2026 | Live on site, unreviewed |
 | SOW PDF | `docs/project-files/` | Sep 2026 | Roadmap only; not a contract |
-| Tom's earlier business plan | Outside this project | — | **To merge in** (§13) |
 
 ---
 
@@ -427,8 +431,9 @@ its date is moved, with a "moved from" note, rather than left stale.
 
 | # | Question | Raised |
 |---|---|---|
-| D1 | Are $10 / $15 / $20 a year **organizer** fees or **player** tiers? The documents disagree (§4) | 7 Dec 2026 |
-| D2 | Is pickleball in or out at launch? Decided out on 31 Oct; some project text still says both | 7 Dec 2026 |
+| D1 | Pricing: what is charged, to whom, how much. **Held until after launch and traction** (Tom, 7 Dec) | 7 Dec 2026 |
+| ~~D2~~ | ~~Pickleball at launch?~~ **Decided 7 Dec: volleyball only** (§11) | 7 Dec 2026 |
+| D7 | Which sport comes after volleyball, when the demand data supports one | 7 Dec 2026 |
 | D3 | Player subscription: features, price, monthly or annual | 18 Nov 2026 |
 | D4 | How a city-level community feed is defined | 18 Nov 2026 |
 | D5 | The six CRM and organizer questions in `open-questions.md` | Nov 2026 |
@@ -451,6 +456,7 @@ its date is moved, with a "moved from" note, rather than left stale.
 | T4 | Follow notifications | C | Waits on B6 |
 | T5 | Delete the 5 empty placeholder venues | T + C | Approved 1 Dec |
 | T6 | Run migration 034 (claim history survives deletion) | T | 7 Dec |
+| T7 | Run migration 035 (pickleball no longer "next"; its empty community page goes) | T | 7 Dec |
 
 ### For the lawyer, when engaged
 
@@ -459,12 +465,6 @@ largest gap, since organizers upload flyers); minors and contract capacity;
 dispute resolution; standard clauses; server-log retention; state privacy
 request mechanics; SMS terms in the terms of use; what outlives a deleted
 account (§E). Also: highlights (user video) before that feature is built.
-
-### This plan
-
-| # | Item | Owner |
-|---|---|---|
-| M1 | Merge in Tom's earlier business plan: share it and Claude folds it in, keeping anything this one lacks | T + C |
 
 ---
 
@@ -487,3 +487,4 @@ account (§E). Also: highlights (user video) before that feature is built.
 | Date | Change |
 |---|---|
 | 7 Dec 2026 | Created from the project documents, the 7 Dec decisions and live numbers |
+| 7 Dec 2026 | D1 held until after launch; D2 decided (volleyball only); no earlier plan to merge |

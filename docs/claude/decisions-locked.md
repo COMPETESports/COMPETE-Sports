@@ -74,9 +74,16 @@ does not wait on anyone else saying yes.
 ### Volleyball only at launch
 
 Pickleball is paused. Research already gathered is kept, and pickleball
-comes into scope only once volleyball is strongly built out. **The project
-description still says "volleyball and pickleball" and needs updating to
-match.**
+comes into scope only once volleyball is strongly built out.
+
+**Confirmed and widened 7 Dec 2026 (Tom):** COMPETE launches with
+volleyball and grows focused on volleyball for the foreseeable future.
+Pickleball is no longer "next": the next sport is whichever the demand
+data supports. Project description updated to match.
+
+**Pricing, 7 Dec 2026 (Tom):** no pricing decision — what is charged, to
+whom, how much — until after launch and traction. Wherever this file
+mentions $10/$15/$20, read it as the 1 Oct survey reference, not a plan.
 
 ---
 

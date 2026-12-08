@@ -13,7 +13,9 @@ Owner: Tom Heimrich. He addresses Claude as **Randy**.
 ## What this is
 
 An **event discovery platform for adult recreational sports in the United
-States**, launching with volleyball and pickleball. Players find tournaments,
+States**. **Volleyball only** — at launch and for the foreseeable future
+(Tom, 7 Dec 2026); the next sport is chosen later from demand data
+(Admin → Demand), not in advance. Players find tournaments,
 leagues and open play in one place instead of across a dozen Facebook groups.
 Organizers get their events in front of players.
 
@@ -24,9 +26,12 @@ scoring) is real but explicitly later, and nothing is being built toward it
 beyond keeping `registration_url` on the bracket so an internal record could
 attach there one day without a migration.
 
-**Players are the product; organizers are the customer.** Revenue comes from
-the supply side — $10/$15/$20 annual for local/regional/national — and
-**nothing is charged at launch**. Any feature that charges players is wrong:
+**Players are the product; organizers are the customer.** Revenue is
+expected from the supply side, and **nothing is charged at launch**.
+**Pricing is deliberately undecided** (Tom, 7 Dec 2026): no price, tier or
+who-pays-what until the site has launched and is gaining traction. The
+$10/$15/$20 figures from 1 Oct are survey reference points, not a plan —
+don't build toward them. Charging players for discovery is wrong:
 the survey showed willingness to pay is flat across usage, and someone who
 cannot spare $5 is exactly the person who most needs to find a cheap local
 event.

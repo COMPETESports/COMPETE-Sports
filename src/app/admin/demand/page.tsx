@@ -8,7 +8,8 @@ export const metadata = { title: 'Sport demand', robots: { index: false, follow:
 /**
  * How many players ticked each sport on their profile, most first.
  *
- * The number that decides what comes after pickleball (Tom, 15 Nov). A
+ * The number that decides which sport comes after volleyball (Tom, 15 Nov;
+ * since 7 Dec no sport is pre-chosen as "next"). A
  * coming-soon sport has no events and no questions yet; a player ticking
  * it is the whole signal.
  */
@@ -29,7 +30,7 @@ export default async function DemandPage() {
         Players who ticked each sport on their profile. {total === 0
           ? 'Nobody has ticked one yet.'
           : `${total} ticks so far.`}{' '}
-        The coming-soon sport at the top is the case for what to add after pickleball.
+        The sport at the top is the case for what to add after volleyball.
       </p>
 
       <ol className="mt-8 grid max-w-2xl gap-2">
