@@ -49,7 +49,7 @@ event.
   SHA-256 stored, revocable)
 - Geocoding from a **bundled US postal table** (`zipcodes` npm). No Mapbox,
   no key, no bill — deliberately removed 2 Oct.
-- Playwright e2e + `node --test` units. **61 unit tests passing (1 Dec).**
+- Playwright e2e + `node --test` units. **72 unit tests passing (7 Dec).**
 
 ### Commands
 ```bash
@@ -205,7 +205,7 @@ src/lib/
   organizer-venue-options.ts  which venues to offer once an organizer is picked
   read-flyer.ts        the vision model that reads an event flyer
   crm.ts               RETIRED 9 Nov — reads work, all writes refuse
-supabase/           001 → 031, run in order. 016 is DELETED, not missing —
+supabase/           001 → 035, run in order. 016 is DELETED, not missing —
                     020 superseded it; the gap in the numbering is deliberate.
 docs/claude/        the long-form project docs (moved from claude.ai, 1 Dec)
 docs/project-files/ the SOW PDF
@@ -378,15 +378,49 @@ assurance check** — standing instruction, 15 Nov 2026.
    free, no notifications: what was done, tomorrow's tasks (Tom's and the
    next session's), and the build-progress link.
 
-## State, as of 1 Dec 2026 (end of session — the move to Claude Code)
+## State, as of 7 Dec 2026 (end of session — organizer pages, accounts, business plan)
 
 **Live at https://www.joincompete.com.** Always use www.joincompete.com/admin
 (Vercel one-off deployment URLs are not on the Google key's list). Email via
 Resend works; receiving stays off.
 
-**Data:** Migrations 001–031 run (016 deleted on purpose). **Next is 032**
-(player profile round two — it was 031 until 30 Nov). Live 1 Dec 7:07 PM
-Central, from /api/stats: 63 upcoming events in 14 states, 28 in 2027, 595
+**Data:** Migrations 001–035 run (016 deleted on purpose). **Next is 036**
+(player profile round two). Live 7 Dec 10:52 PM Central, from /api/stats:
+59 upcoming events in 14 states, 28 in 2027, 598 all seasons, 1,582 orgs
+(108 listed), 193 venues (72 exact pins), 2,780 brackets.
+
+**Built 7 Dec (all pushed; last code commit 2e4e25a):**
+- **Organizer pages and claims** (032–034). A player claims an organization
+  from /account/host (email, cell and role required). Staff call a number
+  COMPETE finds itself, then text a one-time 6-character code (stored
+  hashed). Approval makes them manager and adds them to Contacts
+  (`addClaimantContact`). "Who claimed this page" sits at the top of the
+  Organization Information tab. Trusted organizers publish instantly;
+  verified ones are reviewed. Public organizer page + Follow.
+- **Claims outlive accounts** (034: `account_id` on delete set null).
+  **Closing an account** (`removePlayer`, when legal records exist) erases
+  the person, frees the email (`closed-<id>@closed.invalid`) and keeps
+  only SMS consent and age records. Tested on Skylar: she re-registered.
+- **Volleyball only** (035: pickleball → coming_soon). Pricing undecided.
+- **Branded emails**: `src/lib/emails.ts` (wording), `email-layout.ts`
+  (look), logo PNG at `/brand/email-logo.png` (next/og, Titan One).
+  Preview at /admin/email-preview. Plain-text copy always sent.
+- **Show/Hide password** (`PasswordInput`), `.choice-stack` vertical
+  choices, sign-in returns you to the /account page you asked for
+  (middleware `x-compete-path`).
+- **`BUSINESS-PLAN.md`** created — the living plan; §13 is the open list.
+- Two live freezes on 7 Dec: the first a lock queue behind migration 033
+  (hence the lock_timeout rule); the second right after the email push,
+  recovered on its own (Tom: put it down to the deploy).
+
+**Open from 7 Dec:** re-send a test claim and approve it (claimant → Contacts
+unverified live); Tom to look at /admin/email-preview; profile one-column
+layout not yet seen signed in. Then: organizers edit their own live events,
+page views / registration clicks, Follow notifications (wait on SMS).
+
+### Older state (1 Dec), kept for reference
+
+Live 1 Dec 7:07 PM Central, from /api/stats: 63 upcoming events in 14 states, 28 in 2027, 595
 all seasons, 1,582 orgs (107 listed), 195 venues (42 exact pins), 2,762
 brackets.
 

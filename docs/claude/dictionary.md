@@ -16,6 +16,9 @@ previews, the counts page, money fields, copy boxes); Submitted and
 Declined statuses; Shorties; the three-step map; open play to 22 weeks.
 **1 Dec 2026** — a new section for the organizer–venue link, bulk moves,
 placeholder venues, the share sheet, and Claude Code.
+**7 Dec 2026** — a new section for organizer pages and claims, account
+closing, branded emails, the business plan and the lock limit on
+migrations.
 New terms are added at the end of every work session. Grouped by where
 you'd meet the word, not alphabetically — you usually know *where* you
 saw it.
@@ -1303,6 +1306,79 @@ account, they appear under `/mcp` there.
 
 **`/mcp`** — typed inside Claude Code, it lists the connected apps and
 tools. Use it to check that Google Calendar is there.
+
+---
+
+## Organizer pages, claims and the business plan
+
+*New section, 7 Dec 2026.*
+
+**Organizer page** — COMPETE: an organization's public page at
+`/organizers/<name>`, like a Facebook page for the club: upcoming events,
+venues, track record, Follow and Share. Exists for any organization with
+a live or past event, claimed or not.
+
+**Claim** — COMPETE: someone asking to run an organization's page. Three
+steps: they tell us who they are (name, role, email, cell, a proof link);
+Tom calls a number he found himself, not only the one they typed; Tom
+approves and texts a claim code.
+
+**Claim code** — COMPETE: the 6-character code (like `K7M Q4R`) that
+unlocks a page. Works once, only on that account, for 7 days, and locks
+after 5 wrong tries. Stored only in scrambled form (a *hash*), so not even
+the database can show it again.
+
+**Verified** — COMPETE: an organizer whose code worked. They manage their
+page and submit events, and each event is reviewed before it goes live.
+
+**Trusted** — COMPETE: a Verified organizer Tom has switched on by hand.
+Their events go live the moment they post, and every publish is logged.
+
+**Follow** — COMPETE: a player choosing to hear when an organizer adds or
+changes an event. Also the number that shows organizers COMPETE's reach.
+Notifications wait on the SMS provider.
+
+**Access log / history** — COMPETE: the organizer page's permanent record
+of every claim, approval, code try, manager removal and Trusted change.
+Append-only: nothing in it can be edited or deleted.
+
+**Close account (vs delete)** — COMPETE: an account with text-consent or
+age records can't be deleted, because the law needs those records kept.
+Closing erases everything else, frees the email for a new sign-up, and
+keeps only those records on an anonymous "Closed account".
+
+**Password visibility toggle** — the Show / Hide button inside a password
+box. Often an eye icon elsewhere; COMPETE uses the words.
+
+**HTML email vs plain-text email** — a designed email (logo, colours,
+button) vs words only. COMPETE sends both in one message: the mail app
+shows the designed one and falls back to the text.
+
+**Email preview** — COMPETE: the staff page `/admin/email-preview`, every
+email players receive, with sample details. Sends nothing.
+
+**Lock timeout** — a limit on how long a database change waits for a busy
+table. Every migration now starts with `set lock_timeout = '5s';`. If the
+SQL Editor says "canceling statement due to lock timeout", nothing
+changed. Click Run again.
+
+**Statement timeout** — the database cancelling a query that has run
+(or waited) too long. Ours is 2 minutes. Seen in Vercel's logs on 7 Dec
+when a migration made pages queue.
+
+**Deploy / version skew** — right after a push, a browser tab still
+running the old version asks the server for pieces that no longer exist,
+and buttons stop working. Fix: wait for Vercel to finish, then close the
+tab and open a fresh one.
+
+**Business plan (living)** — COMPETE: `BUSINESS-PLAN.md` in the project
+folder. Decisions with dates, documents built, outstanding items with
+owners. Updated in work sessions, never rewritten. A newer dated line
+supersedes an older one.
+
+**Launch status (live / next / coming soon)** — COMPETE: how a sport
+appears. Since 7 Dec only volleyball is live and every other sport is
+"coming soon"; no sport is pre-chosen as next.
 
 ---
 

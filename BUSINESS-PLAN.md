@@ -40,7 +40,7 @@ Nothing is charged at launch, and pricing is held until after launch and tractio
 payments. It links out to whatever the organizer already uses. That is a
 sequencing choice, not a permanent limit (§6).
 
-**Where it stands (live site, read 7 Dec 2026):**
+**Where it stands (live site, read 7 Dec 2026, 10:52 PM Central):**
 
 | | |
 |---|---|
@@ -49,7 +49,7 @@ sequencing choice, not a permanent limit (§6).
 | Events, all seasons (incl. 2022–24 archive) | 598 |
 | Organizations in the CRM | 1,582 (108 with a listed event) |
 | Venues | 193 (72 with an exact map pin) |
-| Player accounts | 4, one of them being closed (Admin → Players, 7 Dec) |
+| Player accounts | Test accounts only (Tom, Skylar). Skylar's account was closed and she re-registered with the same email, 7 Dec |
 
 **Launch is defined as three things** (decided 31 Oct 2026):
 
@@ -373,6 +373,8 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 7 Dec 2026 | **Pricing undecided until after launch and traction.** Supersedes treating the 1 Oct $10/$15/$20 tiers as a plan | Tom |
 | 7 Dec 2026 | **Volleyball only** at launch and for the foreseeable future. The next sport is chosen from data, not in advance. Pickleball is no longer "next" | Tom |
 | 7 Dec 2026 | The plan starts here; no earlier business plan is merged in | Tom |
+| 7 Dec 2026 | Player and organizer emails are branded: the COMPETE logo, one look, a plain-text copy always sent with them | Tom |
+| 7 Dec 2026 | Password fields get a Show / Hide button; profile choices stack in one column on desktop and phone | Tom |
 
 ---
 
@@ -455,8 +457,10 @@ its date is moved, with a "moved from" note, rather than left stale.
 | T3 | Page views and registration clicks for organizers | C | Not built |
 | T4 | Follow notifications | C | Waits on B6 |
 | T5 | Delete the 5 empty placeholder venues | T + C | Approved 1 Dec |
-| T6 | Run migration 034 (claim history survives deletion) | T | 7 Dec |
-| T7 | Run migration 035 (pickleball no longer "next"; its empty community page goes) | T | 7 Dec |
+| ~~T6~~ | ~~Run migration 034~~ **Done 7 Dec** | T | ✅ |
+| ~~T7~~ | ~~Run migration 035~~ **Done 7 Dec** (Volleyball live; 21 sports coming soon) | T | ✅ |
+| T8 | Re-send a test claim and approve it: check the claimant lands in Contacts | T + C | Open |
+| T9 | Check the email preview page (Admin → /admin/email-preview) and a real confirm email | T | Open |
 
 ### For the lawyer, when engaged
 
@@ -488,3 +492,4 @@ account (§E). Also: highlights (user video) before that feature is built.
 |---|---|
 | 7 Dec 2026 | Created from the project documents, the 7 Dec decisions and live numbers |
 | 7 Dec 2026 | D1 held until after launch; D2 decided (volleyball only); no earlier plan to merge |
+| 7 Dec 2026 | End of session: T6/T7 closed, T8/T9 added, branded emails and Show/Hide logged, §1 numbers re-read |
