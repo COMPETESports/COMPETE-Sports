@@ -482,6 +482,8 @@ export interface OrganizerAccess {
   manager_name: string | null;
   trusted_at: string | null;
   trusted_note: string | null;
+  /** /organizers/<slug> only exists once an event is approved or archived. */
+  has_public_page: boolean;
   history: { occurred_at: string; actor: string; action: string; detail: string | null }[];
 }
 
@@ -492,7 +494,9 @@ export async function getOrganizerAccess(organizerId: string): Promise<Organizer
                where h.organizer_id = o.id limit 1) as manager_email,
              (select a.display_name from host_profiles h join accounts a on a.id = h.account_id
                where h.organizer_id = o.id limit 1) as manager_name,
-             x.trusted_at::text, x.trusted_note
+             x.trusted_at::text, x.trusted_note,
+             exists (select 1 from events e where e.organizer_id = o.id
+                      and e.status in ('approved','archived')) as has_public_page
         from organizers o
         left join organizer_private x on x.organizer_id = o.id
        where o.id = ${organizerId}`;

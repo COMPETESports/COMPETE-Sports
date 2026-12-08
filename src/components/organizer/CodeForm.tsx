@@ -13,13 +13,17 @@ export function CodeForm() {
         <input
           name="code"
           className="field t-head text-center text-2xl tracking-[0.3em] uppercase"
-          placeholder="K7M Q4R"
+          // A real-looking code here read as one already filled in (7 Dec
+          // walkthrough), so the hint is plainly a shape, not a code.
+          placeholder="_ _ _  _ _ _"
+          aria-describedby="code-hint"
           maxLength={9}
           autoComplete="one-time-code"
           autoCapitalize="characters"
           spellCheck={false}
           required
         />
+        <span id="code-hint" className="mt-1 text-xs text-[color:var(--faint)]">6 letters and numbers, from our text</span>
       </label>
       {state?.error && <p role="alert" className="text-sm text-[color:var(--coral-ink)]">{state.error}</p>}
       <div>

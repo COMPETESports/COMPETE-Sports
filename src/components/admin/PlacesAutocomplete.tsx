@@ -109,7 +109,14 @@ export function readComponents(components: AddressComponent[] | undefined) {
   return out;
 }
 
-export function PlacesAutocomplete({ onPick }: { onPick: (p: PlaceResult) => void }) {
+export function PlacesAutocomplete({
+  onPick,
+  label = 'Or look it up on Google',
+}: {
+  onPick: (p: PlaceResult) => void;
+  /** The event form offers Google as the second way in; the organizer's venue list has only this one. */
+  label?: string;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -227,9 +234,7 @@ export function PlacesAutocomplete({ onPick }: { onPick: (p: PlaceResult) => voi
 
   return (
     <div className="sm:col-span-2 grid gap-1.5">
-      <span className="t-head text-sm text-[color:var(--muted)]">
-        Or look it up on Google
-      </span>
+      <span className="t-head text-sm text-[color:var(--muted)]">{label}</span>
       <div ref={host} />
       {!ready && !error && (
         <p className="text-xs text-[color:var(--faint)]">Loading Google…</p>

@@ -1,4 +1,6 @@
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { isSamePath } from '@/lib/google-oauth';
 import { currentAccount } from '@/lib/accounts';
 import { AccountTabs } from '@/components/account/AccountTabs';
 import { signOut } from './actions';
@@ -15,7 +17,12 @@ export const dynamic = 'force-dynamic';
  */
 export default async function AccountLayout({ children }: { children: React.ReactNode }) {
   const account = await currentAccount();
-  if (!account) redirect('/signin?next=/account');
+  if (!account) {
+    // Set by src/middleware.ts so sign-in returns to the page asked for.
+    const asked = (await headers()).get('x-compete-path');
+    const next = asked && isSamePath(asked) && asked.startsWith('/account') ? asked : '/account';
+    redirect(`/signin?next=${encodeURIComponent(next)}`);
+  }
 
   return (
     <>

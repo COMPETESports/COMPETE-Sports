@@ -37,8 +37,8 @@ export function VenuesPanel({ venues }: { venues: OrganizerHome['venues'] }) {
         <p className="text-sm text-[color:var(--muted)]">No venues yet.</p>
       )}
       <div>
-        <p className="label">Add a venue — search Google Maps</p>
         <PlacesAutocomplete
+          label="Add a venue — search Google Maps"
           onPick={(place) =>
             start(async () => {
               const res = await addVenue(place);

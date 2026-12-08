@@ -89,7 +89,8 @@ export function ClaimDecision({
       {state?.ok && <p role="status" className="text-sm text-[color:var(--grass)]">{state.message}</p>}
 
       <div className="flex flex-wrap gap-2">
-        <button type="submit" name="decision" value="approve" className="btn-primary"
+        <button type="submit" name="decision" value="approve"
+          className="btn-primary disabled:cursor-not-allowed disabled:opacity-40"
           disabled={pending || !ticks.called_independent}>
           Approve &amp; issue code
         </button>
