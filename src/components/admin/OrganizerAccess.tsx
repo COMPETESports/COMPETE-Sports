@@ -121,6 +121,7 @@ function ClaimantRow({ c, isManager }: { c: OrganizerClaimRow; isManager: boolea
   const chip = c.status === 'claimed' && isManager ? 'chip-accent'
     : ['requested', 'needs_info', 'approved'].includes(c.status) ? 'chip-warn' : 'chip-muted';
   const email = c.email ?? c.account_email;
+  const deleted = c.account_id === null;
   return (
     <li className="grid gap-1 rounded-xl border-2 border-[color:var(--line)] px-3 py-2 text-sm sm:grid-cols-[minmax(0,1fr)_auto]">
       <div className="min-w-0">
@@ -129,11 +130,13 @@ function ClaimantRow({ c, isManager }: { c: OrganizerClaimRow; isManager: boolea
           <span className="text-[color:var(--muted)]"> · {c.role_label}</span>
         </p>
         <p className="text-[color:var(--muted)]">
-          <a href={`mailto:${email}`} className="break-all hover:underline">{email}</a>
-          {' · '}
+          {email && <><a href={`mailto:${email}`} className="break-all hover:underline">{email}</a>{' · '}</>}
           <a href={`tel:${c.phone}`} className="hover:underline">{c.phone}</a>
         </p>
-        {c.email && c.email !== c.account_email && (
+        {deleted && (
+          <p className="text-xs text-[color:var(--faint)]">Their COMPETE account has since been deleted</p>
+        )}
+        {c.email && c.account_email && c.email !== c.account_email && (
           <p className="text-xs text-[color:var(--faint)]">Signs in as {c.account_email}</p>
         )}
       </div>

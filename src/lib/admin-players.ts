@@ -1,9 +1,10 @@
 import zipcodes from 'zipcodes';
 import { sql } from './db';
-import { emailProblem, issueToken, normaliseEmail } from './accounts';
+import { emailProblem, issueToken, normaliseEmail, revokeAllSmsConsent } from './accounts';
 import { sendMail } from './mailer';
 import { recordAgeBracketChange } from './compliance';
 import { AGE_BRACKETS, type AgeBracket } from './account-fields';
+import { releaseAccountFromOrganizers } from './organizer-pages';
 
 /**
  * Staff changes to player accounts. Tom, 19 Nov 2026.
@@ -184,13 +185,50 @@ export async function markPlayerConfirmed(id: string, permission: string): Promi
 export async function removePlayer(id: string, reason: string): Promise<Outcome> {
   const p = await getPlayer(id);
   if (!p) return { ok: false, message: 'That account no longer exists.' };
+  // An organization page they run is released, and an open claim
+  // withdrawn, with an entry in that organization's history -- whether
+  // the account is closed or deleted (Tom, 7 Dec).
+  await releaseAccountFromOrganizers(id, p.legal_records > 0 ? 'closed' : 'deleted', reason || null);
   if (p.legal_records > 0) {
+    // Text-consent and age-change records must be kept (privacy policy §7;
+    // the age records are append-only by trigger), and they hang off the
+    // account row, so the row itself stays. Everything else about the
+    // person goes, exactly as a delete would, and the email is released so
+    // they can sign up again with it (Tom, 7 Dec -- before this, "closed"
+    // kept the whole profile and blocked the address for good).
+    //
+    // What survives: the account id, "Closed account", its status, and the
+    // legal records -- phone number, consent wording, time, IP -- which is
+    // what proves permission was given.
+    // Ends any live text consent first, on the record. Only writes a row
+    // where consent is still granted, so closing twice adds nothing.
+    await revokeAllSmsConsent(id, { channel: 'staff' });
     await sql.begin(async (tx) => {
-      await tx`update accounts set status = 'closed' where id = ${id}`;
       await tx`delete from account_sessions where account_id = ${id}`;
+      await tx`delete from account_tokens where account_id = ${id}`;
+      await tx`delete from account_credentials where account_id = ${id}`;
+      await tx`delete from account_events where account_id = ${id}`;
+      await tx`delete from organizer_follows where account_id = ${id}`;
+      await tx`delete from athlete_divisions where account_id = ${id}`;
+      await tx`delete from athlete_formats where account_id = ${id}`;
+      await tx`delete from athlete_surfaces where account_id = ${id}`;
+      await tx`delete from athlete_sports where account_id = ${id}`;
+      await tx`delete from athlete_profiles where account_id = ${id}`;
+      await tx`delete from host_profiles where account_id = ${id}`;
+      await tx`
+        update accounts set
+          status = 'closed',
+          email = ${`closed-${id}@closed.invalid`},
+          email_verified_at = null,
+          display_name = 'Closed account',
+          is_athlete = false, is_host = false
+         where id = ${id}`;
     });
-    await log(id, p.email, 'close', {}, reason || null);
-    return { ok: true, message: `${p.email} was closed, not deleted: it has text-consent or age records that are kept by policy.` };
+    await log(id, p.email, 'close', { name: [p.display_name, null] }, reason || null);
+    return {
+      ok: true,
+      message: `${p.email} was closed and its personal details erased. The address is free to sign up again; the text-consent and age records are kept by policy.`,
+    };
   }
   await log(id, p.email, 'delete', { name: [p.display_name, null] }, reason || null);
   await sql`delete from accounts where id = ${id}`;

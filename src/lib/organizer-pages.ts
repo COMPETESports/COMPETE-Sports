@@ -312,10 +312,10 @@ export async function countOpenClaims(): Promise<number> {
 
 export interface ClaimDetail {
   id: string;
-  account_id: string;
-  account_email: string;
+  account_id: string | null; // null once the account is deleted (034)
+  account_email: string | null;
   account_email_verified: boolean;
-  account_created_at: string;
+  account_created_at: string | null;
   organizer_id: string | null;
   organizer_slug: string | null;
   organizer_name: string | null;
@@ -363,7 +363,7 @@ export async function getClaimDetail(id: string): Promise<ClaimDetail | null> {
            x.facebook as crm_facebook, x.instagram as crm_instagram, x.notes as crm_notes,
            o.website_url as public_website
       from organizer_claims c
-      join accounts a on a.id = c.account_id
+      left join accounts a on a.id = c.account_id
       left join organizers o on o.id = c.organizer_id
       left join organizer_private x on x.organizer_id = c.organizer_id
      where c.id = ${id}`;
@@ -550,12 +550,12 @@ export interface OrganizerAccess {
 
 export interface OrganizerClaimRow {
   id: string;
-  account_id: string;
+  account_id: string | null;
   full_name: string;
   role_label: string;
   /** Typed on the claim; null on claims from before migration 033. */
   email: string | null;
-  account_email: string;
+  account_email: string | null;
   phone: string;
   status: ClaimStatus;
   created_at: string;
@@ -588,7 +588,7 @@ export async function getOrganizerAccess(organizerId: string): Promise<Organizer
              a.email as account_email, c.phone_e164, c.status,
              c.created_at::text, c.claimed_at::text
         from organizer_claims c
-        join accounts a on a.id = c.account_id
+        left join accounts a on a.id = c.account_id
        where c.organizer_id = ${organizerId}
        order by c.created_at desc
        limit 20`;
@@ -624,6 +624,44 @@ export async function removeManager(organizerId: string, reason: string): Promis
   if (rows.length) {
     await log({ organizerId, accountId: rows[0].account_id, actor: 'staff',
                 action: 'manager_removed', detail: reason || null });
+  }
+}
+
+/**
+ * Called before staff delete or close an account (Tom, 7 Dec). Any page
+ * it manages is released and any claim still in progress is withdrawn,
+ * each written to that organization's history -- the same as every other
+ * way a manager leaves. Without this, deleting the account dropped the
+ * manager silently (host_profiles cascades) and took the claim with it.
+ *
+ * The claims themselves are kept (migration 034 changed the account link
+ * to clear rather than cascade), so "Who claimed this page" still shows
+ * who it was.
+ */
+export async function releaseAccountFromOrganizers(
+  accountId: string,
+  how: 'deleted' | 'closed',
+  reason: string | null,
+): Promise<void> {
+  const detail = `Their COMPETE account was ${how} by staff${reason ? `: ${reason}` : '.'}`;
+  // Read first: an UPDATE ... RETURNING would hand back the cleared value.
+  const managed = await sql<{ organizer_id: string }[]>`
+    select organizer_id from host_profiles
+     where account_id = ${accountId} and organizer_id is not null`;
+  for (const m of managed) {
+    await sql`update host_profiles set organizer_id = null
+               where account_id = ${accountId} and organizer_id = ${m.organizer_id}`;
+    await log({ organizerId: m.organizer_id, accountId, actor: 'staff',
+                action: 'manager_removed', detail });
+  }
+
+  const open = await sql<{ id: string; organizer_id: string | null }[]>`
+    update organizer_claims set status = 'withdrawn', code_hash = null, decided_at = now()
+     where account_id = ${accountId} and status in ('requested', 'needs_info', 'approved')
+    returning id, organizer_id`;
+  for (const c of open) {
+    await log({ organizerId: c.organizer_id, claimId: c.id, accountId, actor: 'staff',
+                action: 'withdrawn', detail });
   }
 }
 

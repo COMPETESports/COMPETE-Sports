@@ -91,6 +91,14 @@ followed by recreating the same thing; that is the standard "safe to run
 twice" pattern and touches no data. Only a `drop table`, `drop column`,
 `delete` or `truncate` would.
 
+**If it says "canceling statement due to lock timeout"** — nothing
+changed and nothing is broken. The table was busy for a moment (someone
+was using the site). Click **Run** again. Every migration from 033 on
+starts with `set lock_timeout = '5s';` so that a busy table makes the
+migration give up, instead of making the live site wait behind it — on
+7 Dec 2026 a migration that waited froze the claim pages and Find events
+for about ten minutes.
+
 **5 · Check it did something**
 
 An `UPDATE` that matches no rows **succeeds and changes nothing**. That

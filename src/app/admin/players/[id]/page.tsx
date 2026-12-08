@@ -113,7 +113,7 @@ export default async function PlayerPage({
         <h2 className="t-head text-lg">Delete this account</h2>
         <p className="text-sm text-[color:var(--muted)]">
           {p.legal_records > 0
-            ? 'This account has text-consent or age records, which are kept by policy. It will be closed instead: they can no longer sign in, and the records stay.'
+            ? 'This account has text-consent or age records, which are kept by policy. It will be closed instead: their profile, saved events, preferences and sign-in are erased, any live text consent is ended, and the email is freed so they can sign up again. Only the legal records stay.'
             : 'Removes the account, profile, saved events and preferences. This cannot be undone.'}
         </p>
         <input name="reason" placeholder="Reason (optional)" className="field" />

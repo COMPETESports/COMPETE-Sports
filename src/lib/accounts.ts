@@ -699,7 +699,7 @@ export async function smsConsentState(
  */
 export async function revokeAllSmsConsent(
   accountId: string,
-  context?: { ipAddress?: string | null; userAgent?: string | null },
+  context?: { ipAddress?: string | null; userAgent?: string | null; channel?: 'web' | 'staff' },
 ): Promise<number> {
   const current = await smsConsentState(accountId);
   let revoked = 0;
@@ -713,7 +713,7 @@ export async function revokeAllSmsConsent(
                                 disclosure_version, disclosure_text, channel,
                                 ip_address, user_agent)
       values (${accountId}, ${live.phoneE164}, ${purpose}, 'revoked',
-              ${SMS_DISCLOSURE_VERSION}, ${disclosureFor(purpose)}, 'web',
+              ${SMS_DISCLOSURE_VERSION}, ${disclosureFor(purpose)}, ${context?.channel ?? 'web'},
               ${context?.ipAddress ?? null}, ${context?.userAgent ?? null})
     `;
   }

@@ -183,6 +183,64 @@ Flagged so a reviewer working from a template does not remove them.
 5. Is anything required before organizers begin submitting their own
    listings, beyond the DMCA agent at B1?
 
+### E. Added 7 December 2026 — what outlives a deleted account
+
+Organizer pages went live on 7 December: an organizer can ask to manage
+their organization's page, COMPETE calls them, and a one-time code
+unlocks it. That added records that deliberately outlive the account,
+and the privacy policy does not yet say so. §7 currently reads: *"When
+you delete it, we remove your profile, your preferences and your event
+lists. Two things outlive the account."* — consent records and aggregate
+counts.
+
+**What the software now keeps after an account is deleted or closed:**
+
+1. **Claim records.** The name, role, email and mobile number a person
+   typed when asking to manage an organization's page, the decision and
+   its date. Kept with the organization as its history of who ran the
+   page. The link to the account is cleared.
+2. **Organization contacts.** When a claim is approved, the person is
+   added to that organization's private contact list (never shown
+   publicly). It belongs to the organization's record, not the account.
+3. **A staff note of the deletion itself**, including the email address
+   the account used, so COMPETE can show it honoured the request.
+4. **Accounts with text-consent or age records** are no longer kept
+   whole. The profile, saved events, preferences and sign-in are erased,
+   live text consent is ended on the record, and the email address is
+   released so the person can sign up again. What remains is an account
+   number marked "Closed account" holding the consent and age-change
+   records (phone number, wording shown, time, IP address).
+
+**Drafted replacement for §7 — for the reviewer, not yet published:**
+
+> Your account data stays until you delete your account. When you delete
+> it, we remove your profile, your preferences, your event lists and your
+> sign-in, and your email address is free to use again.
+>
+> A few things outlive the account. Records of text-message consent are
+> kept for four years after your last message, because that is what
+> demonstrates we had permission to contact you. If you asked to manage an
+> organization's page on COMPETE, the details you gave with that request —
+> your name, your role with the organization, and the email and phone
+> number you gave for it — stay with that organization's record, along
+> with whether the request was approved, because they show who has run the
+> page. They are never shown publicly. We also keep a short internal note
+> that the account was deleted, and when, so we can show the request was
+> honoured. Aggregate, de-identified counts — how many events are listed
+> in a state, how many accounts a sport has — are kept indefinitely and
+> cannot be traced back to you.
+
+**Questions for the reviewer:**
+
+- Is keeping claim details after deletion justified as the
+  organization's business record (who acted for it), and does it need a
+  retention limit, as the consent records have?
+- Is the staff deletion note, with the email address, acceptable, or
+  should it keep only a one-way hash of the address?
+- Does the organizer-page claim form need its own short notice at the
+  point of collection ("we keep these details with the organization's
+  record")?
+
 ---
 
 ## Part 3 — Current text

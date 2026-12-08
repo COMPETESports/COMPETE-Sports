@@ -253,6 +253,11 @@ Central) still writes its report to the claude.ai Project doc
   edge — see `asDateStrings()` in `my-events.ts`.
 - **Supabase free tier pauses after one week of inactivity.** Looks like an
   outage; it is a Restore click.
+- **A migration can freeze the live site.** Changing a table waits for it
+  to be free, and every query on that table lines up behind it until the
+  2-minute statement timeout. Hence `set lock_timeout = '5s';` at the top
+  of every migration. Vercel's Logs (filter: Error) show it as "canceling
+  statement due to statement timeout" across unrelated pages.
 - **Server Actions must be async** — exporting a non-async helper from a
   `'use server'` file breaks the build.
 - **Tests:** chips uppercase via CSS; Next's route announcer also has
@@ -288,7 +293,11 @@ Central) still writes its report to the claude.ai Project doc
   The old rule about never running `npm install` from a Linux shell no
   longer applies. Still, don't add or upgrade packages without asking Tom.
 - **Migrations:** Claude writes the numbered `.sql`; Tom pastes it into the
-  Supabase SQL Editor himself. Claude never runs one.
+  Supabase SQL Editor himself. Claude never runs one. **Every migration
+  starts with `set lock_timeout = '5s';`** (Tom, 7 Dec) — a migration
+  waiting for a busy table queues every page that reads it; on 7 Dec that
+  froze the claim pages and Find events for ~10 minutes. With the line it
+  fails fast ("lock timeout") and Tom just clicks Run again.
 - **Explain any new tool or term before asking him to use it.** Plain
   language, short chunks, one step at a time. Full list in
   `docs/claude/working-with-tom.md`.

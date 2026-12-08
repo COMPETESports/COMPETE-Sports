@@ -11,6 +11,13 @@
 --
 -- Safe to run more than once.
 
+-- Give up after 5 seconds if the table is busy, rather than queueing every
+-- page that reads it behind this change. On 7 Dec the site's claim pages
+-- and Find events stalled for about ten minutes, very likely behind this
+-- migration waiting for its turn. If it says "canceling statement due to
+-- lock timeout", nothing changed: click Run again.
+set lock_timeout = '5s';
+
 alter table organizer_claims add column if not exists email text;
 
 alter table organizer_claims drop constraint if exists organizer_claims_email_shape;

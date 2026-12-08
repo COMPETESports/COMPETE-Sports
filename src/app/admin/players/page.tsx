@@ -60,12 +60,18 @@ export default async function PlayersPage({
              where s.account_id = a.id) as sports
       from accounts a
       left join athlete_profiles p on p.account_id = a.id
-     where (${search} = '' or a.display_name ilike ${like} or a.email ilike ${like}
+     -- An erased closed account is only a shell holding legal records;
+     -- there is no person left to manage, so it is counted, not listed.
+     where a.email not like '%@closed.invalid'
+       and (${search} = '' or a.display_name ilike ${like} or a.email ilike ${like}
             or p.home_city ilike ${like} or p.home_postal_code ilike ${like})
      order by a.created_at desc
      limit 500`;
 
-  const [{ total }] = await sql<{ total: number }[]>`select count(*)::int as total from accounts`;
+  const [{ total, erased }] = await sql<{ total: number; erased: number }[]>`
+    select count(*) filter (where email not like '%@closed.invalid')::int as total,
+           count(*) filter (where email like '%@closed.invalid')::int as erased
+      from accounts`;
   const flagged = rows.filter((r) => looksLikeBotName(r.display_name));
   const shown = bots ? flagged : rows;
 
@@ -76,6 +82,10 @@ export default async function PlayersPage({
       <p className="mt-3 max-w-xl text-sm leading-relaxed text-[color:var(--muted)]">
         {total} {total === 1 ? 'account' : 'accounts'}, newest first. Account
         shows whether the email is verified; Texts shows whether they enrolled in text messages.
+        {erased > 0 && (
+          <> {erased} closed {erased === 1 ? 'account is' : 'accounts are'} not listed: personal
+          details erased, only the text-consent and age records kept by policy.</>
+        )}
       </p>
 
       {ok && <p className="panel tone-good mt-4 max-w-xl p-3 text-sm">{ok}</p>}
@@ -105,7 +115,7 @@ export default async function PlayersPage({
           Delete ticked accounts
         </button>
         <span className="text-xs text-[color:var(--faint)]">
-          Accounts with text-consent or age records are closed instead of deleted.
+          Accounts with text-consent or age records are closed instead: details erased, email freed, legal records kept.
         </span>
       </div>
       <div className="mt-6 overflow-x-auto">

@@ -48,7 +48,9 @@ export default async function ClaimReviewPage({ params }: { params: Promise<{ id
             <Row k="Email" v={c.email ?? '— (not asked before 7 Dec)'} />
             <Row k="Cell" v={displayPhone(c.phone_e164) ?? c.phone_e164} />
             <Row k="Proof" v={c.proof_url ? <a href={c.proof_url} target="_blank" rel="noopener noreferrer nofollow" className="break-all underline">{c.proof_url}</a> : '—'} />
-            <Row k="Account" v={`${c.account_email}${c.account_email_verified ? ' · confirmed' : ' · NOT confirmed'} · since ${formatDate(c.account_created_at.slice(0, 10), 'short')}`} />
+            <Row k="Account" v={c.account_email
+              ? `${c.account_email}${c.account_email_verified ? ' · confirmed' : ' · NOT confirmed'} · since ${formatDate((c.account_created_at ?? '').slice(0, 10), 'short')}`
+              : 'Account since deleted — what they typed on the claim is kept'} />
             <Row k="Adult" v="Said yes (18+)" />
           </dl>
         </div>
