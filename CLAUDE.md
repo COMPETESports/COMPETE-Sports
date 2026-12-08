@@ -19,6 +19,21 @@ States**. **Volleyball only** — at launch and for the foreseeable future
 leagues and open play in one place instead of across a dozen Facebook groups.
 Organizers get their events in front of players.
 
+**Mission** (Tom, 8 Dec 2026): serve people. Make it easier for players to
+discover events to take part in, and partner with organizers to take the
+administrative work off their plate so they can focus on running the event
+and the player experience.
+
+**Core operating values are founded in Christian values** (Tom, 8 Dec
+2026): integrity, justice, servant leadership, excellence and diligence,
+stewardship, compassion and dignity, humility and rest, with the Fruit of
+the Spirit (Gal. 5:22–23) as the character behind them, and creating value
+for stakeholders. Full table with Scripture in `BUSINESS-PLAN.md` §2. In
+practice they back rules already here: honest data (integrity), never
+charging players for discovery (justice), privacy by default (dignity),
+no paid service where a free one works (stewardship). Weigh product and
+business suggestions against them.
+
 **COMPETE does not process registrations or payments.** Decided 2 Oct 2026.
 It is a discovery layer that links out to whatever the organizer already
 uses. The long-term vision (registration, payments, bracket generation, live

@@ -63,7 +63,55 @@ Signed organizer partners are explicitly *not* a launch requirement.
 
 ---
 
-## 2 · Vision and principle
+## 2 · Mission, values and vision
+
+### Mission
+
+*Tom, 8 Dec 2026.*
+
+**COMPETE exists to serve people:**
+- **Players** — by making it easier to discover events to take part in.
+- **Organizers** — by partnering with them to take the administrative work
+  off their plate, so they can focus on running the event and on the
+  player experience.
+
+### Core operating values
+
+*Tom, 8 Dec 2026.* COMPETE's operating values are founded in Christian
+values.
+
+| Value | What Scripture says | In the workplace |
+|---|---|---|
+| **Integrity** | "You shall not have two kinds of weights" (Deut. 25:13–16); "Let your yes be yes" (Matt. 5:37) | Honest pricing, honest reporting, keeping commitments |
+| **Justice** | "Do justice, love kindness, walk humbly" (Micah 6:8) | Fair pay, fair treatment, no exploiting someone's weaker position |
+| **Servant leadership** | "Whoever would be great among you must be your servant" (Mark 10:42–45) | Leaders serve their teams; authority is used for others' good |
+| **Excellence and diligence** | "Work heartily, as for the Lord and not for men" (Col. 3:23) | Quality work done faithfully, whether or not anyone is watching |
+| **Stewardship** | The parable of the talents (Matt. 25:14–30) | Wise use of money, resources, and people's gifts |
+| **Compassion and dignity** | Every person is made in God's image (Gen. 1:27); "Love one another" (John 13:34) | Respect for every employee and customer, and care for people in hard seasons |
+| **Humility and rest** | "Walk humbly" (Micah 6:8); the Sabbath (Ex. 20:8–10) | Admitting mistakes, sharing credit, and honoring limits rather than grinding people down |
+
+**The character behind these values** is the Fruit of the Spirit
+(Gal. 5:22–23): love, joy, peace, patience, kindness, goodness,
+faithfulness, gentleness, and self-control. A company that lives Christian
+values should show these traits in how it operates.
+
+**Creating value for stakeholders** — players, organizers, and everyone
+COMPETE works with should be better off for it.
+
+**Where the build already reflects them** (so the values stay working
+rules, not a poster):
+- *Integrity* — honest data: never invent a value a source doesn't state;
+  "organizer-reported" is labelled as such; numbers are read from the live
+  site, never from memory.
+- *Justice* — players are never charged for discovery; minors are
+  protected by the database itself, not by a promise.
+- *Compassion and dignity* — organizer phone and email stay private unless
+  they opt in; closing an account erases the person.
+- *Stewardship* — no paid service where a free one does the job (the
+  bundled ZIP table instead of Mapbox); nothing charged until there is
+  value to charge for.
+
+### Vision
 
 *From `docs/claude/vision.md`, Tom, 18 Nov 2026.*
 
@@ -375,6 +423,8 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 7 Dec 2026 | The plan starts here; no earlier business plan is merged in | Tom |
 | 7 Dec 2026 | Player and organizer emails are branded: the COMPETE logo, one look, a plain-text copy always sent with them | Tom |
 | 7 Dec 2026 | Password fields get a Show / Hide button; profile choices stack in one column on desktop and phone | Tom |
+| 8 Dec 2026 | **Mission** set: serve players by making events easier to discover, and serve organizers by taking the admin work off their plate so they can focus on the event and the player experience | Tom |
+| 8 Dec 2026 | **Core operating values founded in Christian values** (seven values, the Fruit of the Spirit, creating value for stakeholders), §2 | Tom |
 
 ---
 
@@ -493,3 +543,4 @@ account (§E). Also: highlights (user video) before that feature is built.
 | 7 Dec 2026 | Created from the project documents, the 7 Dec decisions and live numbers |
 | 7 Dec 2026 | D1 held until after launch; D2 decided (volleyball only); no earlier plan to merge |
 | 7 Dec 2026 | End of session: T6/T7 closed, T8/T9 added, branded emails and Show/Hide logged, §1 numbers re-read |
+| 8 Dec 2026 | §2 becomes Mission, values and vision: the mission and core operating values added |
