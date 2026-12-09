@@ -7,7 +7,7 @@ that is confirmed and not yet on COMPETE.
 
 **When research finds more:** add rows here.
 
-Last updated **8 Dec 2026** (nine organizers researched). Every row below was re-read against its source
+Last updated **8 Dec 2026, evening** (SSOVA, Hyden and Pottstown entered as drafts; Waupaca held). Every row below was re-read against its source
 page on **30 Nov 2026**.
 
 Other research, for leads that still need a call first:
@@ -182,6 +182,15 @@ below), which stays one multi-day event.
 
 ### Waupaca Boatride — Oshkosh, WI (grass + sand, 8 events)
 
+> **⚠️ Re-checked 8 Dec, evening — NOT entered.** The site states only
+> **July 8–11, 2027 (Thu–Sun), Brighton Acres** ("registration will open in
+> Spring of 2027"). The day-by-day table below was built from the
+> standing registration page and the **2026** news posts, so the 2027
+> offerings, the extra sand venues and the AVP sand dates (the link says
+> "Tue–Fri", which would start before July 8) are not confirmed for 2027.
+> Waiting on Tom: enter now as drafts marked "based on the 2026 schedule",
+> or wait for spring registration.
+
 Brighton Acres, 4057 Fisk Ave, Oshkosh WI (check the ZIP: the site shows
 both 54094 and 54904). Registration opens spring 2027 at
 https://waupaca.volleyballlife.com. Fees not published yet. Source for
@@ -212,6 +221,15 @@ Notes:
 
 ### Pottstown Rumble — Pottstown, PA (grass, 4 events)
 
+> **✅ Entered 8 Dec 2026 as drafts** (series "Pottstown Rumble 2027"),
+> re-read against the registration page first. Gender-blind quads is
+> entered as men's + women's quads, as in 2026 (there is no gender-blind
+> format), with "any mix of players" in the notes. Masters 40+/50+ and the
+> 60+ King of the Grass have no division (Masters on COMPETE means 55+).
+> Pro says "Fri–Sat / Sat–Sun", so it spans Jun 25–27. **Saturday and
+> Sunday have no registration date yet**: once migration 037 has run, set
+> Thursday Jun 24, 2027 as the suggested date on both.
+
 Pottstown Memorial Park, 75 W King St, Pottstown PA 19464 (main field;
 satellite fields too). Registration opens through VolleyballLife: May 1
 (Friday divisions + Pro), May 2 (Saturday), May 3 (Sunday), 7 PM each.
@@ -230,6 +248,28 @@ and only the teams that advance play bracket the next day. Use the end
 date for the second day.
 
 ### SSOVA — St. Pete Beach and the Tampa Bay beaches, FL (beach, 2 events a weekend)
+
+> **✅ Entered 8 Dec 2026 as drafts: 73 events, Dec 19, 2026 – Dec 19,
+> 2027**, each read from its own VolleyballLife listing (42 listings), one
+> series per weekend ("SSOVA Upham Beach — Sep 11–12, 2027"). Corrections
+> to the notes below, from the listings:
+> - **Fees:** Open $160/team; every other division $93/team at regular price
+>   ($46.50 super early bird, $73 early bird). Gulfport M/W $68. The 4s
+>   events $107/team. (Not $85 or $150, and not the $75 on the live Jan 9.)
+> - **Divisions:** no B. Most weekends Open, AAA, AA, A, BB for M/W and
+>   AAA–BB coed; some have no AAA, and Crabby Bill's and Gulfport have no
+>   Open. Coed never has Open.
+> - **Deadlines** (published): Saturday event = the Friday (Open closes
+>   Thursday 5 PM, in the notes); Sunday event = the Saturday.
+> - **May 8–9 is at Coquina Beach** and the May Upham weekend is
+>   **May 22–23** (the schedule page said May 8/9 Upham, 21–23 Coquina).
+> - **Gulfport 4s** (men's, women's and coed, Upper/Lower) run on five
+>   Saturdays: Apr 10, Jul 17, Aug 28, Oct 9, Nov 6 — each its own event.
+> - **Oct 2–3 Sand Key** is a regular adult weekend (plus Fall College
+>   Nationals). **Skipped:** both College Club Nationals (college club
+>   teams only) and the juniors.
+> - **Jan 9–10 was already live** (Tom, 23 Nov), under the second SSOVA
+>   organizer record, at $75: not touched.
 
 Sunshine State Outdoor Volleyball Association. **The 2027 calendar is
 published.** The registration site (https://ssova.volleyballlife.com/events)
@@ -292,6 +332,12 @@ Check before entering.
 
 ### Hyden Beach — Spring Hill, TN (sand, 3 adult events)
 
+> **✅ Entered 8 Dec 2026 as drafts: 4 events** (the three below plus
+> Sat Dec 12, 2026 King and Queen). From the listings: King and Queen
+> $30/player, M/W AA/A and BB/A, check-in 9:30 (Dec 12) or 12:00 (Mar 7);
+> coed AA/A/B $75/team; M/W AA/A/BB $75/team; deadlines published.
+> Mar 20–21 is a series.
+
 The site says **Spring Hill**, not Franklin: 5191 Joe Peay Rd, Spring Hill
 TN 37174, six outdoor sand courts.
 
@@ -322,5 +368,6 @@ The other 2027 listings are juniors-only (skipped).
 
 | Date | Event | By |
 |---|---|---|
+| 8 Dec 2026 | SSOVA 73 days (Dec 19, 2026 – Dec 19, 2027), Hyden Beach 4, Pottstown Rumble 4 — all **drafts**, awaiting Tom's approval | Claude |
 | 30 Nov 2026 | Spooky Nook Winter Adult Coed League (Hamilton OH) — Tue Dec 1 – Feb 9, off Dec 22 | Tom + Claude |
 | 21 Nov 2026 | Belleville IL: Sleigh, Set, Spike! (Dec 9) and Women's Winter 2027 league | Tom |
