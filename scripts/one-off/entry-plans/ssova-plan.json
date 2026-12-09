@@ -1,0 +1,2367 @@
+[
+ {
+  "vbl": "/event/33578",
+  "kind": "sat",
+  "date": "2026-12-19",
+  "deadline": "2026-12-18",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Dec 19\u201320, 2026",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Christmas \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/33578",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/33578",
+  "kind": "sun",
+  "date": "2026-12-20",
+  "deadline": "2026-12-19",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Dec 19\u201320, 2026",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Christmas \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/33578",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42137",
+  "kind": "sat",
+  "date": "2027-01-16",
+  "deadline": "2027-01-15",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Jan 16\u201317, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42137",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42137",
+  "kind": "sun",
+  "date": "2027-01-17",
+  "deadline": "2027-01-16",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Jan 16\u201317, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42137",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42363",
+  "kind": "sat",
+  "date": "2027-01-30",
+  "deadline": "2027-01-29",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Jan 30\u201331, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Gasparilla \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42363",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42363",
+  "kind": "sun",
+  "date": "2027-01-31",
+  "deadline": "2027-01-30",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Coed Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Jan 30\u201331, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Gasparilla \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42363",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42359",
+  "kind": "sat",
+  "date": "2027-02-06",
+  "deadline": "2027-02-05",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Feb 6\u20137, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Valentines \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42359",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42359",
+  "kind": "sun",
+  "date": "2027-02-07",
+  "deadline": "2027-02-06",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Feb 6\u20137, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Valentines \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42359",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42364",
+  "kind": "sat",
+  "date": "2027-02-20",
+  "deadline": "2027-02-19",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Feb 20\u201321, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42364",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42364",
+  "kind": "sun",
+  "date": "2027-02-21",
+  "deadline": "2027-02-20",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Coed Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Feb 20\u201321, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42364",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42365",
+  "kind": "sat",
+  "date": "2027-02-27",
+  "deadline": "2027-02-26",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Feb 27\u201328, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42365",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42365",
+  "kind": "sun",
+  "date": "2027-02-28",
+  "deadline": "2027-02-27",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Feb 27\u201328, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42365",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42366",
+  "kind": "sat",
+  "date": "2027-03-06",
+  "deadline": "2027-03-05",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Mar 6\u20137, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42366",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42366",
+  "kind": "sun",
+  "date": "2027-03-07",
+  "deadline": "2027-03-06",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Coed Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Mar 6\u20137, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42366",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42440",
+  "kind": "sat",
+  "date": "2027-03-13",
+  "deadline": "2027-03-12",
+  "fee": 93.0,
+  "venue": "crabby",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Crabby Bill's, St. Pete Beach",
+  "series": "SSOVA Crabby Bill's \u2014 Mar 13\u201314, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42440",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42440",
+  "kind": "sun",
+  "date": "2027-03-14",
+  "deadline": "2027-03-13",
+  "fee": 93.0,
+  "venue": "crabby",
+  "name": "SSOVA Coed Doubles \u2014 Crabby Bill's, St. Pete Beach",
+  "series": "SSOVA Crabby Bill's \u2014 Mar 13\u201314, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42440",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42367",
+  "kind": "sat",
+  "date": "2027-03-20",
+  "deadline": "2027-03-19",
+  "fee": 93.0,
+  "venue": "crabby",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Crabby Bill's, St. Pete Beach",
+  "series": "SSOVA Crabby Bill's \u2014 Mar 20\u201321, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: St. Patty's \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42367",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42367",
+  "kind": "sun",
+  "date": "2027-03-21",
+  "deadline": "2027-03-20",
+  "fee": 93.0,
+  "venue": "crabby",
+  "name": "SSOVA Coed Doubles \u2014 Crabby Bill's, St. Pete Beach",
+  "series": "SSOVA Crabby Bill's \u2014 Mar 20\u201321, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: St. Patty's \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42367",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42441",
+  "kind": "sat",
+  "date": "2027-04-03",
+  "deadline": "2027-04-02",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Apr 3\u20134, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Space/Sci-Fi \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42441",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42441",
+  "kind": "sun",
+  "date": "2027-04-04",
+  "deadline": "2027-04-03",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Coed Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Apr 3\u20134, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Space/Sci-Fi \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42441",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42444",
+  "kind": "4s",
+  "date": "2027-04-10",
+  "deadline": "2027-04-10",
+  "fee": 107.0,
+  "venue": "gulfport",
+  "name": "SSOVA Charity Veterans 4s \u2014 Gulfport Beach",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-quads",
+    "divisions": []
+   },
+   {
+    "surface": "beach",
+    "format": "womens-quads",
+    "divisions": []
+   },
+   {
+    "surface": "beach",
+    "format": "coed-quads",
+    "divisions": []
+   }
+  ],
+  "notes": "Men's, women's and coed 4s, each in an Upper and a Lower division. $107.00/team. Veterans charity event. Registration closes Saturday 5 PM. AVP America membership required.",
+  "beach": "Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Apr 10\u201311, 2027",
+  "url": "https://ssova.volleyballlife.com/event/42444",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42443",
+  "kind": "sat",
+  "date": "2027-04-10",
+  "deadline": "2027-04-09",
+  "fee": 68.0,
+  "venue": "gulfport",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Apr 10\u201311, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "AA\u2013BB: $68.00/team, registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Veterans charity weekend (VetSports).",
+  "url": "https://ssova.volleyballlife.com/event/42443",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42443",
+  "kind": "sun",
+  "date": "2027-04-11",
+  "deadline": "2027-04-10",
+  "fee": 93.0,
+  "venue": "gulfport",
+  "name": "SSOVA Coed Doubles \u2014 Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Apr 10\u201311, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Veterans charity weekend (VetSports).",
+  "url": "https://ssova.volleyballlife.com/event/42443",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42445",
+  "kind": "sat",
+  "date": "2027-04-17",
+  "deadline": "2027-04-16",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Apr 17\u201318, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42445",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42445",
+  "kind": "sun",
+  "date": "2027-04-18",
+  "deadline": "2027-04-17",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Apr 17\u201318, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42445",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42446",
+  "kind": "sat",
+  "date": "2027-05-01",
+  "deadline": "2027-04-30",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 May 1\u20132, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Cinco De Mayo \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42446",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42446",
+  "kind": "sun",
+  "date": "2027-05-02",
+  "deadline": "2027-05-01",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 May 1\u20132, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Cinco De Mayo \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42446",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42461",
+  "kind": "sat",
+  "date": "2027-05-08",
+  "deadline": "2027-05-07",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 May 8\u20139, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM (Stay & Play). AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42461",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42461",
+  "kind": "sun",
+  "date": "2027-05-09",
+  "deadline": "2027-05-08",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Coed Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 May 8\u20139, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42461",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42448",
+  "kind": "sat",
+  "date": "2027-05-22",
+  "deadline": "2027-05-21",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 May 22\u201323, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42448",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42448",
+  "kind": "sun",
+  "date": "2027-05-23",
+  "deadline": "2027-05-22",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 May 22\u201323, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42448",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42462",
+  "kind": "sat",
+  "date": "2027-06-05",
+  "deadline": "2027-06-04",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Jun 5\u20136, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Under The Sea \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42462",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42462",
+  "kind": "sun",
+  "date": "2027-06-06",
+  "deadline": "2027-06-05",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Jun 5\u20136, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Under The Sea \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42462",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42464",
+  "kind": "sat",
+  "date": "2027-06-19",
+  "deadline": "2027-06-18",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Jun 19\u201320, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42464",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42464",
+  "kind": "sun",
+  "date": "2027-06-20",
+  "deadline": "2027-06-19",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Coed Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Jun 19\u201320, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42464",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42465",
+  "kind": "sat",
+  "date": "2027-06-26",
+  "deadline": "2027-06-25",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Jun 26\u201327, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42465",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42465",
+  "kind": "sun",
+  "date": "2027-06-27",
+  "deadline": "2027-06-26",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Jun 26\u201327, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42465",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42466",
+  "kind": "sat",
+  "date": "2027-07-10",
+  "deadline": "2027-07-09",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Jul 10\u201311, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Red, White, & Blue \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42466",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42466",
+  "kind": "sun",
+  "date": "2027-07-11",
+  "deadline": "2027-07-10",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Jul 10\u201311, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Red, White, & Blue \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42466",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42468",
+  "kind": "4s",
+  "date": "2027-07-17",
+  "deadline": "2027-07-17",
+  "fee": 107.0,
+  "venue": "gulfport",
+  "name": "SSOVA Charity Veterans 4s \u2014 Gulfport Beach",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-quads",
+    "divisions": []
+   },
+   {
+    "surface": "beach",
+    "format": "womens-quads",
+    "divisions": []
+   },
+   {
+    "surface": "beach",
+    "format": "coed-quads",
+    "divisions": []
+   }
+  ],
+  "notes": "Men's, women's and coed 4s, each in an Upper and a Lower division. $107.00/team. Veterans charity event. Registration closes Saturday 5 PM. AVP America membership required.",
+  "beach": "Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Jul 17\u201318, 2027",
+  "url": "https://ssova.volleyballlife.com/event/42468",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42467",
+  "kind": "sat",
+  "date": "2027-07-17",
+  "deadline": "2027-07-16",
+  "fee": 68.0,
+  "venue": "gulfport",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Jul 17\u201318, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "AA\u2013BB: $68.00/team, registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Veterans charity weekend (VetSports).",
+  "url": "https://ssova.volleyballlife.com/event/42467",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42467",
+  "kind": "sun",
+  "date": "2027-07-18",
+  "deadline": "2027-07-17",
+  "fee": 93.0,
+  "venue": "gulfport",
+  "name": "SSOVA Coed Doubles \u2014 Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Jul 17\u201318, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Veterans charity weekend (VetSports).",
+  "url": "https://ssova.volleyballlife.com/event/42467",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42469",
+  "kind": "sat",
+  "date": "2027-07-31",
+  "deadline": "2027-07-30",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Jul 31 \u2013 Aug 1, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. SSOVA Championships.",
+  "url": "https://ssova.volleyballlife.com/event/42469",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42469",
+  "kind": "sun",
+  "date": "2027-08-01",
+  "deadline": "2027-07-31",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Jul 31 \u2013 Aug 1, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. SSOVA Championships.",
+  "url": "https://ssova.volleyballlife.com/event/42469",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42474",
+  "kind": "sat",
+  "date": "2027-08-07",
+  "deadline": "2027-08-06",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Aug 7\u20138, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Wild West \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42474",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42474",
+  "kind": "sun",
+  "date": "2027-08-08",
+  "deadline": "2027-08-07",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Coed Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Aug 7\u20138, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Wild West \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42474",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42503",
+  "kind": "sat",
+  "date": "2027-08-14",
+  "deadline": "2027-08-13",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Aug 14\u201315, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42503",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42503",
+  "kind": "sun",
+  "date": "2027-08-15",
+  "deadline": "2027-08-14",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Aug 14\u201315, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42503",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42506",
+  "kind": "4s",
+  "date": "2027-08-28",
+  "deadline": "2027-08-28",
+  "fee": 107.0,
+  "venue": "gulfport",
+  "name": "SSOVA Charity Veterans 4s \u2014 Gulfport Beach",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-quads",
+    "divisions": []
+   },
+   {
+    "surface": "beach",
+    "format": "womens-quads",
+    "divisions": []
+   },
+   {
+    "surface": "beach",
+    "format": "coed-quads",
+    "divisions": []
+   }
+  ],
+  "notes": "Men's, women's and coed 4s, each in an Upper and a Lower division. $107.00/team. Veterans charity event. Registration closes Saturday 5 PM. AVP America membership required.",
+  "beach": "Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Aug 28\u201329, 2027",
+  "url": "https://ssova.volleyballlife.com/event/42506",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42505",
+  "kind": "sat",
+  "date": "2027-08-28",
+  "deadline": "2027-08-27",
+  "fee": 68.0,
+  "venue": "gulfport",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Aug 28\u201329, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "AA\u2013BB: $68.00/team, registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Veterans charity weekend (VetSports).",
+  "url": "https://ssova.volleyballlife.com/event/42505",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42505",
+  "kind": "sun",
+  "date": "2027-08-29",
+  "deadline": "2027-08-28",
+  "fee": 93.0,
+  "venue": "gulfport",
+  "name": "SSOVA Coed Doubles \u2014 Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Aug 28\u201329, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Veterans charity weekend (VetSports).",
+  "url": "https://ssova.volleyballlife.com/event/42505",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42507",
+  "kind": "sat",
+  "date": "2027-09-04",
+  "deadline": "2027-09-03",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Sep 4\u20135, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42507",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42507",
+  "kind": "sun",
+  "date": "2027-09-05",
+  "deadline": "2027-09-04",
+  "fee": 93.0,
+  "venue": "coquina",
+  "name": "SSOVA Coed Doubles \u2014 Coquina Beach",
+  "series": "SSOVA Coquina Beach \u2014 Sep 4\u20135, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42507",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42508",
+  "kind": "sat",
+  "date": "2027-09-11",
+  "deadline": "2027-09-10",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Sep 11\u201312, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Luau \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42508",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42508",
+  "kind": "sun",
+  "date": "2027-09-12",
+  "deadline": "2027-09-11",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Sep 11\u201312, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Luau \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42508",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42600",
+  "kind": "sat",
+  "date": "2027-10-02",
+  "deadline": "2027-10-01",
+  "fee": 93.0,
+  "venue": "sandkey",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Sand Key, Clearwater Beach",
+  "series": "SSOVA Sand Key \u2014 Oct 2\u20133, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42600",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42600",
+  "kind": "sun",
+  "date": "2027-10-03",
+  "deadline": "2027-10-02",
+  "fee": 93.0,
+  "venue": "sandkey",
+  "name": "SSOVA Coed Doubles \u2014 Sand Key, Clearwater Beach",
+  "series": "SSOVA Sand Key \u2014 Oct 2\u20133, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42600",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42510",
+  "kind": "4s",
+  "date": "2027-10-09",
+  "deadline": "2027-10-09",
+  "fee": 107.0,
+  "venue": "gulfport",
+  "name": "SSOVA Charity Veterans 4s \u2014 Gulfport Beach",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-quads",
+    "divisions": []
+   },
+   {
+    "surface": "beach",
+    "format": "womens-quads",
+    "divisions": []
+   },
+   {
+    "surface": "beach",
+    "format": "coed-quads",
+    "divisions": []
+   }
+  ],
+  "notes": "Men's, women's and coed 4s, each in an Upper and a Lower division. $107.00/team. Veterans charity event. Registration closes Saturday 5 PM. AVP America membership required.",
+  "beach": "Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Oct 9\u201310, 2027",
+  "url": "https://ssova.volleyballlife.com/event/42510",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42509",
+  "kind": "sat",
+  "date": "2027-10-09",
+  "deadline": "2027-10-08",
+  "fee": 68.0,
+  "venue": "gulfport",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Oct 9\u201310, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "AA\u2013BB: $68.00/team, registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Veterans charity weekend (VetSports).",
+  "url": "https://ssova.volleyballlife.com/event/42509",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42509",
+  "kind": "sun",
+  "date": "2027-10-10",
+  "deadline": "2027-10-09",
+  "fee": 93.0,
+  "venue": "gulfport",
+  "name": "SSOVA Coed Doubles \u2014 Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Oct 9\u201310, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Veterans charity weekend (VetSports).",
+  "url": "https://ssova.volleyballlife.com/event/42509",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42511",
+  "kind": "sat",
+  "date": "2027-10-30",
+  "deadline": "2027-10-29",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Oct 30\u201331, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Halloween \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42511",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42511",
+  "kind": "sun",
+  "date": "2027-10-31",
+  "deadline": "2027-10-30",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Oct 30\u201331, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Halloween \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42511",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42514",
+  "kind": "4s",
+  "date": "2027-11-06",
+  "deadline": "2027-11-06",
+  "fee": 107.0,
+  "venue": "gulfport",
+  "name": "SSOVA Charity Veterans 4s \u2014 Gulfport Beach",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-quads",
+    "divisions": []
+   },
+   {
+    "surface": "beach",
+    "format": "womens-quads",
+    "divisions": []
+   },
+   {
+    "surface": "beach",
+    "format": "coed-quads",
+    "divisions": []
+   }
+  ],
+  "notes": "Men's, women's and coed 4s, each in an Upper and a Lower division. $107.00/team. Veterans charity event. Registration closes Saturday 5 PM. AVP America membership required.",
+  "beach": "Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Nov 6\u20137, 2027",
+  "url": "https://ssova.volleyballlife.com/event/42514",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42513",
+  "kind": "sat",
+  "date": "2027-11-06",
+  "deadline": "2027-11-05",
+  "fee": 68.0,
+  "venue": "gulfport",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Nov 6\u20137, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "AA\u2013BB: $68.00/team, registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Veterans charity weekend (VetSports).",
+  "url": "https://ssova.volleyballlife.com/event/42513",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42513",
+  "kind": "sun",
+  "date": "2027-11-07",
+  "deadline": "2027-11-06",
+  "fee": 93.0,
+  "venue": "gulfport",
+  "name": "SSOVA Coed Doubles \u2014 Gulfport Beach",
+  "series": "SSOVA Gulfport Beach \u2014 Nov 6\u20137, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Veterans charity weekend (VetSports).",
+  "url": "https://ssova.volleyballlife.com/event/42513",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42602",
+  "kind": "sat",
+  "date": "2027-11-13",
+  "deadline": "2027-11-12",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Nov 13\u201314, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42602",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42602",
+  "kind": "sun",
+  "date": "2027-11-14",
+  "deadline": "2027-11-13",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Nov 13\u201314, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42602",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42605",
+  "kind": "sat",
+  "date": "2027-11-20",
+  "deadline": "2027-11-19",
+  "fee": 93.0,
+  "venue": "sandkey",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Sand Key, Clearwater Beach",
+  "series": "SSOVA Sand Key \u2014 Nov 20\u201321, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42605",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42605",
+  "kind": "sun",
+  "date": "2027-11-21",
+  "deadline": "2027-11-20",
+  "fee": 93.0,
+  "venue": "sandkey",
+  "name": "SSOVA Coed Doubles \u2014 Sand Key, Clearwater Beach",
+  "series": "SSOVA Sand Key \u2014 Nov 20\u201321, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42605",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42606",
+  "kind": "sat",
+  "date": "2027-12-04",
+  "deadline": "2027-12-03",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Dec 4\u20135, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42606",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42606",
+  "kind": "sun",
+  "date": "2027-12-05",
+  "deadline": "2027-12-04",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Dec 4\u20135, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required.",
+  "url": "https://ssova.volleyballlife.com/event/42606",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42607",
+  "kind": "sat",
+  "date": "2027-12-18",
+  "deadline": "2027-12-17",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Men's & Women's Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Dec 18\u201319, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open",
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Open: $160.00/team, registration closes Thursday 5 PM. AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Friday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Christmas \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42607",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ },
+ {
+  "vbl": "/event/42607",
+  "kind": "sun",
+  "date": "2027-12-19",
+  "deadline": "2027-12-18",
+  "fee": 93.0,
+  "venue": "upham",
+  "name": "SSOVA Coed Doubles \u2014 Upham Beach",
+  "series": "SSOVA Upham Beach \u2014 Dec 18\u201319, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Coed AAA\u2013BB: $93.00/team regular ($46.50 super early bird, $73.00 early bird before that), registration closes Saturday 5 PM. Check-in 7:30\u20138:00 AM, play starts 8:30 AM. AVP America membership required. Theme: Christmas \u2014 best-dressed team wins $100.",
+  "url": "https://ssova.volleyballlife.com/event/42607",
+  "check_in_time": "07:30",
+  "start_time": "08:30",
+  "fee_basis": "per_team"
+ }
+]

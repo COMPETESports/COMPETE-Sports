@@ -182,7 +182,23 @@ below), which stays one multi-day event.
 
 ### Waupaca Boatride — Oshkosh, WI (grass + sand, 8 events)
 
-> **⚠️ Re-checked 8 Dec, evening — NOT entered.** The site states only
+> **✅ Entered 8 Dec 2026, late, as 8 drafts from the 2026 pattern**
+> (Tom: "enter it now based on the pattern"), series "Waupaca Boatride
+> 2027", organizer "Waupaca Boatride". Dates: AVP Wed–Fri Jul 7–9, Friday
+> Jul 9, Saturday Jul 10, Sunday Jul 11. **Fees left blank** (2026 prices
+> are in each event's notes); suggested registration date Wed Jun 30
+> (2026 closed Wed Jul 1). Every note starts "Based on the 2026
+> schedule". Re-read against the 2026 registration pages first, which
+> changed three things in the table below: Sunday coed sand doubles is at
+> **Rev's Bowl**, not Brighton Acres, and its page still describes 2024;
+> Masters 40+/50+ triples are entered with the Age 40+/50+ sub-formats;
+> Under 6' is men's + women's doubles with Shorties (open to anyone under
+> 6 ft). New venues: The Bar of Oshkosh (825 N Washburn St) and Rev's
+> Bowl Bar & Grill (275 N Washburn St), postal-code pins. **Duplicate
+> organizer:** "Waupaca Boatride Volleyball Tournament" (0 events, has the
+> website) — merge into "Waupaca Boatride"? Ask Tom.
+>
+> *Earlier note:* Re-checked 8 Dec, evening — not entered then. The site states only
 > **July 8–11, 2027 (Thu–Sun), Brighton Acres** ("registration will open in
 > Spring of 2027"). The day-by-day table below was built from the
 > standing registration page and the **2026** news posts, so the 2027
@@ -227,8 +243,8 @@ Notes:
 > format), with "any mix of players" in the notes. Masters 40+/50+ and the
 > 60+ King of the Grass have no division (Masters on COMPETE means 55+).
 > Pro says "Fri–Sat / Sat–Sun", so it spans Jun 25–27. **Saturday and
-> Sunday have no registration date yet**: once migration 037 has run, set
-> Thursday Jun 24, 2027 as the suggested date on both.
+> Sunday have no registration date published**: Thursday Jun 24, 2027 set
+> as the suggested date on both (8 Dec, after 037 ran).
 
 Pottstown Memorial Park, 75 W King St, Pottstown PA 19464 (main field;
 satellite fields too). Registration opens through VolleyballLife: May 1
@@ -274,10 +290,9 @@ date for the second day.
 >   corrected from listing 42135 ($93, deadlines Fri/Sat, check-in 7:30,
 >   series). SSOVA's early-bird prices load after migration 038
 >   (`scripts/one-off/after-038.mjs`).
-> - **Not changed:** the Oct-import rows "SSOVA Treasure Island Series"
->   Dec 12–13, 2026 (archived). SSOVA's schedule has Treasure Island on
->   Dec 5–6 and Costa Rica on Dec 11–13, so those two rows look wrong:
->   waiting on Tom to delete them.
+> - **Deleted 8 Dec (Tom's yes):** the Oct-import rows "SSOVA Treasure
+>   Island Series" Dec 12–13, 2026 (archived). SSOVA's schedule has
+>   Treasure Island on Dec 5–6 and Costa Rica on Dec 11–13.
 
 Sunshine State Outdoor Volleyball Association. **The 2027 calendar is
 published.** The registration site (https://ssova.volleyballlife.com/events)
@@ -376,6 +391,7 @@ The other 2027 listings are juniors-only (skipped).
 
 | Date | Event | By |
 |---|---|---|
+| 8 Dec 2026 | Waupaca Boatride 8 days (Jul 7–11, 2027) from the 2026 pattern — **drafts**, fees blank | Claude |
 | 8 Dec 2026 | SSOVA 73 days (Dec 19, 2026 – Dec 19, 2027), Hyden Beach 4, Pottstown Rumble 4 — all **drafts**, awaiting Tom's approval | Claude |
 | 30 Nov 2026 | Spooky Nook Winter Adult Coed League (Hamilton OH) — Tue Dec 1 – Feb 9, off Dec 22 | Tom + Claude |
 | 21 Nov 2026 | Belleville IL: Sleigh, Set, Spike! (Dec 9) and Women's Winter 2027 league | Tom |

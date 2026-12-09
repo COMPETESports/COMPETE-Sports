@@ -1,0 +1,155 @@
+[
+ {
+  "date": "2027-06-25",
+  "name": "Pottstown Rumble \u2014 Friday",
+  "fee": 165,
+  "fee_basis": "per_team",
+  "url": "https://www.pottstownrumble.com/registration",
+  "venue": "pottstown",
+  "series": "Pottstown Rumble 2027",
+  "brackets": [
+   {
+    "surface": "grass",
+    "format": "mens-triples",
+    "divisions": [
+     "aaa",
+     "aa",
+     "a",
+     "bb",
+     "b"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "womens-triples",
+    "divisions": [
+     "aa",
+     "a",
+     "bb",
+     "b"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "mens-doubles",
+    "divisions": []
+   },
+   {
+    "surface": "grass",
+    "format": "womens-doubles",
+    "divisions": []
+   },
+   {
+    "surface": "grass",
+    "format": "king-queen-of-the-beach",
+    "divisions": []
+   }
+  ],
+  "notes": "Men's and women's triples B, BB, A, AA, plus men's AAA: $165 per team. Masters doubles, men's and women's 40+ and 50+: $110 per team. 60+ is a single-player King of the Grass. Age is your age on the day of play. Registration opens on VolleyballLife: May 1 at 7 PM (Friday divisions and Pro), May 2 (Saturday), May 3 (Sunday). Players need a free Pottstown Rumble membership and an AVP Silver or Gold membership."
+ },
+ {
+  "date": "2027-06-26",
+  "name": "Pottstown Rumble \u2014 Saturday",
+  "fee": 110,
+  "fee_basis": "per_team",
+  "url": "https://www.pottstownrumble.com/registration",
+  "venue": "pottstown",
+  "series": "Pottstown Rumble 2027",
+  "suggested_deadline": "2027-06-24",
+  "brackets": [
+   {
+    "surface": "grass",
+    "format": "mens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bbb",
+     "bb",
+     "b"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "womens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb",
+     "b"
+    ]
+   }
+  ],
+  "notes": "Men's and women's doubles B, BB, A, AA, plus men's BBB: $110 per team. Main-field option +$25 per team (sells out fast). Registration opens on VolleyballLife: May 1 at 7 PM (Friday divisions and Pro), May 2 (Saturday), May 3 (Sunday). Players need a free Pottstown Rumble membership and an AVP Silver or Gold membership."
+ },
+ {
+  "date": "2027-06-27",
+  "name": "Pottstown Rumble \u2014 Sunday",
+  "fee": 110,
+  "fee_basis": "per_team",
+  "url": "https://www.pottstownrumble.com/registration",
+  "venue": "pottstown",
+  "series": "Pottstown Rumble 2027",
+  "suggested_deadline": "2027-06-24",
+  "brackets": [
+   {
+    "surface": "grass",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bbb",
+     "bb",
+     "b"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "mens-quads",
+    "divisions": [
+     "aa",
+     "a",
+     "bb",
+     "b"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "womens-quads",
+    "divisions": [
+     "aa",
+     "a",
+     "bb",
+     "b"
+    ]
+   }
+  ],
+  "notes": "Coed doubles B, BB, BBB, A, AA: $110 per team. Gender-blind quads B, BB, A, AA: $220 per team (any mix of players). Main-field option +$25 per team (+$50 quads). Registration opens on VolleyballLife: May 1 at 7 PM (Friday divisions and Pro), May 2 (Saturday), May 3 (Sunday). Players need a free Pottstown Rumble membership and an AVP Silver or Gold membership."
+ },
+ {
+  "date": "2027-06-25",
+  "ends_on": "2027-06-27",
+  "name": "Pottstown Rumble \u2014 Pro Doubles",
+  "fee": 210,
+  "fee_basis": "per_team",
+  "url": "https://www.pottstownrumble.com/registration",
+  "venue": "pottstown",
+  "series": "Pottstown Rumble 2027",
+  "brackets": [
+   {
+    "surface": "grass",
+    "format": "mens-doubles",
+    "divisions": [
+     "open"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "womens-doubles",
+    "divisions": [
+     "open"
+    ]
+   }
+  ],
+  "notes": "Men's and women's Pro doubles, $210 per team. Two days: pool play on day one, and teams that advance play bracket the next day. The source lists it as Fri\u2013Sat / Sat\u2013Sun, so check which two days your gender plays. Registration opens on VolleyballLife: May 1 at 7 PM (Friday divisions and Pro), May 2 (Saturday), May 3 (Sunday). Players need a free Pottstown Rumble membership and an AVP Silver or Gold membership."
+ }
+]

@@ -437,6 +437,8 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 8 Dec 2026 | **"Other" sub-formats**: a searchable list for formats that aren't common but recur at major events (gender-blind, age brackets, King & Queen of the Court…); staff can add new ones (038) | Tom |
 | 8 Dec 2026 | **Price schedules**: organizers set earlier prices (early bird, price increase 1…) with "if registered by" dates; the price players see changes by itself when a date passes (038) | Tom |
 | 8 Dec 2026 | One organizer profile per organization: the duplicate SSOVA record merged into the main one (144 events) | Tom |
+| 8 Dec 2026 | Waupaca Boatride 2027 entered now from the 2026 pattern rather than waiting for spring registration; fees left blank until published | Tom |
+| 8 Dec 2026 | Drafts are approved only after Tom's own review and feedback (not approved on 8 Dec) | Tom |
 
 ---
 
@@ -524,8 +526,9 @@ its date is moved, with a "moved from" note, rather than left stale.
 | T8 | Re-send a test claim and approve it: check the claimant lands in Contacts | T + C | Open |
 | T9 | Check the email preview page (Admin → /admin/email-preview) and a real confirm email | T | Open |
 | T10 | Event series umbrella: group per-day events under one name (Waupaca Boatride 2027; SSOVA's ~70 days) | C | Built and pushed 8 Dec (036) |
-| T11 | Price schedules and "Other" sub-formats: run 038, then `scripts/one-off/after-038.mjs` loads SSOVA's early-bird prices | T + C | Built 8 Dec; waiting on migrations 037 and 038 |
-| T12 | Approve the 81 drafted events (SSOVA, Hyden Beach, Pottstown); decide Waupaca (now from the 2026 pattern, or wait for spring) | T | Open |
+| T11 | Price schedules and "Other" sub-formats: run 038, then `scripts/one-off/after-038.mjs` loads SSOVA's early-bird prices | T + C | ✅ Done 8 Dec: 037 + 038 run, 63 SSOVA schedules, Pottstown deadlines |
+| T12 | Review and approve the 89 drafted events (SSOVA 73, Hyden 4, Pottstown 4, Waupaca 8). Hyden's Dec 12 event closes Fri Dec 11 | T | Open — Tom reviewing 9 Dec |
+| T13 | Waupaca has two organizer records ("Waupaca Boatride", "Waupaca Boatride Volleyball Tournament"): merge? | T | Open |
 
 ### For the lawyer, when engaged
 
@@ -561,3 +564,4 @@ account (§E). Also: highlights (user video) before that feature is built.
 | 8 Dec 2026 | §2 becomes Mission, values and vision: the mission and core operating values added |
 | 8 Dec 2026 | One-event-per-day rule logged; T10 (event series) added |
 | 8 Dec 2026 | Events entered (81 drafts); SSOVA records merged; "Other" sub-formats and price schedules decided and built (038); T11, T12 added |
+| 8 Dec 2026 | End of session: T11 closed; Waupaca entered (8 drafts), T12 widened to 89, T13 added; edit-page hang fixed (pool 20) |

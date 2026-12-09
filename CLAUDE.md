@@ -423,6 +423,28 @@ assurance check** — standing instruction, 15 Nov 2026.
    free, no notifications: what was done, tomorrow's tasks (Tom's and the
    next session's), and the build-progress link.
 
+## State, as of 8 Dec 2026 (end of session — events, series, price schedules)
+
+**Migrations 001–038 all run** (016 deleted on purpose). **Next is 039**
+(player profile round two). Live 8 Dec 11:25 PM Central, /api/stats: 59
+upcoming in 14 states, 28 in 2027, 594 all seasons, 1,581 orgs (107
+listed), 196 venues (72 exact pins), 3,298 brackets.
+
+**Built 8 Dec (all pushed; last code commit 06f4cbd):** event series (036),
+suggested registration dates (037), price schedules + "Other" sub-formats
+(038), SSOVA organizer merge, and the edit-page hang fix (pool 8 → 20,
+see Gotchas). **89 drafts** waiting on Tom's review: SSOVA 73 (63 with
+price schedules), Hyden Beach 4, Pottstown Rumble 4 (suggested Jun 24
+deadlines), Waupaca 8 (from the 2026 pattern, fees blank). Entry scripts:
+`scripts/one-off/enter-plan.mjs` (drafts from a JSON plan in
+`scripts/one-off/entry-plans/`; dry run unless `--go`) and
+`after-038.mjs`.
+
+**Open for 9 Dec:** Tom reviews and gives feedback, then approval of the
+89 (Hyden Dec 12 closes Fri Dec 11). Merge the two Waupaca organizer
+records? Still outstanding: CCA Indy, Springfield-Greene, LXC Louisville,
+Williamson County; the security review (T1).
+
 ## State, as of 7 Dec 2026 (end of session — organizer pages, accounts, business plan)
 
 **Live at https://www.joincompete.com.** Always use www.joincompete.com/admin

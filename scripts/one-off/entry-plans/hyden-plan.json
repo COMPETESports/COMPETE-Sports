@@ -1,0 +1,103 @@
+[
+ {
+  "date": "2026-12-12",
+  "name": "AVPA King and Queen of the Court",
+  "deadline": "2026-12-11",
+  "fee": 30,
+  "fee_basis": "per_player",
+  "check_in_time": "09:30",
+  "start_time": "10:00",
+  "url": "https://hydenbeach.volleyballlife.com/event/41160",
+  "venue": "hyden",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "king-queen-of-the-beach",
+    "divisions": [
+     "aa",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Sign up as a single player; one round of pool play, partnering with each player. Men's and women's AA/A (intermediate\u2013advanced) and BB/A (beginner\u2013intermediate). $30 per player. AVP America Silver membership or higher required. No walk-ups. Registration closes Friday 3 PM. Check-in 9:30 AM, play 10:00 AM; usually done in 3\u20134 hours."
+ },
+ {
+  "date": "2027-03-07",
+  "name": "Adult AVPA King and Queen of the Court",
+  "deadline": "2027-03-06",
+  "fee": 30,
+  "fee_basis": "per_player",
+  "check_in_time": "12:00",
+  "start_time": "12:30",
+  "url": "https://hydenbeach.volleyballlife.com/event/42984",
+  "venue": "hyden",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "king-queen-of-the-beach",
+    "divisions": [
+     "aa",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Sign up as a single player; one round of pool play, partnering with each player. Men's and women's AA/A (intermediate\u2013advanced) and BB/A (beginner\u2013intermediate). $30 per player. AVP America Silver membership or higher required. No walk-ups. Registration closes Saturday 3 PM. Check-in 12:00 PM, play 12:30 PM; usually done in 3\u20134 hours."
+ },
+ {
+  "date": "2027-03-20",
+  "name": "AVPA Coed Doubles",
+  "deadline": "2027-03-19",
+  "fee": 75,
+  "fee_basis": "per_team",
+  "check_in_time": "09:00",
+  "start_time": "09:30",
+  "url": "https://hydenbeach.volleyballlife.com/event/42985",
+  "venue": "hyden",
+  "series": "Hyden Beach \u2014 Mar 20\u201321, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "b"
+    ]
+   }
+  ],
+  "notes": "Coed AA (advanced), A (intermediate) and B (beginner), $75 per team. Pool play, then single-elimination bracket; needs at least 5 teams in a division. Registration closes Friday 3 PM. Check-in 9:00 AM, play 9:30 AM. AVP America membership required. No walk-ups."
+ },
+ {
+  "date": "2027-03-21",
+  "name": "AVPA Men's & Women's Doubles",
+  "deadline": "2027-03-20",
+  "fee": 75,
+  "fee_basis": "per_team",
+  "check_in_time": "09:00",
+  "start_time": "09:30",
+  "url": "https://hydenbeach.volleyballlife.com/event/42986",
+  "venue": "hyden",
+  "series": "Hyden Beach \u2014 Mar 20\u201321, 2027",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "aa",
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Men's and women's AA (advanced), A (intermediate) and BB (lower intermediate), $75 per team. Pool play, then single-elimination bracket; needs at least 5 teams in a division. Registration closes Saturday 1 PM. Check-in 9:00 AM, play 9:30 AM. AVP America membership required. No walk-ups."
+ }
+]

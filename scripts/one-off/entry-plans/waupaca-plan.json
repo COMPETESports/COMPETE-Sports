@@ -1,0 +1,250 @@
+[
+ {
+  "date": "2027-07-07",
+  "ends_on": "2027-07-09",
+  "name": "Waupaca Boatride \u2014 AVP Sand Doubles",
+  "venue": "brighton",
+  "url": "https://waupacaboatride.com/sand_doubles_avp.html",
+  "fee_basis": "per_team",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [
+     "open"
+    ]
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [
+     "open"
+    ]
+   }
+  ],
+  "notes": "Based on the 2026 schedule: Waupaca Boatride 2027 is July 8\u201311 at Brighton Acres, and registration opens in spring 2027, so this day's details are not confirmed yet. In 2026 this AVP Tour Series stop ran Wednesday to Friday: an on-site qualifier Wednesday (capped at 40 teams per gender), then a 24-team main draw Thursday and Friday, with finals Friday night. All sand players need an active AVP Silver membership or higher.",
+  "series": "Waupaca Boatride 2027"
+ },
+ {
+  "date": "2027-07-09",
+  "name": "Waupaca Boatride \u2014 Friday Grass",
+  "venue": "brighton",
+  "url": "https://waupacaboatride.com/coed_quads_registration.html",
+  "fee_basis": "per_player",
+  "start_time": "08:00",
+  "deadline": "2027-06-30",
+  "suggested": true,
+  "brackets": [
+   {
+    "surface": "grass",
+    "format": "coed-quads",
+    "divisions": [
+     "aa",
+     "a",
+     "bbb",
+     "bb",
+     "b"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "mens-doubles",
+    "divisions": [
+     "a",
+     "bb"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "womens-doubles",
+    "divisions": [
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Based on the 2026 schedule: Waupaca Boatride 2027 is July 8\u201311 at Brighton Acres, and registration opens in spring 2027, so this day's details are not confirmed yet. 2026: coed quads (at least 2 women per team) AA, A, BBB, BB, B plus an X overflow division for B/BB waitlists, $50/person before June 22 and $60/person after. Grass doubles men's and women's A and BB, $100/team before June 22 and $120/team after (grass doubles registration: https://waupacaboatride.com/grass_doubles_registration.html). Play began 8:00 AM. Registration closed Wednesday, July 1.",
+  "series": "Waupaca Boatride 2027"
+ },
+ {
+  "date": "2027-07-09",
+  "name": "Waupaca Boatride \u2014 Men's Sand Doubles",
+  "venue": "brighton",
+  "url": "https://waupacaboatride.com/sand_doubles_registration.html",
+  "fee_basis": "per_team",
+  "start_time": "08:30",
+  "deadline": "2027-06-30",
+  "suggested": true,
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": []
+   }
+  ],
+  "notes": "Based on the 2026 schedule: Waupaca Boatride 2027 is July 8\u201311 at Brighton Acres, and registration opens in spring 2027, so this day's details are not confirmed yet. 2026: men's sand doubles at Brighton Acres, open to all levels of play, $100/team before June 22 and $120/team after. Play began 8:30 AM; space is very limited. Registration closed Wednesday, July 1. All sand players need an active AVP Silver membership or higher.",
+  "series": "Waupaca Boatride 2027"
+ },
+ {
+  "date": "2027-07-09",
+  "name": "Waupaca Boatride \u2014 Women's Sand Doubles",
+  "venue": "thebar",
+  "url": "https://waupacaboatride.com/sand_doubles_registration.html",
+  "fee_basis": "per_team",
+  "start_time": "08:30",
+  "deadline": "2027-06-30",
+  "suggested": true,
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": []
+   }
+  ],
+  "notes": "Based on the 2026 schedule: Waupaca Boatride 2027 is July 8\u201311 at Brighton Acres, and registration opens in spring 2027, so this day's details are not confirmed yet. 2026: women's sand doubles at The Bar of Oshkosh, open to all levels of play, $100/team before June 22 and $120/team after. Play began 8:30 AM; space is very limited. Registration closed Wednesday, July 1. All sand players need an active AVP Silver membership or higher.",
+  "series": "Waupaca Boatride 2027"
+ },
+ {
+  "date": "2027-07-09",
+  "name": "Waupaca Boatride \u2014 Under 6' Sand Doubles",
+  "venue": "revs",
+  "url": "https://waupacaboatride.com/sand_doubles_registration.html",
+  "fee_basis": "per_team",
+  "start_time": "08:30",
+  "deadline": "2027-06-30",
+  "suggested": true,
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "mens-doubles",
+    "divisions": [],
+    "subFormat": "shorties"
+   },
+   {
+    "surface": "beach",
+    "format": "womens-doubles",
+    "divisions": [],
+    "subFormat": "shorties"
+   }
+  ],
+  "notes": "Based on the 2026 schedule: Waupaca Boatride 2027 is July 8\u201311 at Brighton Acres, and registration opens in spring 2027, so this day's details are not confirmed yet. 2026: under 6 feet sand doubles at Rev's Bowl Bar & Grill, open to anyone under 72 inches tall (any mix of men and women, any age); players close to the line are measured. $100/team before June 22 and $120/team after. Play began 8:30 AM. Registration closed Wednesday, July 1. All sand players need an active AVP Silver membership or higher.",
+  "series": "Waupaca Boatride 2027"
+ },
+ {
+  "date": "2027-07-10",
+  "name": "Waupaca Boatride \u2014 Triples",
+  "venue": "brighton",
+  "url": "https://waupacaboatride.com/triples_registration.html",
+  "fee_basis": "per_player",
+  "check_in_time": "06:30",
+  "start_time": "08:00",
+  "deadline": "2027-06-30",
+  "suggested": true,
+  "brackets": [
+   {
+    "surface": "grass",
+    "format": "mens-triples",
+    "divisions": [
+     "open",
+     "aa",
+     "a",
+     "bbb",
+     "bb",
+     "b"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "womens-triples",
+    "divisions": [
+     "open",
+     "aa",
+     "a",
+     "bbb",
+     "bb",
+     "b"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "mens-triples",
+    "divisions": [],
+    "subFormat": "age-40-plus"
+   },
+   {
+    "surface": "grass",
+    "format": "womens-triples",
+    "divisions": [],
+    "subFormat": "age-40-plus"
+   },
+   {
+    "surface": "grass",
+    "format": "mens-triples",
+    "divisions": [],
+    "subFormat": "age-50-plus"
+   },
+   {
+    "surface": "beach",
+    "format": "mens-triples",
+    "divisions": []
+   },
+   {
+    "surface": "beach",
+    "format": "womens-triples",
+    "divisions": []
+   }
+  ],
+  "notes": "Based on the 2026 schedule: Waupaca Boatride 2027 is July 8\u201311 at Brighton Acres, and registration opens in spring 2027, so this day's details are not confirmed yet. 2026: men's and women's grass triples Open, AA, A, BBB, BB, B, plus an X overflow division for B/BB/BBB waitlists; Masters 40+, men's Masters Gold 50+ (combined if too few teams), and a sand triples division open to all levels on short courts. $65/person ($80 for Open) before June 22, $80/person ($95 for Open) after; includes a commemorative cup and drink vouchers. Check-in online or 6:30 AM; play began 8:00 AM sharp. Registration closed Wednesday, July 1.",
+  "series": "Waupaca Boatride 2027"
+ },
+ {
+  "date": "2027-07-11",
+  "name": "Waupaca Boatride \u2014 Sunday Grass",
+  "venue": "brighton",
+  "url": "https://waupacaboatride.com/reverse_coed_quads_registration.html",
+  "fee_basis": "per_player",
+  "start_time": "09:00",
+  "deadline": "2027-06-30",
+  "suggested": true,
+  "brackets": [
+   {
+    "surface": "grass",
+    "format": "reverse-coed-quads",
+    "divisions": [
+     "a",
+     "bb",
+     "b"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "coed-doubles",
+    "divisions": [
+     "a",
+     "bb"
+    ]
+   }
+  ],
+  "notes": "Based on the 2026 schedule: Waupaca Boatride 2027 is July 8\u201311 at Brighton Acres, and registration opens in spring 2027, so this day's details are not confirmed yet. 2026: reverse coed quads (at least 2 women per team): Power A (men may hit from behind the 10-foot line), Pure A, Pure BB and Pure B (men can't hit). Coed grass doubles A and BB (https://waupacaboatride.com/coed_grass_doubles_registration.html). Both $50/person before June 22 and $60/person after. Play began 9:00 AM. Registration closed Wednesday, July 1.",
+  "series": "Waupaca Boatride 2027"
+ },
+ {
+  "date": "2027-07-11",
+  "name": "Waupaca Boatride \u2014 Coed Sand Doubles",
+  "venue": "revs",
+  "url": "https://waupacaboatride.com/coed_sand_doubles_registration.html",
+  "fee_basis": "per_player",
+  "start_time": "09:00",
+  "deadline": "2027-06-30",
+  "suggested": true,
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-doubles",
+    "divisions": []
+   }
+  ],
+  "notes": "Based on the 2026 schedule: Waupaca Boatride 2027 is July 8\u201311 at Brighton Acres, and registration opens in spring 2027, so this day's details are not confirmed yet. Check this one is running: the registration page still describes 2024 (Sunday, July 14, 2024 at Rev's Bowl Bar & Grill, open to all, $40/person early and $50/person after) and the event is not in the 2026 news posts. All sand players need an active AVP Silver membership or higher.",
+  "series": "Waupaca Boatride 2027"
+ }
+]

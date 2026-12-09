@@ -1410,6 +1410,12 @@ Queen of the Court… Staff can add a new one there.
 **Gender-blind** — volleyball: teams can be any mix of men and women
 (Pottstown Rumble quads). Not the same as coed, which requires a mix.
 
+**Connection pool** — tech: the few database connections the app keeps
+open and shares between requests. If a page asks more questions at once
+than the pool holds, the rest wait in line; on Supabase's pooler a
+question left waiting could hang, which froze the staff edit page on
+8 Dec. The pool is now 20.
+
 **Merge (organizers)** — COMPETE: folding a duplicate organizer record into
 the main one. Its events, venues, contacts and notes all move; the
 duplicate is deleted.
