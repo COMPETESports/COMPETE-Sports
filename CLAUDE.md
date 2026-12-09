@@ -152,8 +152,14 @@ Short version — do not rebuild these without Tom reopening them:
 is entered as one event per day, because each day has its own offerings and
 players register by day (SSOVA: men's/women's Saturday, coed Sunday). Use
 Duplicate for the next day. Only a bracket that genuinely spans days on one
-registration stays a single multi-day event. Group the days with the event
-series umbrella (not built yet).
+registration stays a single multi-day event (e.g. Pottstown Pro: pools day
+one, bracket day two). Group the days with **Part of a series** on the
+event form (036, `event-series.ts`, Admin → Series, public `/series/<slug>`).
+
+**No published registration date** on a weekend event → the form fills in
+the Thursday before (Tom, 8 Dec), and it is stored as a suggestion
+(`registration_deadline_suggested`, 037): players see "suggested — check
+with the organizer". A date the organizer published always wins.
 
 **Colour is semantic.** Each playing surface owns a neon hue everywhere it
 appears: beach orange, grass green, indoor blue, turf purple (also the
@@ -229,7 +235,7 @@ src/lib/
   organizer-venue-options.ts  which venues to offer once an organizer is picked
   read-flyer.ts        the vision model that reads an event flyer
   crm.ts               RETIRED 9 Nov — reads work, all writes refuse
-supabase/           001 → 035, run in order. 016 is DELETED, not missing —
+supabase/           001 → 037, run in order. 016 is DELETED, not missing —
                     020 superseded it; the gap in the numbering is deliberate.
 docs/claude/        the long-form project docs (moved from claude.ai, 1 Dec)
 docs/project-files/ the SOW PDF

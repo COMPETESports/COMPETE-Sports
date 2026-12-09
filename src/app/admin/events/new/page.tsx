@@ -8,6 +8,7 @@ import { EventForm, type EventFormValues } from '@/components/admin/EventForm';
 import { EMPTY_EVENT as EMPTY } from '@/lib/event-form-empty';
 import { organizerFull, organizerVenues } from '@/lib/organizers-admin';
 import { sql } from '@/lib/db';
+import { listSeriesOptions, seriesNameForEvent } from '@/lib/event-series';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'New event', robots: { index: false, follow: false } };
@@ -95,6 +96,9 @@ export default async function NewEventPage({
       starts_on: '',
       ends_on: '',
       registration_deadline: '',
+      // The next day of a weekend stays in the same series (8 Dec 2026):
+      // Duplicate is how the Sunday of a Saturday is made.
+      series_name: await seriesNameForEvent(source.id),
       league_dates: [],
       status: 'draft',
     };
@@ -155,10 +159,11 @@ export default async function NewEventPage({
     }
   }
 
-  const [options, venues, organizers] = await Promise.all([
+  const [options, venues, organizers, seriesOptions] = await Promise.all([
     loadRefOptions(values.sport),
     loadVenueOptions(),
     loadOrganizerOptions(),
+    listSeriesOptions(),
   ]);
 
   return (
@@ -223,7 +228,7 @@ export default async function NewEventPage({
         </p>
       )}
 
-      <EventForm options={{ ...options, venues, organizers }} values={values} />
+      <EventForm options={{ ...options, venues, organizers, series: seriesOptions }} values={values} />
     </div>
   );
 }

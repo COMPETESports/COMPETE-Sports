@@ -432,6 +432,7 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 8 Dec 2026 | Mission adds the goal of using digital technology to create in-person community: relationships, friendships and connections through playing together | Tom |
 | 8 Dec 2026 | **Core operating values founded in Christian values** (seven values, the Fruit of the Spirit, creating value for stakeholders), §2 | Tom |
 | 8 Dec 2026 | **One event per day.** Weekends and festivals are listed one event per day, because each day has its own offerings and players register by day (settles the Waupaca question from 28 Oct). The event series umbrella groups them | Tom |
+| 8 Dec 2026 | No published registration date on a weekend event → default to the Thursday before, shown to players as "suggested — check with the organizer" | Tom |
 
 ---
 
@@ -518,7 +519,7 @@ its date is moved, with a "moved from" note, rather than left stale.
 | ~~T7~~ | ~~Run migration 035~~ **Done 7 Dec** (Volleyball live; 21 sports coming soon) | T | ✅ |
 | T8 | Re-send a test claim and approve it: check the claimant lands in Contacts | T + C | Open |
 | T9 | Check the email preview page (Admin → /admin/email-preview) and a real confirm email | T | Open |
-| T10 | Event series umbrella: group per-day events under one name (Waupaca Boatride 2027; SSOVA's ~70 days) | C | Needed before entering SSOVA in bulk |
+| T10 | Event series umbrella: group per-day events under one name (Waupaca Boatride 2027; SSOVA's ~70 days) | C | Built 8 Dec (036); Tom to verify, then push |
 
 ### For the lawyer, when engaged
 

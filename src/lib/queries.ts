@@ -538,7 +538,7 @@ export async function getSiteStats() {
   return row ?? { events: 0, states: 0, organizers: 0 };
 }
 
-function normalise(row: DiscoveryEvent): DiscoveryEvent {
+export function normalise(row: DiscoveryEvent): DiscoveryEvent {
   return {
     ...row,
     starts_on: asIsoDate(row.starts_on),
@@ -750,4 +750,18 @@ export async function getOrganizerUpcomingEvents(organizerId: string): Promise<D
      order by ${nextOn(today())}
      limit 60`;
   return rows.map(normalise);
+}
+
+/**
+ * Whether an event's registration date is COMPETE's suggestion rather than
+ * the organizer's (037, Tom 8 Dec 2026). False before 037 has run.
+ */
+export async function isDeadlineSuggested(eventId: string): Promise<boolean> {
+  try {
+    const [row] = await sql<{ s: boolean }[]>`
+      select registration_deadline_suggested as s from events where id = ${eventId}`;
+    return !!row?.s;
+  } catch {
+    return false;
+  }
 }

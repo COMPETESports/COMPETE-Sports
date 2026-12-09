@@ -11,6 +11,7 @@ import { currentAccount } from './accounts';
 import { sendMail } from './mailer';
 import { linkVenueFromEvent } from './organizer-venue-links';
 import { getManagedOrganizer, logTrustedPublish, type ManagedOrganizer } from './organizer-pages';
+import { seriesSlug } from './event-series';
 
 /**
  * The Phase 1 admin-managed event entry workflow: create, edit and
@@ -406,6 +407,18 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
     return { ok: false, message: 'Some fields need fixing.', fieldErrors };
   }
   const input = parsed.data;
+  // Series (Tom, 8 Dec 2026), staff only: checked before anything is
+  // written, so a bad name never leaves half a save behind.
+  const seriesName = staff
+    ? String(formData.get('series_name') ?? '').trim().replace(/\s+/g, ' ')
+    : '';
+  if (seriesName && (seriesName.length < 3 || seriesName.length > 200)) {
+    return {
+      ok: false,
+      message: 'Some fields need fixing.',
+      fieldErrors: { series_name: 'A series name is 3 to 200 characters.' },
+    };
+  }
   // A submission is always 'pending' -- set here, after validation, so the
   // form can never ask for anything else. The one exception: a Trusted
   // organizer posting under their own organization (Tom, 7 Dec), whose
@@ -728,6 +741,35 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
 
   // The organizer's profile learns the venue (30 Nov). Staff saves only:
   // a public submission is linked when Tom approves it, not before.
+  // A registration date COMPETE suggested rather than the organizer
+  // published (Tom, 8 Dec 2026) is marked, so players see it as a
+  // suggestion. Every save sets it afresh: typing a real date clears it.
+  try {
+    const suggested =
+      !!input.registration_deadline && formData.get('registration_deadline_suggested') === 'on';
+    await sql`update events set registration_deadline_suggested = ${suggested} where id = ${eventId}`;
+  } catch {
+    // Before migration 037 the column does not exist; the save still stands.
+  }
+
+  // A weekend is one event per day (Tom, 8 Dec 2026); the series name
+  // ties the days back together. A name that exists joins that series, a
+  // new name makes one, and a blank box takes the event out of its series.
+  let seriesWarning = '';
+  if (staff) {
+    try {
+      const seriesId = seriesName ? await findOrCreateSeries(seriesName, organizerId) : null;
+      await sql`update events set series_id = ${seriesId} where id = ${eventId}`;
+    } catch (e) {
+      // Before migration 036 the column does not exist. Saving an event
+      // must still work then; only asking for a series should say so.
+      if (seriesName) {
+        console.error('series save failed', e);
+        seriesWarning = ' Its series was NOT saved — has migration 036 been run?';
+      }
+    }
+  }
+
   if (staff) {
     await linkVenueFromEvent(organizerId, venueId);
     if (organizerId) revalidatePath(`/admin/organizers/${organizerId}`);
@@ -764,15 +806,30 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
   return {
     ok: true,
     message:
-      status === 'approved'
+      (status === 'approved'
         ? input.id
           ? 'Updated and live on the site.'
           : 'Created and live on the site.'
         : input.id
           ? 'Updated. Still a draft, so not public yet.'
-          : 'Created as a draft, so not public yet.',
+          : 'Created as a draft, so not public yet.') + seriesWarning,
     saved: { id: eventId, slug: saved?.slug ?? '', status },
   };
+}
+
+/** A series by name (any case), or a new one. Staff saves only. */
+async function findOrCreateSeries(name: string, organizerId: string | null): Promise<string> {
+  const [found] = await sql<{ id: string }[]>`
+    select id from event_series where lower(name) = lower(${name}) limit 1`;
+  if (found) return found.id;
+  let slug = seriesSlug(name) || 'series';
+  const [clash] = await sql<{ id: string }[]>`select id from event_series where slug = ${slug}`;
+  if (clash) slug = `${slug}-${Date.now().toString(36).slice(-4)}`;
+  const [row] = await sql<{ id: string }[]>`
+    insert into event_series (slug, name, organizer_id)
+    values (${slug}, ${name}, ${organizerId})
+    returning id`;
+  return row.id;
 }
 
 /**

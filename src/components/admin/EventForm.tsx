@@ -27,6 +27,8 @@ import type { VenueOption } from './VenuePicker';
 import { venuesForOrganizer } from '@/lib/organizer-venue-options';
 import { labelFor } from '@/lib/field-labels';
 import type { ParsedListing } from '@/lib/parse-listing';
+import type { SeriesOption } from '@/lib/event-series';
+import { thursdayBefore } from '@/lib/registration-default';
 
 const WEEK = [
   { n: 0, short: 'Sun' }, { n: 1, short: 'Mon' }, { n: 2, short: 'Tue' },
@@ -64,6 +66,18 @@ export interface EventFormValues {
    */
   meeting_time: string;
   registration_deadline: string;
+  /**
+   * Staff only (8 Dec 2026): the series this day belongs to, by name --
+   * "Waupaca Boatride 2027". A weekend is one event per day; the series
+   * ties the days together. Blank for most events.
+   */
+  series_name: string;
+  /**
+   * True when the registration date is COMPETE's suggestion (the Thursday
+   * before a weekend event), not the organizer's. Players then see it as
+   * "Suggested — check with the organizer" (Tom, 8 Dec 2026).
+   */
+  registration_deadline_suggested?: boolean;
   /** League only. 0 = Sunday. See 015_league_schedule.sql. */
   league_days: number[];
   league_weeks: string;
@@ -108,6 +122,7 @@ type TextKey = Exclude<
   | 'league_dates'
   | 'playoffs'
   | 'is_ongoing'
+  | 'registration_deadline_suggested'
 >;
 
 /**
@@ -149,6 +164,8 @@ export function EventForm({
     divisions: RefOption[];
     venues: VenueOption[];
     organizers: OrganizerOption[];
+    /** Staff only: existing series, for the series box. */
+    series?: SeriesOption[];
   };
 }) {
   const submitting = mode === 'submit';
@@ -295,9 +312,31 @@ export function EventForm({
    * starts_on -- an effect that writes the state it depends on is what
    * made the search box lag, and the same trap is open here.
    */
+  /**
+   * Tom, 8 Dec 2026: when the organizer gives no registration date for a
+   * weekend event, default to the Thursday before -- organizers usually
+   * take late sign-ups to fill spots. Only ever fills an EMPTY box, and
+   * says so beside it, so a date the organizer did publish always wins.
+   */
+  const [deadlineDefaulted, setDeadlineDefaulted] = useState(!!values.registration_deadline_suggested);
+  // Worked out from the current values, outside the state updater, so the
+  // updater stays pure (React may run it twice).
+  const defaultDeadline = (startsOn: string): Partial<EventFormValues> => {
+    if (v.registration_deadline && !deadlineDefaulted) return {};
+    const thursday = thursdayBefore(startsOn);
+    setDeadlineDefaulted(!!thursday);
+    return { registration_deadline: thursday ?? '' };
+  };
+  const setStartDate = (value: string) => {
+    const deadline = defaultDeadline(value);
+    setV((prev) => ({ ...prev, starts_on: value, ...deadline }));
+  };
+
   const setFirstNight = (value: string) => {
+    const deadline = defaultDeadline(value);
     setV((prev) => ({
       ...prev,
+      ...deadline,
       starts_on: value,
       league_dates: generateLeagueDates(
         value,
@@ -598,6 +637,15 @@ export function EventForm({
             <input name="name" {...text('name')} required className="field" />
           </Field>
 
+          {!submitting && (
+            <SeriesField
+              value={v.series_name}
+              onChange={(name) => set('series_name', name)}
+              series={options.series ?? []}
+              error={err('series_name')}
+            />
+          )}
+
           {/* A league's dates are a schedule, not a span. Asking it for a
               start and an end date produced a season that looked like a
               very long tournament and told a player nothing about which
@@ -680,7 +728,14 @@ export function EventForm({
           ) : (
             <>
               <Field label="Start date" error={err('starts_on')} auto={isAuto('starts_on')}>
-                <input type="date" name="starts_on" {...text('starts_on')} required className="field" />
+                <input
+                  type="date"
+                  name="starts_on"
+                  value={v.starts_on ?? ''}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  required
+                  className="field"
+                />
               </Field>
 
               <Field label="End date (if multi-day)" error={err('ends_on')} auto={isAuto('ends_on')}>
@@ -742,14 +797,28 @@ export function EventForm({
 
           <Field
             label={isOpenPlay ? 'Register by (if required)' : 'Register by'}
+            hint={
+              deadlineDefaulted
+                ? 'Suggested: the Thursday before, since the organizer gave no date. Players see it marked “suggested”. Type the real date if they give one.'
+                : undefined
+            }
             error={err('registration_deadline')}
             auto={isAuto('registration_deadline')}
           >
             <input
               type="date"
               name="registration_deadline"
-              {...text('registration_deadline')}
+              value={v.registration_deadline ?? ''}
+              onChange={(e) => {
+                setDeadlineDefaulted(false);
+                set('registration_deadline', e.target.value);
+              }}
               className="field"
+            />
+            <input
+              type="hidden"
+              name="registration_deadline_suggested"
+              value={deadlineDefaulted && v.registration_deadline ? 'on' : ''}
             />
           </Field>
 
@@ -1045,4 +1114,74 @@ function CheckGroup({
       )}
     </fieldset>
   );
+}
+
+/**
+ * "Part of a series" (Tom, 8 Dec 2026). A weekend or festival is listed
+ * one event per day; this names the series the day belongs to so players
+ * see the days together. Pick an existing series or type a new name. The
+ * line under the box says which will happen, before anything is saved.
+ */
+function SeriesField({
+  value,
+  onChange,
+  series,
+  error,
+}: {
+  value: string;
+  onChange: (name: string) => void;
+  series: SeriesOption[];
+  error?: string;
+}) {
+  const typed = value.trim().replace(/\s+/g, ' ');
+  const match = typed ? series.find((s) => s.name.toLowerCase() === typed.toLowerCase()) : undefined;
+  const span = (s: SeriesOption) =>
+    s.first_on && s.last_on && s.first_on !== s.last_on
+      ? `${shortDate(s.first_on)} – ${shortDate(s.last_on)}`
+      : s.first_on
+        ? shortDate(s.first_on)
+        : 'no days yet';
+  return (
+    <Field
+      label="Part of a series (optional)"
+      hint="For a weekend or festival, one event per day — e.g. Waupaca Boatride 2027"
+      error={error}
+      className="sm:col-span-2"
+    >
+      <input
+        name="series_name"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        list="series-options"
+        autoComplete="off"
+        className="field"
+      />
+      <datalist id="series-options">
+        {series.map((s) => (
+          <option key={s.id} value={s.name}>
+            {[s.organizer_name, `${s.days} day${s.days === 1 ? '' : 's'}`, span(s)].filter(Boolean).join(' · ')}
+          </option>
+        ))}
+      </datalist>
+      {typed && (
+        <span className="mt-1.5 block text-xs text-[color:var(--muted)]">
+          {match ? (
+            <>
+              Joins <strong className="text-[color:var(--ink)]">{match.name}</strong> — {match.days} day
+              {match.days === 1 ? '' : 's'} so far, {span(match)}.
+            </>
+          ) : (
+            <>
+              A <strong className="text-[color:var(--ink)]">new series</strong> — made when you save.
+            </>
+          )}
+        </span>
+      )}
+    </Field>
+  );
+}
+
+function shortDate(isoDate: string): string {
+  const d = new Date(`${isoDate}T12:00:00`);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getEventBySlug, getLeagueSchedule, getNearbyEvents } from '@/lib/queries';
+import { getEventBySlug, getLeagueSchedule, getNearbyEvents, isDeadlineSuggested } from '@/lib/queries';
 import { today } from '@/lib/dates';
 import {
   formatClock,
@@ -27,6 +27,8 @@ import { currentAccount } from '@/lib/accounts';
 import { getRelation } from '@/lib/my-events';
 import { getEventOrganizerLink } from '@/lib/organizer-pages';
 import { GENDER_LABELS } from '@/lib/types';
+import { getSeriesForEvent } from '@/lib/event-series';
+import { SeriesDays } from '@/components/SeriesDays';
 
 export const dynamic = 'force-dynamic';
 
@@ -67,9 +69,11 @@ export default async function EventDetailPage({
 
   const isLeague = event.event_type === 'league' || event.event_type === 'open_play';
   const isOpenPlay = event.event_type === 'open_play';
-  const [nearby, schedule] = await Promise.all([
+  const [nearby, schedule, series, deadlineSuggested] = await Promise.all([
     getNearbyEvents(event),
     isLeague ? getLeagueSchedule(event.id) : Promise.resolve([]),
+    getSeriesForEvent(event.id),
+    event.registration_deadline ? isDeadlineSuggested(event.id) : Promise.resolve(false),
   ]);
   const now = today();
   const league = isLeague ? leagueStatus(event.league_nights, now) : null;
@@ -292,8 +296,12 @@ export default async function EventDetailPage({
               )}
               {event.registration_deadline && (
                 <Detail
-                  label="Register by"
-                  value={formatDate(event.registration_deadline)}
+                  label={deadlineSuggested ? 'Register by (suggested)' : 'Register by'}
+                  value={
+                    deadlineSuggested
+                      ? `${formatDate(event.registration_deadline)} — suggested, check with the organizer`
+                      : formatDate(event.registration_deadline)
+                  }
                   small
                 />
               )}
@@ -345,6 +353,14 @@ export default async function EventDetailPage({
           )}
         </aside>
       </div>
+
+      {/* The other days of this weekend (8 Dec 2026): each day is its own
+          event, and this is where a player sees them together. */}
+      {series && (
+        <div className="wrap mt-12">
+          <SeriesDays series={series.series} days={series.days} currentId={event.id} />
+        </div>
+      )}
 
       {nearby.length > 0 && (
         <section className="wrap mt-16">

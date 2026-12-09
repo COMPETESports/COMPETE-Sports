@@ -13,6 +13,8 @@ import {
 import { EventForm } from '@/components/admin/EventForm';
 import { ReviewSubmission } from '@/components/admin/ReviewSubmission';
 import { sql } from '@/lib/db';
+import { isDeadlineSuggested } from '@/lib/queries';
+import { listSeriesOptions, seriesNameForEvent, staffSeriesDays } from '@/lib/event-series';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Edit event', robots: { index: false, follow: false } };
@@ -57,7 +59,7 @@ export default async function EditEventPage({
   }));
   const guessedBrackets = bracketRows.some((b) => !b.confirmed);
 
-  const [options, venues, organizers, [submission]] = await Promise.all([
+  const [options, venues, organizers, [submission], seriesOptions, seriesName, seriesDays] = await Promise.all([
     loadRefOptions(row.sport_slug),
     loadVenueOptions(),
     loadOrganizerOptions(),
@@ -73,7 +75,11 @@ export default async function EditEventPage({
                limit 1) as contact
         from events e left join accounts a on a.id = e.submitted_by
        where e.id = ${id} and e.source = 'submission'`,
+    listSeriesOptions(),
+    seriesNameForEvent(id),
+    staffSeriesDays(id),
   ]);
+  const deadlineSuggested = row.registration_deadline ? await isDeadlineSuggested(id) : false;
 
   return (
     <div className="wrap max-w-3xl py-10">
@@ -109,6 +115,34 @@ export default async function EditEventPage({
         </div>
       </div>
 
+      {/* The other days of this event's series (8 Dec 2026), so Tom can
+          step from Saturday to Sunday while entering a weekend. */}
+      {seriesDays.series && (
+        <div className="panel mt-4 p-3 text-sm">
+          <p>
+            Part of <strong>{seriesDays.series.name}</strong>
+            {' · '}
+            <Link href={`/series/${seriesDays.series.slug}`} className="text-[color:var(--surf-ink)] hover:underline">
+              public page ↗
+            </Link>
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {seriesDays.days.map((d) => (
+              <li key={d.id}>
+                {d.id === row.id ? (
+                  <span className="chip chip-accent">{dayLabel(d.starts_on)} · this one</span>
+                ) : (
+                  <Link href={`/admin/events/${d.id}`} className="chip chip-muted hover:underline">
+                    {dayLabel(d.starts_on)} · {d.name}
+                    {d.status !== 'approved' ? ` (${d.status})` : ''}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {submission && (submission.status === 'pending' || submission.status === 'declined') && (
         <ReviewSubmission
           id={row.id}
@@ -139,7 +173,7 @@ export default async function EditEventPage({
       )}
 
       <EventForm
-        options={{ ...options, venues, organizers }}
+        options={{ ...options, venues, organizers, series: seriesOptions }}
         values={{
           id: row.id,
           name: row.name,
@@ -151,6 +185,8 @@ export default async function EditEventPage({
           check_in_time: hhmm(row.check_in_time),
           meeting_time: hhmm(row.meeting_time),
           registration_deadline: iso(row.registration_deadline),
+          series_name: seriesName,
+          registration_deadline_suggested: deadlineSuggested,
           league_days: row.league_days ?? [],
           league_weeks: row.league_weeks === null ? '' : String(row.league_weeks),
           league_dates: leagueDates,
@@ -183,4 +219,11 @@ export default async function EditEventPage({
       />
     </div>
   );
+}
+
+/** "Sat Jul 10" — a series day as Tom scans for it. */
+function dayLabel(isoDate: string): string {
+  return new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-US', {
+    weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC',
+  });
 }

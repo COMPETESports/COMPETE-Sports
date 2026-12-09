@@ -164,6 +164,15 @@ the organizer's own site or its registration site (VolleyballLife) on
 8 Dec 2026. **Five have 2027 dates. Four haven't published yet** (see
 "Not published yet" below). No date here is guessed.
 
+**No registration date published?** For a Saturday or Sunday event the
+form fills in the **Thursday before** (Tom, 8 Dec: organizers usually take
+late sign-ups). Players see it as "suggested — check with the organizer".
+Type the real date whenever the organizer gives one.
+
+**Series:** type the series name in **Part of a series** on the first day
+(e.g. "Waupaca Boatride 2027", "SSOVA 2027 — St. Pete Beach"), then
+Duplicate for the next day. See Admin → Series.
+
 **Rule for everything below (Tom, 8 Dec 2026): one event per day.** A
 weekend or a festival is entered as one event per day, because each day
 has its own offerings and a player may play only one of them. Use
@@ -195,8 +204,9 @@ Notes:
 - **Friday's sand doubles play at three venues**, so they are three
   events (an event has one venue). The Bar and Rev's Bowl need venues made
   from Google.
-- **⚠️ Sunday coed sand doubles** has a registration link but is missing
-  from the 2027 schedule on the home page. Check before entering.
+- **Sunday coed sand doubles** has a registration link but is missing from
+  the 2027 schedule. **Enter it anyway** (Tom, 8 Dec), with a note to
+  confirm it is running.
 - Skipped: the Thursday clinics (not a tournament, league or open play) and
   the juniors events.
 
@@ -213,11 +223,11 @@ membership required. Source: https://www.pottstownrumble.com/registration
 | | Fri, Jun 25 | Pottstown Rumble — Friday | Triples men's and women's B, BB, A, AA, + men's AAA, $165/team · Masters doubles men's/women's 40+, 50+, $110/team · 60+ King of the Grass (individual) |
 | | Sat, Jun 26 | Pottstown Rumble — Saturday | Doubles men's and women's B, BB, A, AA, + men's BBB, $110/team |
 | | Sun, Jun 27 | Pottstown Rumble — Sunday | Coed doubles B, BB, BBB, A, AA, $110/team · quads gender-blind B, BB, A, AA, $220/team |
-| | Fri–Sun, Jun 25–27 | Pottstown Rumble — Pro Doubles (**spans days**) ⚠️ | Men's and women's Pro doubles, $210/team |
+| | Fri–Sun, Jun 25–27 | Pottstown Rumble — Pro Doubles (**spans days**) | Men's and women's Pro doubles, $210/team |
 
-⚠️ Pro doubles is listed as "Fri-Sat/Sat-Sun": probably one gender plays
-Fri–Sat and the other Sat–Sun, but the page doesn't say which. It may be
-two events. Check with the organizer before entering.
+Pro doubles is **one two-day event** (Tom, 8 Dec): pool play on day one,
+and only the teams that advance play bracket the next day. Use the end
+date for the second day.
 
 ### SSOVA — St. Pete Beach and the Tampa Bay beaches, FL (beach, 2 events a weekend)
 

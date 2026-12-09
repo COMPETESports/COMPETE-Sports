@@ -14,6 +14,7 @@ export const EMPTY_EVENT: EventFormValues = {
   check_in_time: '',
   meeting_time: '',
   registration_deadline: '',
+  series_name: '',
   league_days: [],
   league_weeks: '',
   league_dates: [],
