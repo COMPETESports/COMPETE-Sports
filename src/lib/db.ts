@@ -24,7 +24,14 @@ function create(): postgres.Sql {
   }
   return postgres(url, {
     prepare: false,
-    max: Number(process.env.DB_POOL_MAX ?? 8),
+    // 20, not 8 (8 Dec 2026). On Supabase's transaction pooler (6543), a
+    // query that has to WAIT for a free connection in this pool can hang
+    // for good: reproduced with 12 queries at once against max 8 (and 6
+    // against max 2), never with the queue empty. The edit page runs ~10
+    // at once since the series lookups (036) and hung. A pool larger than
+    // any page's burst means nothing queues. The pooler is built for many
+    // client connections; they open only when needed.
+    max: Number(process.env.DB_POOL_MAX || 20),
     idle_timeout: 20,
     connect_timeout: 10,
     onnotice: () => {},

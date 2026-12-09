@@ -300,6 +300,10 @@ Central) still writes its report to the claude.ai Project doc
   rebuild *and* restart; `pkill -f next-server`, not `next start`.
 - **Transaction pooler, port 6543.** Not 5432. The driver is configured for
   it (`prepare: false`) and they are not interchangeable.
+- **Never let queries queue for a connection** (8 Dec 2026). On 6543, a
+  query waiting for a free connection in postgres.js's pool can hang for
+  good. Pool max is 20 (`db.ts`); keep any one page's `Promise.all` well
+  under it, or split it into batches (the edit page hung at ~10 vs 8).
 - **`postgres.js` returns `date` as a Date on some load paths**, so
   `Date >= '2026-10-02'` silently evaluates false. Normalise at the query
   edge — see `asDateStrings()` in `my-events.ts`.
