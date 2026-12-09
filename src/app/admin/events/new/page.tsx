@@ -8,6 +8,7 @@ import { EventForm, type EventFormValues } from '@/components/admin/EventForm';
 import { EMPTY_EVENT as EMPTY } from '@/lib/event-form-empty';
 import { organizerFull, organizerVenues } from '@/lib/organizers-admin';
 import { sql } from '@/lib/db';
+import { getPriceSteps } from '@/lib/queries';
 import { listSeriesOptions, seriesNameForEvent } from '@/lib/event-series';
 
 export const dynamic = 'force-dynamic';
@@ -99,6 +100,10 @@ export default async function NewEventPage({
       // The next day of a weekend stays in the same series (8 Dec 2026):
       // Duplicate is how the Sunday of a Saturday is made.
       series_name: await seriesNameForEvent(source.id),
+      // The price schedule IS carried over: the days of one weekend share
+      // their early-bird dates. Its dates are checked against the new
+      // start date when the copy is saved.
+      price_tiers: await getPriceSteps(source.id),
       league_dates: [],
       status: 'draft',
     };

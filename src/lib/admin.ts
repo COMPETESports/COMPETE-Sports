@@ -12,6 +12,7 @@ import { sendMail } from './mailer';
 import { linkVenueFromEvent } from './organizer-venue-links';
 import { getManagedOrganizer, logTrustedPublish, type ManagedOrganizer } from './organizer-pages';
 import { seriesSlug } from './event-series';
+import { tierProblems } from './price-tiers';
 
 /**
  * The Phase 1 admin-managed event entry workflow: create, edit and
@@ -646,6 +647,14 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
     };
   }
 
+  // A price schedule (038, Tom 8 Dec 2026): earlier prices with the last
+  // day each applies. The entry fee is the regular price after them.
+  const priceTiers = readPriceTiers(formData.get('price_tiers'));
+  const tierProblem = tierProblems(priceTiers, startsOn, feeCents);
+  if (tierProblem) {
+    return { ok: false, message: tierProblem, fieldErrors: { price_tiers: tierProblem } };
+  }
+
 
   if (input.id) {
     const [row] = await sql<{ id: string }[]>`
@@ -752,6 +761,24 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
     // Before migration 037 the column does not exist; the save still stands.
   }
 
+  // The price schedule is replaced wholesale on every save, like the
+  // brackets. Before migration 038 the table does not exist: an event
+  // without a schedule saves as before; one with a schedule says so.
+  let tierWarning = '';
+  try {
+    await sql`delete from event_price_tiers where event_id = ${eventId}`;
+    for (const t of priceTiers) {
+      await sql`
+        insert into event_price_tiers (event_id, label, price_cents, ends_on)
+        values (${eventId}, ${t.label}, ${t.price_cents}, ${t.ends_on})`;
+    }
+  } catch (e) {
+    if (priceTiers.length) {
+      console.error('price schedule save failed', e);
+      tierWarning = ' Its price schedule was NOT saved — has migration 038 been run?';
+    }
+  }
+
   // A weekend is one event per day (Tom, 8 Dec 2026); the series name
   // ties the days back together. A name that exists joins that series, a
   // new name makes one, and a blank box takes the event out of its series.
@@ -812,12 +839,29 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
           : 'Created and live on the site.'
         : input.id
           ? 'Updated. Still a draft, so not public yet.'
-          : 'Created as a draft, so not public yet.') + seriesWarning,
+          : 'Created as a draft, so not public yet.') + seriesWarning + tierWarning,
     saved: { id: eventId, slug: saved?.slug ?? '', status },
   };
 }
 
 /** A series by name (any case), or a new one. Staff saves only. */
+/** The price schedule's hidden JSON field, cleaned. Bad rows are kept as
+ *  nulls so tierProblems can name them rather than silently dropping them. */
+function readPriceTiers(raw: FormDataEntryValue | null): { label: string | null; price_cents: number | null; ends_on: string | null }[] {
+  if (typeof raw !== 'string' || !raw.trim()) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.slice(0, 8).map((t) => ({
+      label: typeof t?.label === 'string' && t.label.trim() ? t.label.trim().slice(0, 60) : null,
+      price_cents: Number.isFinite(t?.price_cents) ? Math.round(t.price_cents) : null,
+      ends_on: typeof t?.ends_on === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.ends_on) ? t.ends_on : null,
+    }));
+  } catch {
+    return [];
+  }
+}
+
 async function findOrCreateSeries(name: string, organizerId: string | null): Promise<string> {
   const [found] = await sql<{ id: string }[]>`
     select id from event_series where lower(name) = lower(${name}) limit 1`;
@@ -1059,4 +1103,37 @@ export async function toggleFeatured(id: string, featured: boolean): Promise<voi
   await setEventFeatured(id, featured);
   revalidatePath('/');
   revalidatePath('/admin/events');
+}
+
+/**
+ * Add a sub-format nobody has listed yet, from the bracket builder's
+ * "Other" box (038, Tom 8 Dec 2026). Staff only: the public form can pick
+ * from the list but not grow it. Lands as an "other" (not a chip), any
+ * surface, any gender. A name that already exists returns that one.
+ */
+export async function addSubFormat(
+  name: string,
+  registersAs: 'partner' | 'individual',
+): Promise<{ ok: boolean; message: string; option?: import('@/components/admin/BracketBuilder').SubFormatOption }> {
+  if (!(await isSignedIn())) return { ok: false, message: 'Sign in first.' };
+  const clean = String(name ?? '').trim().replace(/\s+/g, ' ');
+  if (clean.length < 3 || clean.length > 60) return { ok: false, message: 'Give it a name of 3 to 60 characters.' };
+  const enters = registersAs === 'individual' ? 'individual' : 'partner';
+  const slug = slugify(clean);
+  if (!slug) return { ok: false, message: 'Use letters or numbers in the name.' };
+  try {
+    const [sport] = await sql<{ id: string }[]>`select id from sports where slug = 'volleyball'`;
+    const [existing] = await sql<{ slug: string; name: string; registers_as: 'partner' | 'individual'; requires_surface: string | null; requires_gender: string | null; is_common: boolean }[]>`
+      select slug, name, registers_as, requires_surface, requires_gender, is_common from sub_formats
+      where sport_id = ${sport.id} and (slug = ${slug} or lower(name) = lower(${clean}))`;
+    if (existing) return { ok: true, message: 'Already listed — picked it.', option: existing };
+    const [row] = await sql<{ slug: string; name: string; registers_as: 'partner' | 'individual'; requires_surface: string | null; requires_gender: string | null; is_common: boolean }[]>`
+      insert into sub_formats (sport_id, slug, name, registers_as, requires_surface, requires_gender, display_order, is_common)
+      values (${sport.id}, ${slug}, ${clean}, ${enters}, null, null, 500, false)
+      returning slug, name, registers_as, requires_surface, requires_gender, is_common`;
+    return { ok: true, message: 'Added.', option: row };
+  } catch (e) {
+    console.error('addSubFormat failed', e);
+    return { ok: false, message: 'Could not add it — has migration 038 been run?' };
+  }
 }

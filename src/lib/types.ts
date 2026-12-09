@@ -6,8 +6,16 @@ export interface DiscoveryEvent {
   starts_on: string;
   ends_on: string | null;
   registration_deadline: string | null;
+  /** TODAY's price: the regular fee, or an earlier step while it applies (038). */
   entry_fee_cents: number | null;
   fee_basis: 'per_player' | 'per_team';
+  /** The regular price, after every earlier step has ended. */
+  regular_fee_cents?: number | null;
+  /** The price schedule, earliest first. Empty for most events. */
+  price_tiers?: import('./price-tiers').PriceTier[];
+  /** Label and last day of today's earlier price; null at the regular price. */
+  fee_tier_label?: string | null;
+  fee_tier_ends_on?: string | null;
   payout_text: string | null;
   event_page_url: string | null;
   flyer_url: string | null;

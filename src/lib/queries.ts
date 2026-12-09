@@ -1,3 +1,4 @@
+import { currentPrice, sortTiers, todayEastern } from './price-tiers';
 import { sql } from './db';
 import { boundingBox, geocode } from './geocode';
 import { today } from './dates';
@@ -539,8 +540,19 @@ export async function getSiteStats() {
 }
 
 export function normalise(row: DiscoveryEvent): DiscoveryEvent {
+  // A price schedule (038) means the fee shown is the one that applies
+  // today; the regular price is kept beside it. Before 038 the column is
+  // absent and nothing changes.
+  const tiers = sortTiers(row.price_tiers);
+  const regular = row.entry_fee_cents === null || row.entry_fee_cents === undefined ? null : Number(row.entry_fee_cents);
+  const now = currentPrice(regular, tiers, todayEastern());
   return {
     ...row,
+    entry_fee_cents: now.cents,
+    regular_fee_cents: regular,
+    price_tiers: tiers,
+    fee_tier_label: now.early ? now.label : null,
+    fee_tier_ends_on: now.ends_on,
     starts_on: asIsoDate(row.starts_on),
     ends_on: row.ends_on ? asIsoDate(row.ends_on) : null,
     registration_deadline: row.registration_deadline
@@ -763,5 +775,26 @@ export async function isDeadlineSuggested(eventId: string): Promise<boolean> {
     return !!row?.s;
   } catch {
     return false;
+  }
+}
+
+/**
+ * An event's price schedule (038) in the shape the event form edits:
+ * dollars as text, earliest first. Empty before the migration has run.
+ */
+export async function getPriceSteps(
+  eventId: string,
+): Promise<{ label: string; price: string; ends_on: string }[]> {
+  try {
+    const rows = await sql<{ label: string | null; price_cents: number; ends_on: string | Date }[]>`
+      select label, price_cents, ends_on from event_price_tiers
+      where event_id = ${eventId} order by ends_on`;
+    return rows.map((r) => ({
+      label: r.label ?? '',
+      price: (r.price_cents / 100).toFixed(2),
+      ends_on: asIsoDate(r.ends_on),
+    }));
+  } catch {
+    return [];
   }
 }

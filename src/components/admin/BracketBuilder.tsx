@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
+import { addSubFormat } from '@/lib/admin';
 
 /**
  * Building an event's brackets one at a time.
@@ -38,6 +39,9 @@ export interface SubFormatOption {
   registers_as: 'individual' | 'partner';
   requires_surface: string | null;
   requires_gender: string | null;
+  /** 038: false puts it in the searchable "Other" box instead of a chip.
+   *  Absent (before 038) counts as common. */
+  is_common?: boolean;
 }
 
 export interface DivisionOption {
@@ -87,7 +91,10 @@ export function BracketBuilder({
   groups,
   onChange,
   error,
+  canAddSubFormat = false,
 }: {
+  /** Staff only: a sub-format nobody has listed yet can be added here. */
+  canAddSubFormat?: boolean;
   formats: FormatOption[];
   subFormats: SubFormatOption[];
   divisions: DivisionOption[];
@@ -123,11 +130,45 @@ export function BracketBuilder({
   // Visibility as data, read from sub_formats.requires_* rather than
   // hardcoded here: KOB needs sand and Men's, QOB needs sand and Women's,
   // both blind draws are always available. A new sub-format is a row.
-  const forContext = subFormats.filter(
+  // Sub-formats added from the Other box during this visit (038).
+  const [addedSubs, setAddedSubs] = useState<SubFormatOption[]>([]);
+  const [otherQuery, setOtherQuery] = useState('');
+  const [newEntersAs, setNewEntersAs] = useState<'partner' | 'individual'>('partner');
+  const [addError, setAddError] = useState('');
+  const [adding, startAdding] = useTransition();
+  const allSubs = [...subFormats, ...addedSubs.filter((a) => !subFormats.some((s) => s.slug === a.slug))];
+
+  const forContext = allSubs.filter(
     (sf) =>
       (sf.requires_surface === null || sf.requires_surface === surface) &&
       (sf.requires_gender === null || sf.requires_gender === activeGender),
   );
+
+  // Common ones are chips; the rest wait in a search box (Tom, 8 Dec:
+  // "a drop down menu of 'other' sub formats for organizers to search and
+  // choose from"), so the chip row stays short as the list grows.
+  const commonSubs = forContext.filter((sf) => sf.is_common !== false);
+  const otherSubs = forContext.filter((sf) => sf.is_common === false);
+  const pickedOther = otherSubs.find((sf) => sf.slug === subFormat) ?? null;
+  const q = otherQuery.trim().toLowerCase();
+  const otherMatches = q
+    ? otherSubs.filter((sf) => sf.name.toLowerCase().includes(q)).slice(0, 8)
+    : otherSubs.slice(0, 8);
+  const exactMatch = allSubs.some((sf) => sf.name.toLowerCase() === q);
+
+  const addNewSub = () => {
+    setAddError('');
+    startAdding(async () => {
+      const res = await addSubFormat(otherQuery, newEntersAs);
+      if (!res.ok || !res.option) {
+        setAddError(res.message);
+        return;
+      }
+      setAddedSubs((prev) => [...prev, res.option!]);
+      setSubFormat(res.option.slug);
+      setOtherQuery('');
+    });
+  };
 
   const chooseGender = (g: string) => {
     setGender(g);
@@ -275,7 +316,7 @@ export function BracketBuilder({
 
         {forContext.length > 0 && (
           <Row label="Sub-format">
-            {forContext.map((sf) => (
+            {commonSubs.map((sf) => (
               <Chip
                 key={sf.slug}
                 on={subFormat === sf.slug}
@@ -291,6 +332,63 @@ export function BracketBuilder({
             <span className="t-mono self-center pl-1 text-[10px] uppercase tracking-wider text-[color:var(--faint)]">
               optional
             </span>
+          </Row>
+        )}
+
+        {(otherSubs.length > 0 || canAddSubFormat) && (
+          <Row label="Other">
+            {pickedOther ? (
+              <Chip on tone="indoor" onClick={() => setSubFormat(null)}>
+                {pickedOther.name} ✕
+              </Chip>
+            ) : (
+              <div className="w-full">
+                <input
+                  type="search"
+                  value={otherQuery}
+                  onChange={(e) => {
+                    setOtherQuery(e.target.value);
+                    setAddError('');
+                  }}
+                  placeholder="Search other sub-formats — gender-blind, age 40+, King & Queen of the Court…"
+                  aria-label="Search other sub-formats"
+                  className="field mb-1.5 w-full text-sm"
+                />
+                <div className="flex flex-wrap gap-1.5">
+                  {otherMatches.map((sf) => (
+                    <Chip key={sf.slug} on={false} tone="indoor" onClick={() => setSubFormat(sf.slug)}>
+                      {sf.name}
+                    </Chip>
+                  ))}
+                  {q && otherMatches.length === 0 && !canAddSubFormat && (
+                    <span className="text-xs text-[color:var(--faint)]">
+                      Not listed — describe it in the notes and we’ll add it.
+                    </span>
+                  )}
+                </div>
+                {canAddSubFormat && q.length >= 3 && !exactMatch && (
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[color:var(--muted)]">
+                    <button type="button" onClick={addNewSub} disabled={adding} className="btn-ghost text-xs">
+                      {adding ? 'Adding…' : `+ Add “${otherQuery.trim()}” as a new sub-format`}
+                    </button>
+                    <label className="flex items-center gap-1">
+                      players enter
+                      <select
+                        value={newEntersAs}
+                        onChange={(e) => setNewEntersAs(e.target.value as 'partner' | 'individual')}
+                        className="field !py-1 text-xs"
+                      >
+                        <option value="partner">with a team</option>
+                        <option value="individual">on their own</option>
+                      </select>
+                    </label>
+                  </div>
+                )}
+                {addError && (
+                  <p className="t-mono mt-1 text-[10px] uppercase tracking-wider text-[color:var(--coral-ink)]">{addError}</p>
+                )}
+              </div>
+            )}
           </Row>
         )}
 
@@ -365,7 +463,7 @@ export function BracketBuilder({
                     {g.subFormat && (
                       <span className="text-[color:var(--indoor)]">
                         {' · '}
-                        {subFormats.find((sf) => sf.slug === g.subFormat)?.name ?? g.subFormat}
+                        {allSubs.find((sf) => sf.slug === g.subFormat)?.name ?? g.subFormat}
                       </span>
                     )}
                     {g.divisions.length > 0 && (

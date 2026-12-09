@@ -31,6 +31,7 @@ export interface SubFormatRefOption extends RefOption {
   registers_as: 'individual' | 'partner';
   requires_surface: string | null;
   requires_gender: string | null;
+  is_common?: boolean;
 }
 
 /** Surfaces, formats, sub-formats and divisions available for one sport. */
@@ -44,11 +45,18 @@ export async function loadRefOptions(sportSlug: string) {
       select f.slug, f.name, f.gender, f.team_size, f.is_active from formats f
       join sports sp on sp.id = f.sport_id
       where sp.slug = ${sportSlug} order by f.display_order`,
+    // is_common arrived in 038; before it runs every sub-format is a chip.
     sql<SubFormatRefOption[]>`
-      select sf.slug, sf.name, sf.registers_as, sf.requires_surface, sf.requires_gender
+      select sf.slug, sf.name, sf.registers_as, sf.requires_surface, sf.requires_gender, sf.is_common
       from sub_formats sf
       join sports sp on sp.id = sf.sport_id
-      where sp.slug = ${sportSlug} order by sf.display_order`,
+      where sp.slug = ${sportSlug} order by sf.display_order, sf.name`.catch(
+      () => sql<SubFormatRefOption[]>`
+        select sf.slug, sf.name, sf.registers_as, sf.requires_surface, sf.requires_gender
+        from sub_formats sf
+        join sports sp on sp.id = sf.sport_id
+        where sp.slug = ${sportSlug} order by sf.display_order`,
+    ),
     sql<RefOption[]>`
       select d.slug, d.name from divisions d
       join sports sp on sp.id = d.sport_id

@@ -29,6 +29,7 @@ import { getEventOrganizerLink } from '@/lib/organizer-pages';
 import { GENDER_LABELS } from '@/lib/types';
 import { getSeriesForEvent } from '@/lib/event-series';
 import { SeriesDays } from '@/components/SeriesDays';
+import { PriceSchedule } from '@/components/PriceSchedule';
 
 export const dynamic = 'force-dynamic';
 
@@ -278,6 +279,7 @@ export default async function EventDetailPage({
             <p className="t-head mt-1 text-2xl text-[color:var(--coral-ink)]">
               {formatMoney(event.entry_fee_cents, event.fee_basis)}
             </p>
+            <PriceSchedule event={event} />
 
             <dl className="mt-5 space-y-3 border-t-2 border-[color:var(--line)] pt-4">
               {isLeague ? (

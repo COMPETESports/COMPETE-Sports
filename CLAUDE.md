@@ -161,6 +161,17 @@ the Thursday before (Tom, 8 Dec), and it is stored as a suggestion
 (`registration_deadline_suggested`, 037): players see "suggested — check
 with the organizer". A date the organizer published always wins.
 
+**Price schedules** (Tom, 8 Dec 2026; 038). The Entry fee is the
+REGULAR price; earlier prices (early bird…) are rows in `event_price_tiers`
+with the last day each applies. `normalise()` swaps in today's price
+(`price-tiers.ts`, Eastern date) so every card and page shows what a
+player would pay today; `PriceSchedule` lists the steps on the event page.
+
+**Sub-formats: common and other** (Tom, 8 Dec 2026; 038). KOB, QOB, the
+blind draws and Shorties are chips; everything else (`is_common = false`)
+is in the bracket builder's searchable "Other" box, and staff can add a
+new one there. A bracket is unique on format + division + sub-format.
+
 **Colour is semantic.** Each playing surface owns a neon hue everywhere it
 appears: beach orange, grass green, indoor blue, turf purple (also the
 accent). Never reassign; a fifth surface needs a fifth hue. **One exception,
@@ -235,7 +246,7 @@ src/lib/
   organizer-venue-options.ts  which venues to offer once an organizer is picked
   read-flyer.ts        the vision model that reads an event flyer
   crm.ts               RETIRED 9 Nov — reads work, all writes refuse
-supabase/           001 → 037, run in order. 016 is DELETED, not missing —
+supabase/           001 → 038, run in order. 016 is DELETED, not missing —
                     020 superseded it; the gap in the numbering is deliberate.
 docs/claude/        the long-form project docs (moved from claude.ai, 1 Dec)
 docs/project-files/ the SOW PDF

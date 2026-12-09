@@ -29,6 +29,7 @@ import { labelFor } from '@/lib/field-labels';
 import type { ParsedListing } from '@/lib/parse-listing';
 import type { SeriesOption } from '@/lib/event-series';
 import { thursdayBefore } from '@/lib/registration-default';
+import { PriceSteps, type PriceStepInput } from './PriceSteps';
 
 const WEEK = [
   { n: 0, short: 'Sun' }, { n: 1, short: 'Mon' }, { n: 2, short: 'Tue' },
@@ -78,6 +79,8 @@ export interface EventFormValues {
    * "Suggested — check with the organizer" (Tom, 8 Dec 2026).
    */
   registration_deadline_suggested?: boolean;
+  /** Earlier prices (038). The entry fee is the regular price after them. */
+  price_tiers?: PriceStepInput[];
   /** League only. 0 = Sunday. See 015_league_schedule.sql. */
   league_days: number[];
   league_weeks: string;
@@ -123,6 +126,7 @@ type TextKey = Exclude<
   | 'playoffs'
   | 'is_ongoing'
   | 'registration_deadline_suggested'
+  | 'price_tiers'
 >;
 
 /**
@@ -231,7 +235,7 @@ export function EventForm({
 
   const set = (
     key: keyof EventFormValues,
-    value: string | string[] | number[] | boolean | BracketGroup[] | LeagueDate[],
+    value: string | string[] | number[] | boolean | BracketGroup[] | LeagueDate[] | PriceStepInput[],
   ) => {
     setV((prev) => ({ ...prev, [key]: value }));
     setAutoFilled((prev) => {
@@ -855,6 +859,14 @@ export function EventForm({
             </select>
           </Field>
 
+          <PriceSteps
+            steps={v.price_tiers ?? []}
+            onChange={(next) => set('price_tiers', next)}
+            startsOn={isLeague ? (v.league_dates[0]?.plays_on ?? v.starts_on) : v.starts_on}
+            basis={v.fee_basis}
+            error={err('price_tiers')}
+          />
+
           <Field label="Payout / prizes" error={err('payout_text')} auto={isAuto('payout_text')}>
             <input name="payout_text" {...text('payout_text')} className="field" />
           </Field>
@@ -871,6 +883,7 @@ export function EventForm({
           <BracketBuilder
             formats={options.formats}
             subFormats={options.subFormats}
+            canAddSubFormat={!submitting}
             divisions={options.divisions}
             surfaces={options.surfaces}
             groups={v.brackets}

@@ -32,6 +32,15 @@ export function formatMoney(cents: number | null, basis: string = 'per_player'):
   return `${amount} ${basis === 'per_team' ? '/ team' : '/ player'}`;
 }
 
+/**
+ * "Early bird · to Fri, Dec 18" while an earlier price applies (038), else
+ * null. Shown under the price, so a player knows it will go up.
+ */
+export function priceStepNote(event: Pick<DiscoveryEvent, 'fee_tier_label' | 'fee_tier_ends_on'>): string | null {
+  if (!event.fee_tier_ends_on) return null;
+  return `${event.fee_tier_label || 'Early price'} · to ${formatDate(event.fee_tier_ends_on, 'short')}`;
+}
+
 export function formatDistance(miles: number | null): string | null {
   if (miles === null) return null;
   if (miles < 1) return 'Less than a mile away';

@@ -6,6 +6,7 @@ import {
   formatDateRange,
   formatDistance,
   formatMoney,
+  priceStepNote,
   venueLine,
 } from '@/lib/format';
 import { today } from '@/lib/dates';
@@ -135,6 +136,11 @@ export function EventCard({ event, wide = false }: { event: DiscoveryEvent; wide
       >
         <span className={`t-mono font-bold text-[color:var(--coral-ink)] ${wide ? 'text-base' : 'text-sm'}`}>
           {formatMoney(event.entry_fee_cents, event.fee_basis)}
+          {priceStepNote(event) && (
+            <span className="block text-[10px] font-normal uppercase tracking-wider text-[color:var(--muted)]">
+              {priceStepNote(event)}
+            </span>
+          )}
         </span>
         <span className="t-mono min-w-0 truncate text-xs text-[color:var(--faint)]">
           {distance ?? event.organizer_name ?? ''}

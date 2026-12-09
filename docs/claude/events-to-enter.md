@@ -268,8 +268,16 @@ date for the second day.
 > - **Oct 2–3 Sand Key** is a regular adult weekend (plus Fall College
 >   Nationals). **Skipped:** both College Club Nationals (college club
 >   teams only) and the juniors.
-> - **Jan 9–10 was already live** (Tom, 23 Nov), under the second SSOVA
->   organizer record, at $75: not touched.
+> - **Jan 9–10 was already live** (Tom, 23 Nov) under a duplicate SSOVA
+>   record at $75. Same evening, on Tom's word: the duplicate was merged
+>   into the main SSOVA record (144 events, one profile), and Jan 9–10
+>   corrected from listing 42135 ($93, deadlines Fri/Sat, check-in 7:30,
+>   series). SSOVA's early-bird prices load after migration 038
+>   (`scripts/one-off/after-038.mjs`).
+> - **Not changed:** the Oct-import rows "SSOVA Treasure Island Series"
+>   Dec 12–13, 2026 (archived). SSOVA's schedule has Treasure Island on
+>   Dec 5–6 and Costa Rica on Dec 11–13, so those two rows look wrong:
+>   waiting on Tom to delete them.
 
 Sunshine State Outdoor Volleyball Association. **The 2027 calendar is
 published.** The registration site (https://ssova.volleyballlife.com/events)

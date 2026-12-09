@@ -1,0 +1,1010 @@
+[
+ {
+  "date": "2027-01-16",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2026-12-18"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "date": "2027-01-17",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2026-12-18"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-01-01"
+   }
+  ]
+ },
+ {
+  "date": "2027-01-30",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-01-01"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-01-15"
+   }
+  ]
+ },
+ {
+  "date": "2027-01-31",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-01-01"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-01-15"
+   }
+  ]
+ },
+ {
+  "date": "2027-02-06",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-01-08"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-01-22"
+   }
+  ]
+ },
+ {
+  "date": "2027-02-07",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-01-08"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-01-22"
+   }
+  ]
+ },
+ {
+  "date": "2027-02-20",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-01-22"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-02-05"
+   }
+  ]
+ },
+ {
+  "date": "2027-02-21",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-01-22"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-02-05"
+   }
+  ]
+ },
+ {
+  "date": "2027-02-27",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-01-29"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-02-12"
+   }
+  ]
+ },
+ {
+  "date": "2027-02-28",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-01-29"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-02-12"
+   }
+  ]
+ },
+ {
+  "date": "2027-03-06",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-02-05"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-02-19"
+   }
+  ]
+ },
+ {
+  "date": "2027-03-07",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-02-05"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-02-19"
+   }
+  ]
+ },
+ {
+  "date": "2027-03-13",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-02-12"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-02-26"
+   }
+  ]
+ },
+ {
+  "date": "2027-03-14",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-02-12"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-02-26"
+   }
+  ]
+ },
+ {
+  "date": "2027-03-20",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-02-19"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-03-05"
+   }
+  ]
+ },
+ {
+  "date": "2027-03-21",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-02-19"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-03-05"
+   }
+  ]
+ },
+ {
+  "date": "2027-04-03",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-03-05"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-03-19"
+   }
+  ]
+ },
+ {
+  "date": "2027-04-04",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-03-05"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-03-19"
+   }
+  ]
+ },
+ {
+  "date": "2027-04-11",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-03-12"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-03-26"
+   }
+  ]
+ },
+ {
+  "date": "2027-04-17",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-03-19"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-04-02"
+   }
+  ]
+ },
+ {
+  "date": "2027-04-18",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-03-19"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-04-02"
+   }
+  ]
+ },
+ {
+  "date": "2027-05-01",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-04-02"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-04-16"
+   }
+  ]
+ },
+ {
+  "date": "2027-05-02",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-04-02"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-04-16"
+   }
+  ]
+ },
+ {
+  "date": "2027-05-08",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-04-09"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-04-23"
+   }
+  ]
+ },
+ {
+  "date": "2027-05-09",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-04-09"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-04-23"
+   }
+  ]
+ },
+ {
+  "date": "2027-05-22",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-04-23"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-05-07"
+   }
+  ]
+ },
+ {
+  "date": "2027-05-23",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-04-23"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-05-07"
+   }
+  ]
+ },
+ {
+  "date": "2027-06-05",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-05-07"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-05-21"
+   }
+  ]
+ },
+ {
+  "date": "2027-06-06",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-05-07"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-05-21"
+   }
+  ]
+ },
+ {
+  "date": "2027-06-19",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-05-21"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-06-04"
+   }
+  ]
+ },
+ {
+  "date": "2027-06-20",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-05-21"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-06-04"
+   }
+  ]
+ },
+ {
+  "date": "2027-06-26",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-05-28"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-06-11"
+   }
+  ]
+ },
+ {
+  "date": "2027-06-27",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-05-28"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-06-11"
+   }
+  ]
+ },
+ {
+  "date": "2027-07-10",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-06-11"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-06-25"
+   }
+  ]
+ },
+ {
+  "date": "2027-07-11",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-06-11"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-06-25"
+   }
+  ]
+ },
+ {
+  "date": "2027-07-18",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-06-18"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-07-02"
+   }
+  ]
+ },
+ {
+  "date": "2027-07-31",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-07-02"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-07-16"
+   }
+  ]
+ },
+ {
+  "date": "2027-08-01",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-07-02"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-07-16"
+   }
+  ]
+ },
+ {
+  "date": "2027-08-07",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-07-09"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-07-23"
+   }
+  ]
+ },
+ {
+  "date": "2027-08-08",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-07-09"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-07-23"
+   }
+  ]
+ },
+ {
+  "date": "2027-08-14",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-07-16"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-07-30"
+   }
+  ]
+ },
+ {
+  "date": "2027-08-15",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-07-16"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-07-30"
+   }
+  ]
+ },
+ {
+  "date": "2027-08-29",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-07-30"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-08-13"
+   }
+  ]
+ },
+ {
+  "date": "2027-09-04",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-08-06"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-08-20"
+   }
+  ]
+ },
+ {
+  "date": "2027-09-05",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-08-06"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-08-20"
+   }
+  ]
+ },
+ {
+  "date": "2027-09-11",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-08-13"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-08-27"
+   }
+  ]
+ },
+ {
+  "date": "2027-09-12",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-08-13"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-08-27"
+   }
+  ]
+ },
+ {
+  "date": "2027-10-02",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-09-03"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-09-17"
+   }
+  ]
+ },
+ {
+  "date": "2027-10-03",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-09-03"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-09-17"
+   }
+  ]
+ },
+ {
+  "date": "2027-10-10",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-09-10"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-09-24"
+   }
+  ]
+ },
+ {
+  "date": "2027-10-30",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-10-01"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-10-15"
+   }
+  ]
+ },
+ {
+  "date": "2027-10-31",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-10-01"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-10-15"
+   }
+  ]
+ },
+ {
+  "date": "2027-11-07",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-10-08"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-10-22"
+   }
+  ]
+ },
+ {
+  "date": "2027-11-13",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-10-15"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-10-29"
+   }
+  ]
+ },
+ {
+  "date": "2027-11-14",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-10-15"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-10-29"
+   }
+  ]
+ },
+ {
+  "date": "2027-11-20",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-10-22"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-11-05"
+   }
+  ]
+ },
+ {
+  "date": "2027-11-21",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-10-22"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-11-05"
+   }
+  ]
+ },
+ {
+  "date": "2027-12-04",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-11-05"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-11-19"
+   }
+  ]
+ },
+ {
+  "date": "2027-12-05",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-11-05"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-11-19"
+   }
+  ]
+ },
+ {
+  "date": "2027-12-18",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-11-19"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-12-03"
+   }
+  ]
+ },
+ {
+  "date": "2027-12-19",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2027-11-19"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2027-12-03"
+   }
+  ]
+ },
+ {
+  "date": "2027-01-09",
+  "kind": "sat",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2026-12-18"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "date": "2027-01-10",
+  "kind": "sun",
+  "tiers": [
+   {
+    "label": "Super early bird",
+    "price_cents": 4650,
+    "ends_on": "2026-12-18"
+   },
+   {
+    "label": "Early bird",
+    "price_cents": 7300,
+    "ends_on": "2026-12-25"
+   }
+  ]
+ }
+]

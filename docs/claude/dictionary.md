@@ -1382,6 +1382,38 @@ appears. Since 7 Dec only volleyball is live and every other sport is
 
 ---
 
+## Series, price schedules and other sub-formats
+
+*New section, 8 Dec 2026.*
+
+**Series** — COMPETE: the days of one tournament weekend or festival,
+grouped under one name ("SSOVA Upham Beach — Sep 11–12, 2027"). Each day is
+its own event; the series ties them together on each event page and at
+`/series/<name>`.
+
+**Suggested registration date** — COMPETE: the Thursday before a weekend
+event, filled in when the organizer hasn't published a date. Players see
+"suggested — check with the organizer".
+
+**Price schedule** — COMPETE: an event's earlier prices, each with the last
+day it applies ("Early bird: $100 per team if registered by Dec 12"). The
+Entry fee is the regular price after them. The site always shows today's
+price.
+
+**Early bird** — volleyball/events: a lower price for registering early.
+SSOVA runs two: "super early bird" and "early bird".
+
+**Other sub-format** — COMPETE: a less common way an event is run, picked
+from a search box under the bracket's chips: gender-blind, age 40+, King &
+Queen of the Court… Staff can add a new one there.
+
+**Gender-blind** — volleyball: teams can be any mix of men and women
+(Pottstown Rumble quads). Not the same as coed, which requires a mix.
+
+**Merge (organizers)** — COMPETE: folding a duplicate organizer record into
+the main one. Its events, venues, contacts and notes all move; the
+duplicate is deleted.
+
 ## Things you'll see in output
 
 **Warning** — something worth knowing; the command still worked.

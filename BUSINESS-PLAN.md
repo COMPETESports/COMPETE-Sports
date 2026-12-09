@@ -433,6 +433,10 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 8 Dec 2026 | **Core operating values founded in Christian values** (seven values, the Fruit of the Spirit, creating value for stakeholders), §2 | Tom |
 | 8 Dec 2026 | **One event per day.** Weekends and festivals are listed one event per day, because each day has its own offerings and players register by day (settles the Waupaca question from 28 Oct). The event series umbrella groups them | Tom |
 | 8 Dec 2026 | No published registration date on a weekend event → default to the Thursday before, shown to players as "suggested — check with the organizer" | Tom |
+| 8 Dec 2026 | College club tournaments (SSOVA College Club Nationals) are not listed for now: restricted to college club teams | Tom |
+| 8 Dec 2026 | **"Other" sub-formats**: a searchable list for formats that aren't common but recur at major events (gender-blind, age brackets, King & Queen of the Court…); staff can add new ones (038) | Tom |
+| 8 Dec 2026 | **Price schedules**: organizers set earlier prices (early bird, price increase 1…) with "if registered by" dates; the price players see changes by itself when a date passes (038) | Tom |
+| 8 Dec 2026 | One organizer profile per organization: the duplicate SSOVA record merged into the main one (144 events) | Tom |
 
 ---
 
@@ -519,7 +523,9 @@ its date is moved, with a "moved from" note, rather than left stale.
 | ~~T7~~ | ~~Run migration 035~~ **Done 7 Dec** (Volleyball live; 21 sports coming soon) | T | ✅ |
 | T8 | Re-send a test claim and approve it: check the claimant lands in Contacts | T + C | Open |
 | T9 | Check the email preview page (Admin → /admin/email-preview) and a real confirm email | T | Open |
-| T10 | Event series umbrella: group per-day events under one name (Waupaca Boatride 2027; SSOVA's ~70 days) | C | Built 8 Dec (036); Tom to verify, then push |
+| T10 | Event series umbrella: group per-day events under one name (Waupaca Boatride 2027; SSOVA's ~70 days) | C | Built and pushed 8 Dec (036) |
+| T11 | Price schedules and "Other" sub-formats: run 038, then `scripts/one-off/after-038.mjs` loads SSOVA's early-bird prices | T + C | Built 8 Dec; waiting on migrations 037 and 038 |
+| T12 | Approve the 81 drafted events (SSOVA, Hyden Beach, Pottstown); decide Waupaca (now from the 2026 pattern, or wait for spring) | T | Open |
 
 ### For the lawyer, when engaged
 
@@ -554,3 +560,4 @@ account (§E). Also: highlights (user video) before that feature is built.
 | 7 Dec 2026 | End of session: T6/T7 closed, T8/T9 added, branded emails and Show/Hide logged, §1 numbers re-read |
 | 8 Dec 2026 | §2 becomes Mission, values and vision: the mission and core operating values added |
 | 8 Dec 2026 | One-event-per-day rule logged; T10 (event series) added |
+| 8 Dec 2026 | Events entered (81 drafts); SSOVA records merged; "Other" sub-formats and price schedules decided and built (038); T11, T12 added |
