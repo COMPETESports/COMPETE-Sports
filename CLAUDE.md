@@ -440,10 +440,20 @@ deadlines), Waupaca 8 (from the 2026 pattern, fees blank). Entry scripts:
 `scripts/one-off/entry-plans/`; dry run unless `--go`) and
 `after-038.mjs`.
 
+**9 Dec:** +38 drafts (CCA Sports 24, Springfield-Greene 3, LXC 8,
+Williamson 3); every event on events-to-enter.md is now in. `enter-plan.mjs`
+saves leagues, mixed-weekday seasons (`mixed_days`) and price tiers.
+**127 drafts** await Tom (Hyden Dec 12 and Springfield both close Fri
+Dec 11). Tom's rules: Recreational → B, Intermediate → A; running events
+are entered too (organizer history). UI round from Tom's feedback: event
+cards (white text, organizer bottom right, no price divider, league on two
+lines), organizer notes as a list (`note-lines.ts`), fee box
+(`FeeHeadline` + table `PriceSchedule`), map counts white and centred
+with north-east callouts (`StateMap.tsx`).
+
 **Open for 9 Dec:** Tom reviews and gives feedback, then approval of the
-89 (Hyden Dec 12 closes Fri Dec 11). Merge the two Waupaca organizer
-records? Still outstanding: CCA Indy, Springfield-Greene, LXC Louisville,
-Williamson County; the security review (T1).
+drafts. Merge the two Waupaca organizer
+records? Still outstanding: the security review (T1).
 
 ## State, as of 7 Dec 2026 (end of session — organizer pages, accounts, business plan)
 

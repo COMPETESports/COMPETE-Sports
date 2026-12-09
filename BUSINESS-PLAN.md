@@ -438,6 +438,9 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 8 Dec 2026 | **Price schedules**: organizers set earlier prices (early bird, price increase 1…) with "if registered by" dates; the price players see changes by itself when a date passes (038) | Tom |
 | 8 Dec 2026 | One organizer profile per organization: the duplicate SSOVA record merged into the main one (144 events) | Tom |
 | 8 Dec 2026 | Waupaca Boatride 2027 entered now from the 2026 pattern rather than waiting for spring registration; fees left blank until published | Tom |
+| 9 Dec 2026 | Organizer skill levels map to divisions by default: Recreational → B, Intermediate → A | Tom |
+| 9 Dec 2026 | Events already under way are still entered: they become history on the organizer's profile, which shows prospective partners that COMPETE already holds their data | Tom |
+| 9 Dec 2026 | Event cards: body text in the same off-white as the title, organizer bottom right, no divider beside the price, league shape and date range on separate lines. Organizer notes shown as a list. Map counts white and centred, small north-east states labelled from the Atlantic | Tom |
 | 8 Dec 2026 | Drafts are approved only after Tom's own review and feedback (not approved on 8 Dec) | Tom |
 
 ---
@@ -527,7 +530,7 @@ its date is moved, with a "moved from" note, rather than left stale.
 | T9 | Check the email preview page (Admin → /admin/email-preview) and a real confirm email | T | Open |
 | T10 | Event series umbrella: group per-day events under one name (Waupaca Boatride 2027; SSOVA's ~70 days) | C | Built and pushed 8 Dec (036) |
 | T11 | Price schedules and "Other" sub-formats: run 038, then `scripts/one-off/after-038.mjs` loads SSOVA's early-bird prices | T + C | ✅ Done 8 Dec: 037 + 038 run, 63 SSOVA schedules, Pottstown deadlines |
-| T12 | Review and approve the 89 drafted events (SSOVA 73, Hyden 4, Pottstown 4, Waupaca 8). Hyden's Dec 12 event closes Fri Dec 11 | T | Open — Tom reviewing 9 Dec |
+| T12 | Review and approve the 127 drafted events (SSOVA 73, Hyden 4, Pottstown 4, Waupaca 8, CCA 24, Springfield 3, LXC 8, Williamson 3). Hyden's Dec 12 event and Springfield's leagues both close Fri Dec 11 | T | Open — Tom reviewing |
 | T13 | Waupaca has two organizer records ("Waupaca Boatride", "Waupaca Boatride Volleyball Tournament"): merge? | T | Open |
 
 ### For the lawyer, when engaged

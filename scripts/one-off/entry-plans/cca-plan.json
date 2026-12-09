@@ -1,0 +1,642 @@
+[
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-04",
+   "2027-01-11",
+   "2027-01-18",
+   "2027-01-25",
+   "2027-02-01",
+   "2027-02-08",
+   "2027-02-15",
+   "2027-02-22"
+  ],
+  "name": "Winter 2027 Monday Downtown Indoor Volleyball 6's League - Fountain Square",
+  "venue": "cca-sense",
+  "fee": 474,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110069/details",
+  "deadline": "2027-01-04",
+  "start_time": "18:15",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 6:15 PM, 7:15 PM, 8:15 PM, 9:15 PM. Teams play one hour a night, three sets. $474/team ($79 deposit to hold the spot) or $84 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament. Also plays at The Salvation Army \u2013 Fountain Square (1337 Shelby St)."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-04",
+   "2027-01-11",
+   "2027-01-18",
+   "2027-01-25",
+   "2027-02-01",
+   "2027-02-08",
+   "2027-02-15",
+   "2027-02-22"
+  ],
+  "name": "Winter 2027 Monday Indoor Volleyball 6's League - Pro Net Sports - Fishers",
+  "venue": "cca-pronet",
+  "fee": 456,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110080/details",
+  "deadline": "2027-01-04",
+  "start_time": "19:45",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 7:45 PM, 8:45 PM, 9:45 PM. Teams play one hour a night, three sets. $456/team ($76 deposit to hold the spot) or $81 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-04",
+   "2027-01-11",
+   "2027-01-18",
+   "2027-01-25",
+   "2027-02-01",
+   "2027-02-08",
+   "2027-02-15",
+   "2027-02-22"
+  ],
+  "name": "Winter 2027 Monday Indoor Volleyball 6's League - The Ark (Greenwood)",
+  "venue": "cca-ark",
+  "fee": 438,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110081/details",
+  "deadline": "2027-01-04",
+  "start_time": "20:10",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational (CCA's own levels, not on COMPETE's list). Match times: 8:10 PM, 9:10 PM. Teams play one hour a night, three sets. $438/team ($73 deposit to hold the spot) or $78 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-04",
+   "2027-01-11",
+   "2027-01-18",
+   "2027-01-25",
+   "2027-02-01",
+   "2027-02-08",
+   "2027-02-15",
+   "2027-02-22"
+  ],
+  "name": "Winter 2027 Monday Indoor Volleyball 6's League - Academy Westfield",
+  "venue": "cca-ams",
+  "fee": 438,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110082/details",
+  "deadline": "2027-01-04",
+  "start_time": "19:45",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational (CCA's own levels, not on COMPETE's list). Match times: 7:45 PM, 8:45 PM, 9:45 PM. Teams play one hour a night, three sets. $438/team ($73 deposit to hold the spot) or $78 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-04",
+   "2027-01-11",
+   "2027-01-18",
+   "2027-01-25",
+   "2027-02-01",
+   "2027-02-08",
+   "2027-02-15",
+   "2027-02-22"
+  ],
+  "name": "Winter 2027 Monday Indoor Volleyball 6's League - JCC",
+  "venue": "cca-jcc",
+  "fee": 438,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110083/details",
+  "deadline": "2027-01-04",
+  "start_time": "18:00",
+  "playoffs": false,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational (CCA's own levels, not on COMPETE's list). Match times: 6:00 PM, 7:00 PM. Teams play one hour a night, three sets. $438/team ($73 deposit to hold the spot) or $78 as an individual. Register by the first night."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-05",
+   "2027-01-12",
+   "2027-01-19",
+   "2027-01-26",
+   "2027-02-02",
+   "2027-02-09",
+   "2027-02-16",
+   "2027-02-23"
+  ],
+  "name": "Winter 2027 Tuesday Indoor Volleyball 6's League - Jordan YMCA",
+  "venue": "cca-jordan",
+  "fee": 408,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110084/details",
+  "deadline": "2027-01-05",
+  "start_time": "18:30",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 6:30 PM, 7:30 PM, 8:30 PM, 9:30 PM. Teams play one hour a night, three sets. $408/team ($68 deposit to hold the spot) or $73 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-05",
+   "2027-01-12",
+   "2027-01-19",
+   "2027-01-26",
+   "2027-02-02",
+   "2027-02-09",
+   "2027-02-16",
+   "2027-02-23"
+  ],
+  "name": "Winter 2027 Tuesday Indoor Volleyball 6's League - Pro Net Sports - Fishers",
+  "venue": "cca-pronet",
+  "fee": 456,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110085/details",
+  "deadline": "2027-01-05",
+  "start_time": "19:20",
+  "playoffs": false,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 7:20 PM, 8:20 PM, 9:20 PM. Teams play one hour a night, three sets. $456/team ($76 deposit to hold the spot) or $81 as an individual. Register by the first night."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-06",
+   "2027-01-13",
+   "2027-01-20",
+   "2027-01-27",
+   "2027-02-03",
+   "2027-02-10",
+   "2027-02-17",
+   "2027-02-24"
+  ],
+  "name": "Winter 2027 Wednesday Downtown Indoor Volleyball 6's League - Fountain Square",
+  "venue": "cca-sense",
+  "fee": 474,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110071/details",
+  "deadline": "2027-01-06",
+  "start_time": "18:15",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "end_time": "21:30",
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 6:15 PM - 9:30 PM. Teams play one hour a night, three sets. $474/team ($79 deposit to hold the spot) or $84 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament. Also plays at The Salvation Army \u2013 Fountain Square (1337 Shelby St)."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-06",
+   "2027-01-13",
+   "2027-01-20",
+   "2027-01-27",
+   "2027-02-03",
+   "2027-02-10",
+   "2027-02-17",
+   "2027-02-24"
+  ],
+  "name": "Winter 2027 Wednesday Indoor Volleyball 6's League - FBA",
+  "venue": "cca-fbf",
+  "fee": 438,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110072/details",
+  "deadline": "2027-01-06",
+  "start_time": "20:15",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 8:15 PM, 8:25 PM, 9:15 PM, 9:25 PM. Teams play one hour a night, three sets. $438/team ($73 deposit to hold the spot) or $78 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-06",
+   "2027-01-13",
+   "2027-01-20",
+   "2027-01-27",
+   "2027-02-03",
+   "2027-02-10",
+   "2027-02-17",
+   "2027-02-24"
+  ],
+  "name": "Winter 2027 Wednesday Indoor Volleyball 6's League - Academy Westfield",
+  "venue": "cca-ams",
+  "fee": 438,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110073/details",
+  "deadline": "2027-01-06",
+  "start_time": "19:45",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 7:45 PM, 8:45 PM, 9:45 PM. Teams play one hour a night, three sets. $438/team ($73 deposit to hold the spot) or $78 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-06",
+   "2027-01-13",
+   "2027-01-20",
+   "2027-01-27",
+   "2027-02-03",
+   "2027-02-10",
+   "2027-02-17",
+   "2027-02-24"
+  ],
+  "name": "Winter 2027 Wednesday Indoor Volleyball 6's League - Pro Net Sports - Fishers",
+  "venue": "cca-pronet",
+  "fee": 456,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110074/details",
+  "deadline": "2027-01-06",
+  "start_time": "19:40",
+  "playoffs": false,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "end_time": "21:40",
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 7:40 PM - 9:40 PM. Teams play one hour a night, three sets. $456/team ($76 deposit to hold the spot) or $81 as an individual. Register by the first night."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-07",
+   "2027-01-14",
+   "2027-01-21",
+   "2027-01-28",
+   "2027-02-04",
+   "2027-02-11",
+   "2027-02-18",
+   "2027-02-25"
+  ],
+  "name": "Winter 2027 Thursday Downtown Indoor Volleyball 6's League - Fountain Square",
+  "venue": "cca-sense",
+  "fee": 474,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110068/details",
+  "deadline": "2027-01-07",
+  "start_time": "18:15",
+  "playoffs": false,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 6:15 PM, 7:15 PM, 8:15 PM, 9:15 PM. Teams play one hour a night, three sets. $474/team ($79 deposit to hold the spot) or $84 as an individual. Register by the first night. Also plays at The Salvation Army \u2013 Fountain Square (1337 Shelby St)."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-07",
+   "2027-01-14",
+   "2027-01-21",
+   "2027-01-28",
+   "2027-02-04",
+   "2027-02-11",
+   "2027-02-18",
+   "2027-02-25"
+  ],
+  "name": "Winter 2027 Thursday Indoor Volleyball 6's League - FBA",
+  "venue": "cca-fbc",
+  "fee": 438,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110075/details",
+  "deadline": "2027-01-07",
+  "start_time": "20:30",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational (CCA's own levels, not on COMPETE's list). Match times: 8:30 PM, 9:30 PM. Teams play one hour a night, three sets. $438/team ($73 deposit to hold the spot) or $78 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-07",
+   "2027-01-14",
+   "2027-01-21",
+   "2027-01-28",
+   "2027-02-04",
+   "2027-02-11",
+   "2027-02-18",
+   "2027-02-25"
+  ],
+  "name": "Winter 2027 Thursday Indoor Volleyball 6's League - Pro Net Sports/Fishers YMCA - Fishers",
+  "venue": "cca-pronet",
+  "fee": 456,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110076/details",
+  "deadline": "2027-01-07",
+  "start_time": "19:20",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "end_time": "21:40",
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 7:20 PM - 9:40 PM. Teams play one hour a night, three sets. $456/team ($76 deposit to hold the spot) or $81 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament. Also plays at Fishers YMCA (9012 E 126th St)."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-10",
+   "2027-01-17",
+   "2027-01-24",
+   "2027-01-31",
+   "2027-02-07",
+   "2027-02-21",
+   "2027-02-28",
+   "2027-03-07"
+  ],
+  "name": "Winter 2027 Sunday Downtown Indoor Volleyball 6's League - Fountain Square",
+  "venue": "cca-sense",
+  "fee": 474,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110070/details",
+  "deadline": "2027-01-10",
+  "start_time": "15:00",
+  "playoffs": false,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "end_time": "20:00",
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 3:00 PM - 8:00 PM. Teams play one hour a night, three sets. No game Sunday, Feb 14. $474/team ($79 deposit to hold the spot) or $84 as an individual. Register by the first night. Also plays at The Salvation Army \u2013 Fountain Square (1337 Shelby St)."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-10",
+   "2027-01-17",
+   "2027-01-24",
+   "2027-01-31",
+   "2027-02-07",
+   "2027-02-21",
+   "2027-02-28",
+   "2027-03-07"
+  ],
+  "name": "Winter 2027 Sunday Indoor Volleyball 6's League - Fishers Locations",
+  "venue": "cca-fcc",
+  "fee": 456,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110077/details",
+  "deadline": "2027-01-10",
+  "start_time": "17:30",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 5:30 PM, 6:30 PM, 7:30 PM. Teams play one hour a night, three sets. No game Sunday, Feb 14. $456/team ($76 deposit to hold the spot) or $81 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament. Also plays at Fishers YMCA (9012 E 126th St)."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-10",
+   "2027-01-17",
+   "2027-01-24",
+   "2027-01-31",
+   "2027-02-07",
+   "2027-02-21",
+   "2027-02-28",
+   "2027-03-07"
+  ],
+  "name": "Winter 2027 Sunday Volleyball 6's League - HRH YMCA (Avon)",
+  "venue": "cca-hrh",
+  "fee": 408,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110078/details",
+  "deadline": "2027-01-10",
+  "start_time": "18:15",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 6:15 PM, 7:15 PM, 8:15 PM, 9:15 PM. Teams play one hour a night, three sets. No game Sunday, Feb 14. $408/team ($68 deposit to hold the spot) or $73 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-10",
+   "2027-01-17",
+   "2027-01-24",
+   "2027-01-31",
+   "2027-02-07",
+   "2027-02-21",
+   "2027-02-28",
+   "2027-03-07"
+  ],
+  "name": "Winter 2027 Sunday Indoor Volleyball 6's League - Jordan YMCA",
+  "venue": "cca-jordan",
+  "fee": 408,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/110079/details",
+  "deadline": "2027-01-10",
+  "start_time": "18:15",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; at least 2 women on the court. Divisions: Recreational and Intermediate (CCA's own levels, not on COMPETE's list). Match times: 6:15 PM, 7:15 PM, 8:15 PM, 9:15 PM. Teams play one hour a night, three sets. No game Sunday, Feb 14. $408/team ($68 deposit to hold the spot) or $73 as an individual. Register by the first night. 6-week regular season, then a 1\u20132 week post-season tournament."
+ },
+ {
+  "date": "2027-01-08",
+  "name": "January 2027 Coed 6's Indoor Volleyball Tournament",
+  "venue": "cca-avc",
+  "fee": 150,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/109959/details",
+  "deadline": "2027-01-07",
+  "check_in_time": "19:15",
+  "start_time": "20:00",
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; two women on the court at all times. Levels: Intermediate and Competitive (CCA's own levels). Round robin, then a single- or double-elimination bracket; capped at 16 teams. Check-in 7:15 PM; CCA's listing gives 8:00 PM start, and its January page says play runs from 7:45 PM until about 2:30 AM. $150 per team of 6 ($25 deposit), $10 for each extra player. Cash prizes up to $300 (Intermediate) and $500 (Competitive)."
+ },
+ {
+  "date": "2027-02-05",
+  "name": "February 2027 Coed 6's Indoor Volleyball Tournament",
+  "venue": "cca-avc",
+  "fee": 150,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/109960/details",
+  "deadline": "2027-02-04",
+  "check_in_time": "19:15",
+  "start_time": "20:00",
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; two women on the court at all times. Levels: Intermediate and Competitive (CCA's own levels). Round robin, then a single- or double-elimination bracket; capped at 16 teams. Check-in 7:15 PM; CCA's listing gives 8:00 PM start, and its January page says play runs from 7:45 PM until about 2:30 AM. $150 per team of 6 ($25 deposit), $10 for each extra player. Cash prizes up to $300 (Intermediate) and $500 (Competitive). Registration opens January 9."
+ },
+ {
+  "date": "2027-03-05",
+  "name": "March 2027 Coed 6's Indoor Volleyball Tournament",
+  "venue": "cca-avc",
+  "fee": 150,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/109961/details",
+  "deadline": "2027-03-04",
+  "check_in_time": "19:15",
+  "start_time": "20:00",
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; two women on the court at all times. Levels: Intermediate and Competitive (CCA's own levels). Round robin, then a single- or double-elimination bracket; capped at 16 teams. Check-in 7:15 PM; CCA's listing gives 8:00 PM start, and its January page says play runs from 7:45 PM until about 2:30 AM. $150 per team of 6 ($25 deposit), $10 for each extra player. Cash prizes up to $300 (Intermediate) and $500 (Competitive). Registration opens February 6."
+ },
+ {
+  "date": "2027-04-09",
+  "name": "April 2027 Coed 6's Indoor Volleyball Tournament",
+  "venue": "cca-avc",
+  "fee": 150,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/109962/details",
+  "deadline": "2027-04-08",
+  "check_in_time": "19:15",
+  "start_time": "20:00",
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; two women on the court at all times. Levels: Intermediate and Competitive (CCA's own levels). Round robin, then a single- or double-elimination bracket; capped at 16 teams. Check-in 7:15 PM; CCA's listing gives 8:00 PM start, and its January page says play runs from 7:45 PM until about 2:30 AM. $150 per team of 6 ($25 deposit), $10 for each extra player. Cash prizes up to $300 (Intermediate) and $500 (Competitive). Registration opens March 6."
+ },
+ {
+  "date": "2027-05-07",
+  "name": "May 2027 Coed 6's Indoor Volleyball Tournament",
+  "venue": "cca-avc",
+  "fee": 150,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/109963/details",
+  "deadline": "2027-05-06",
+  "check_in_time": "19:15",
+  "start_time": "20:00",
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; two women on the court at all times. Levels: Intermediate and Competitive (CCA's own levels). Round robin, then a single- or double-elimination bracket; capped at 16 teams. Check-in 7:15 PM; CCA's listing gives 8:00 PM start, and its January page says play runs from 7:45 PM until about 2:30 AM. $150 per team of 6 ($25 deposit), $10 for each extra player. Cash prizes up to $300 (Intermediate) and $500 (Competitive). Registration opens April 10."
+ },
+ {
+  "date": "2027-06-11",
+  "name": "June 2027 Coed 6's Indoor Volleyball Tournament",
+  "venue": "cca-avc",
+  "fee": 150,
+  "fee_basis": "per_team",
+  "url": "https://ccasports.leaguelab.com/league/109964/details",
+  "deadline": "2027-06-10",
+  "check_in_time": "19:15",
+  "start_time": "20:00",
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s, ages 19 and up; two women on the court at all times. Levels: Intermediate and Competitive (CCA's own levels). Round robin, then a single- or double-elimination bracket; capped at 16 teams. Check-in 7:15 PM; CCA's listing gives 8:00 PM start, and its January page says play runs from 7:45 PM until about 2:30 AM. $150 per team of 6 ($25 deposit), $10 for each extra player. Cash prizes up to $300 (Intermediate) and $500 (Competitive). Registration opens May 8."
+ }
+]

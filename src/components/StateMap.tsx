@@ -67,7 +67,7 @@ export function StateMap({
     <div>
       <div className="panel relative p-2 sm:p-4">
         <svg
-          viewBox={MAP_VIEWBOX}
+          viewBox={VIEWBOX}
           className="h-auto w-full"
           role="group"
           aria-label={`Map of the United States. Select a state to see its ${sport} events.`}
@@ -119,29 +119,71 @@ export function StateMap({
             );
           })}
 
-          {/* Counts only where a state is big enough to hold one inside its
-              border. The label colour comes from the step, measured per
-              fill, rather than one light/dark cut-off for every hue. */}
+          {/* Counts, white, at the centre of each state (Tom, 9 Dec 2026).
+              A dark outline drawn under the glyphs keeps white readable on
+              the lightest fills too. LABEL_AT moves a few labels whose
+              geometric centre falls in water or on a thin edge. */}
           {US_STATES.map((shape) => {
             const count = byState.get(shape.code);
             if (!count || count.upcoming === 0 || shape.small) return null;
-            const step = stepFor(count.upcoming, count.total, shape.code);
+            const [x, y] = LABEL_AT[shape.code] ?? [shape.cx, shape.cy];
             return (
               <text
                 key={`label-${shape.code}`}
-                x={shape.cx}
-                y={shape.cy}
+                x={x}
+                y={y}
                 textAnchor="middle"
-                dominantBaseline="middle"
+                dominantBaseline="central"
                 className="pointer-events-none t-mono"
-                fontSize={14}
+                fontSize={22}
                 fontWeight={700}
-                fill={step.text}
+                fill="#ffffff"
+                stroke="var(--void)"
+                strokeWidth={4.5}
+                strokeLinejoin="round"
+                paintOrder="stroke"
               >
                 {count.upcoming}
               </text>
             );
           })}
+
+          {/* The small north-east states can't hold a number, so theirs sit
+              in a column out in the Atlantic, each tied to its state by a
+              leader line. Each one is a link with the same hover card. */}
+          {callouts(counts).map((c) => (
+            <a
+              key={`callout-${c.code}`}
+              href={href(c.code)}
+              aria-label={`${c.name} — ${describe(c.upcoming, c.total)}`}
+              onMouseEnter={() => setActive(c.code)}
+              onMouseLeave={() => setActive(null)}
+              onFocus={() => setActive(c.code)}
+              onBlur={() => setActive(null)}
+              className="cursor-pointer outline-none"
+            >
+              <line
+                x1={c.cx}
+                y1={c.cy}
+                x2={CALLOUT_X - 4}
+                y2={c.y}
+                stroke={active === c.code ? '#ffffff' : 'var(--muted)'}
+                strokeWidth={1}
+              />
+              <circle cx={c.cx} cy={c.cy} r={2} fill="#ffffff" />
+              <text
+                x={CALLOUT_X}
+                y={c.y}
+                dominantBaseline="central"
+                className="t-mono"
+                fontSize={17}
+                fontWeight={700}
+                fill="#ffffff"
+              >
+                <tspan fill={active === c.code ? '#ffffff' : 'var(--muted)'}>{c.code}</tspan> {c.upcoming}
+              </text>
+            </a>
+          ))}
         </svg>
 
         {/* Hover card. Pinned rather than following the cursor, so it
@@ -167,6 +209,40 @@ export function StateMap({
       {showLegend && <Legend filtered={filtered} />}
     </div>
   );
+}
+
+/**
+ * The map's own frame, widened to the right of MAP_VIEWBOX so the
+ * north-east callouts have room. Only the width grows; every coordinate
+ * (venues included) stays in the same space.
+ */
+const [, , VB_W, VB_H] = MAP_VIEWBOX.split(' ').map(Number);
+const VIEWBOX = `0 0 ${VB_W + 45} ${VB_H}`;
+const CALLOUT_X = VB_W - 5;
+
+/** Label spots for states whose geometric centre reads badly. */
+const LABEL_AT: Record<string, [number, number]> = {
+  MI: [688, 205], // lower peninsula, not Lake Michigan
+  FL: [790, 520], // the peninsula, not the panhandle's pull into the Gulf
+  LA: [560, 470],
+  KY: [700, 318],
+  VA: [812, 300],
+  ID: [196, 170],
+  HI: [300, 560],
+};
+
+/** Callout rows for the small states that have events, spaced apart. */
+function callouts(counts: StateCount[]) {
+  const byCode = new Map(counts.map((c) => [c.state, c]));
+  const rows = US_STATES.filter((s) => s.small && (byCode.get(s.code)?.upcoming ?? 0) > 0)
+    .sort((a, b) => a.cy - b.cy)
+    .map((s) => ({ ...s, ...byCode.get(s.code)!, y: 0 }));
+  let prev = 150;
+  for (const r of rows) {
+    r.y = Math.max(r.cy, prev + 22);
+    prev = r.y;
+  }
+  return rows;
 }
 
 /**

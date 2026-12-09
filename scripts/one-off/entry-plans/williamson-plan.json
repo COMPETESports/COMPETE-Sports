@@ -1,0 +1,85 @@
+[
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-07",
+   "2027-01-14",
+   "2027-01-21",
+   "2027-01-28",
+   "2027-02-04",
+   "2027-02-11",
+   "2027-02-18",
+   "2027-02-25",
+   "2027-03-04",
+   "2027-03-11"
+  ],
+  "name": "Winter Coed Volleyball \u2014 Franklin Rec. Division",
+  "venue": "frc",
+  "playoffs": true,
+  "url": "https://www.active.com/franklin-tn/volleyball/volleyball-leagues/winter-coed-volleyball-in-franklin-rec-division-2027",
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": [
+     "b"
+    ]
+   }
+  ],
+  "notes": "Registration is closed (full); listed for the organizer's history. Co-ed recreation 6s on Thursdays, Jan 7 \u2013 Mar 11, 2027, Gymnasium Court 1. Recreation division entered as B. Up to 9 teams; round robin, then a single-elimination tournament. Ages 18+. Weekly nights are inferred from the season dates; Williamson County doesn't publish skip weeks. Fee not shown once registration closed."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-10",
+   "2027-01-17",
+   "2027-01-24",
+   "2027-01-31",
+   "2027-02-07",
+   "2027-02-14",
+   "2027-02-21",
+   "2027-02-28",
+   "2027-03-07",
+   "2027-03-14"
+  ],
+  "name": "Winter Coed Volleyball \u2014 Trinity",
+  "venue": "trinity-tn",
+  "playoffs": true,
+  "url": "https://www.active.com/franklin-tn/volleyball/volleyball-leagues/winter-coed-volleyball-trinity-2027",
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Co-ed 6s on Sunday afternoons, Jan 10 \u2013 Mar 14, 2027, at Trinity Elementary. Up to 9 teams; round robin, then a single-elimination tournament. Ages 18+. Active.com lists the registration at $300 but doesn't say whether that is per team or per player, so the fee is left blank. Skill level not stated. Weekly nights are inferred from the season dates; Williamson County doesn't publish skip weeks."
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-10",
+   "2027-01-17",
+   "2027-01-24",
+   "2027-01-31",
+   "2027-02-07",
+   "2027-02-14",
+   "2027-02-21",
+   "2027-02-28",
+   "2027-03-07",
+   "2027-03-14"
+  ],
+  "name": "Winter Women's Volleyball \u2014 Franklin",
+  "venue": "frc",
+  "playoffs": true,
+  "url": "https://www.active.com/franklin-tn/volleyball/volleyball-classes/winter-women-s-volleyball-franklin-2027",
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "womens-quads",
+    "divisions": []
+   }
+  ],
+  "notes": "Registration is closed (full); listed for the organizer's history. Women's 4s on Sunday afternoons, Jan 10 \u2013 Mar 14, 2027, Gymnasium Court 1. For players with moderate to advanced experience (division left blank: no COMPETE tier stated). Up to 24 teams per division; round robin, then a single-elimination tournament. Ages 18+. Weekly nights are inferred from the season dates; Williamson County doesn't publish skip weeks. Fee not shown once registration closed."
+ }
+]

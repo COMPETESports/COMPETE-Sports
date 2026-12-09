@@ -1416,6 +1416,11 @@ than the pool holds, the rest wait in line; on Supabase's pooler a
 question left waiting could hang, which froze the staff edit page on
 8 Dec. The pool is now 20.
 
+**Callout (map)** — design: a label placed outside a shape that is too
+small to hold it, joined to the shape by a thin leader line. The US map
+uses a column of callouts in the Atlantic for the small north-east states
+(9 Dec 2026).
+
 **Merge (organizers)** — COMPETE: folding a duplicate organizer record into
 the main one. Its events, venues, contacts and notes all move; the
 duplicate is deleted.

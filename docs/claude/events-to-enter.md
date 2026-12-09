@@ -49,7 +49,20 @@ and the Women's Winter 2027 league), Spooky Nook Winter Coed League.
 
 ---
 
-## ⏰ CCA Sports — Indianapolis, IN (14 events)
+## CCA Sports — Indianapolis, IN — ✅ entered 9 Dec as 24 drafts
+
+> **Re-read 9 Dec:** the full listing (https://ccasports.leaguelab.com/leagues?v=upcoming)
+> has **18 winter leagues** (Mon–Thu plus four Sunday leagues, Jan 4 –
+> Mar 7, 2027; Sundays skip Feb 14) and **6 monthly tournaments** at AVC
+> (Jan 8, Feb 5, Mar 5, Apr 9, May 7, Jun 11). The Dec 4 tournament had
+> passed. Fee = team total; deposit and individual price in notes.
+> Divisions (Tom, 9 Dec): Recreational → B, Intermediate → A,
+> Competitive → AA. Playoffs ticked where the listing states a post-season. 12 new
+> venues; Fishers Community Center is pinned to the city (ZIP not
+> confirmed) and The Ark has no street number published. Plan:
+> `scripts/one-off/entry-plans/cca-plan.json`. Table below is the 30 Nov
+> snapshot.
+
 
 Source for all: https://ccasports.leaguelab.com/leagues?loc=7531
 
@@ -86,7 +99,14 @@ Notes:
 
 ---
 
-## Springfield-Greene County Park Board — Springfield, MO (3 events)
+## Springfield-Greene County Park Board — Springfield, MO — ✅ entered 9 Dec as 3 drafts
+
+> **Registration closes Fri Dec 11, 2026.** The 2027 Session 3
+> registration form settles what the page didn't: 7 games, no skip dates;
+> Monday Women's A & B, Thursday Co-ed A & B, Friday Co-ed B & C;
+> high-school (MSHSAA) rules with a libero, so 6s; players 14+. Venue Dan
+> Kinney Family Center (2701 S Blackman Rd), O'Reilly-Tefft named in notes.
+
 
 Source: https://www.parkboard.org/volleyball
 
@@ -107,7 +127,22 @@ Notes:
 
 ---
 
-## LXC Sports & Social Club — Louisville, KY (2 events)
+## LXC Sports & Social Club — Louisville, KY — ✅ entered 9 Dec as 8 drafts
+
+> **Re-read 9 Dec** (lxcsports.leaguelab.com, upcoming): 8 volleyball
+> leagues, all co-ed sand 6s with playoffs. Sunday King Louie's
+> Nov 15 – Jan 17 (already running, entered for the organizer's history,
+> Tom 9 Dec) and Jan 17 – Mar 21; Saturday "R" Place Pub inside court
+> Dec 19 – Feb 13 (Sundays in January, as LXC lists the dates); spring
+> Mon/Tue at "R" Place Pub and Wed/Thu/Fri at King Louie's (Apr – Jun).
+> The "$45/$49" conflict is the deposit to lock in a team ($49 on each
+> listing); the team price comes from the Pricing Tiers line, entered as
+> an early-bird schedule. Divisions: Just For Fun/Social (D) → C or B,
+> Intermediate → A, Experienced (C+) → AA. New venue "R" Place Pub,
+> 9603 Whipps Mill Rd, 40242. King Louie's events use 2319f961 (592 N
+> English Station Rd); the second record 9b493f08 has no events and can
+> be merged. Plan: `entry-plans/lxc-plan.json`.
+
 
 Source (the page shows dates without a year):
 https://lxcsports.leaguelab.com/leagues?v=upcoming
@@ -132,7 +167,15 @@ Notes:
 
 ---
 
-## Williamson County Parks & Recreation — Franklin, TN (3 events)
+## Williamson County Parks & Recreation — Franklin, TN — ✅ entered 9 Dec as 3 drafts
+
+> **Re-read 9 Dec** (Active.com): Thursday co-ed rec 6s at Franklin
+> Recreation Complex and Sunday women's 4s there are both **closed
+> (full)** — entered for history. Sunday co-ed 6s at Trinity Elementary
+> (4410 Murfreesboro Rd, 37067) is open at $300, but the page doesn't say
+> per team or per player, so the fee is blank (ask). Nights inferred
+> weekly from the season dates. Plan: `entry-plans/williamson-plan.json`.
+
 
 Contact for all three: David Polk, 615-790-5792 ext. 2047.
 
@@ -391,6 +434,7 @@ The other 2027 listings are juniors-only (skipped).
 
 | Date | Event | By |
 |---|---|---|
+| 9 Dec 2026 | CCA Sports 24 (18 leagues, 6 tournaments), Springfield-Greene 3, LXC 8 and Williamson County 3 leagues — **drafts** | Claude |
 | 8 Dec 2026 | Waupaca Boatride 8 days (Jul 7–11, 2027) from the 2026 pattern — **drafts**, fees blank | Claude |
 | 8 Dec 2026 | SSOVA 73 days (Dec 19, 2026 – Dec 19, 2027), Hyden Beach 4, Pottstown Rumble 4 — all **drafts**, awaiting Tom's approval | Claude |
 | 30 Nov 2026 | Spooky Nook Winter Adult Coed League (Hamilton OH) — Tue Dec 1 – Feb 9, off Dec 22 | Tom + Claude |

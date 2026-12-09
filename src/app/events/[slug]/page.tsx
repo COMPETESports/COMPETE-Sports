@@ -29,7 +29,8 @@ import { getEventOrganizerLink } from '@/lib/organizer-pages';
 import { GENDER_LABELS } from '@/lib/types';
 import { getSeriesForEvent } from '@/lib/event-series';
 import { SeriesDays } from '@/components/SeriesDays';
-import { PriceSchedule } from '@/components/PriceSchedule';
+import { FeeHeadline, PriceSchedule } from '@/components/PriceSchedule';
+import { noteLines } from '@/lib/note-lines';
 
 export const dynamic = 'force-dynamic';
 
@@ -232,9 +233,15 @@ export default async function EventDetailPage({
           {event.notes && (
             <section className="panel p-5">
               <h2 className="t-kicker mb-3 text-[color:var(--muted)]">From the organizer</h2>
-              <p className="whitespace-pre-line text-sm leading-relaxed text-[color:var(--muted)]">
-                {event.notes}
-              </p>
+              {/* One statement per line (Tom, 9 Dec) — see note-lines.ts. */}
+              <ul className="space-y-2 text-sm leading-relaxed text-[color:var(--ink)]">
+                {noteLines(event.notes).map((line, i) => (
+                  <li key={i} className="flex gap-2.5">
+                    <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--turf)]" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 
@@ -276,9 +283,7 @@ export default async function EventDetailPage({
             <p className="t-kicker text-[color:var(--muted)]">
               {isLeague && !isOpenPlay ? 'Fee for the season' : 'Entry fee'}
             </p>
-            <p className="t-head mt-1 text-2xl text-[color:var(--coral-ink)]">
-              {formatMoney(event.entry_fee_cents, event.fee_basis)}
-            </p>
+            <FeeHeadline event={event} />
             <PriceSchedule event={event} />
 
             <dl className="mt-5 space-y-3 border-t-2 border-[color:var(--line)] pt-4">

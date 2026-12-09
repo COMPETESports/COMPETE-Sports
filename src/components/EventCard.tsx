@@ -55,52 +55,51 @@ export function EventCard({ event, wide = false }: { event: DiscoveryEvent; wide
         ? 'Season over'
         : `Starts ${countdownLabel(event.starts_on).toLowerCase()}`;
 
-  // "Tuesdays · 8 weeks · 7:00 PM · Playoffs · Jan 5 – Feb 23, 2027".
+  // Two lines (Tom, 9 Dec): the shape of the season, then when it runs.
+  //   "Wednesdays · 9 weeks · 6:30 PM · Playoffs"
+  //   "Wed, Nov 4 – Wed, Dec 30, 2026"
   // Only what the organizer stated; any part they did not is left out.
-  const season = isLeague
-    ? [
-        nightsLabel(event.league_days),
-        seasonLine(event),
-        formatDateRange(event.starts_on, event.ends_on),
-      ]
-        .filter(Boolean)
-        .join(' · ')
+  const seasonShape = isLeague
+    ? [nightsLabel(event.league_days), seasonLine(event)].filter(Boolean).join(' · ')
     : '';
+  const seasonDates = isLeague ? formatDateRange(event.starts_on, event.ends_on) : '';
+  const stepNote = priceStepNote(event);
 
   return (
     /* w-full matters: the card is a Link, which sizes to its content unless
-       told otherwise. At three-to-a-row that was invisible; at one-to-a-row
-       the cards stopped short of the column and left a ragged right edge.
+       told otherwise.
 
-       When `wide`, the fee and distance move from a footer strip to a
-       right-hand column, so a full-width card reads left to right — when,
-       what, how much — instead of putting all its text in the left third. */
+       Layout (Tom, 9 Dec): no divider between the details and the price.
+       The price sits top right, the organizer bottom right on every card
+       (wrapping onto a second line rather than running sideways), and the
+       body text is the same off-white as the title so it reads at a glance.
+       On a `wide` card (search results) the right column is part of the
+       same panel; on a narrow card it drops below the details. A minimum
+       height keeps a page of results uniform; leagues may grow past it. */
     <Link
       href={`/events/${event.slug}`}
-      className={`card group flex w-full flex-col p-0 ${
-        wide ? 'sm:flex-row sm:items-stretch' : ''
-      }`}
+      className={`card group flex w-full flex-row items-stretch p-0 ${wide ? 'sm:min-h-[11.5rem]' : 'min-h-[13rem]'}`}
     >
-      <div className="flex flex-1 items-stretch">
-        {/* Date block — the thing a player scans for first. */}
-        <div className="flex w-24 shrink-0 flex-col items-center justify-center border-r-2 border-[color:var(--line)] bg-[color:var(--surface)] py-5">
-          {league?.phase === 'underway' && (
-            <span className="t-mono mb-1 text-[9px] uppercase tracking-[0.15em] text-[color:var(--faint)]">
-              Next night
-            </span>
-          )}
-          <span className="t-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[color:var(--coral-ink)]">
-            {date.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}
+      {/* Date block — the thing a player scans for first. */}
+      <div className="flex w-24 shrink-0 flex-col items-center justify-center border-r-2 border-[color:var(--line)] bg-[color:var(--surface)] py-5">
+        {league?.phase === 'underway' && (
+          <span className="t-mono mb-1 text-[9px] uppercase tracking-[0.15em] text-[color:var(--faint)]">
+            Next night
           </span>
-          <span className="t-head text-4xl leading-none">{date.getUTCDate()}</span>
-          <span className="t-mono mt-1 text-[10px] text-[color:var(--faint)]">
-            {isLeague && (event.league_days?.length ?? 0) > 1
-              ? nightsShort(event.league_days)
-              : date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })}
-          </span>
-        </div>
+        )}
+        <span className="t-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[color:var(--coral-ink)]">
+          {date.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}
+        </span>
+        <span className="t-head text-4xl leading-none">{date.getUTCDate()}</span>
+        <span className="t-mono mt-1 text-[10px] text-[color:var(--faint)]">
+          {isLeague && (event.league_days?.length ?? 0) > 1
+            ? nightsShort(event.league_days)
+            : date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })}
+        </span>
+      </div>
 
-        <div className="min-w-0 flex-1 p-5">
+      <div className={`flex min-w-0 flex-1 flex-col p-5 ${wide ? 'sm:flex-row sm:gap-6' : ''}`}>
+        <div className="min-w-0 flex-1">
           <div className="mb-2 flex flex-wrap items-center gap-1.5">
             {/* Every card names its type, so a tournament reads as plainly as a league. */}
             <span className="chip-accent">{eventTypeLabel[event.event_type] ?? 'Tournament'}</span>
@@ -116,35 +115,39 @@ export function EventCard({ event, wide = false }: { event: DiscoveryEvent; wide
             {event.name}
           </h3>
 
-          <p className="mt-2 text-[15px] leading-snug text-[color:var(--muted)]">{venueLine(event)}</p>
-          {season && (
-            <p className="mt-1 text-sm font-semibold leading-snug text-[color:var(--ink)]">{season}</p>
+          <p className="mt-2 text-[15px] leading-snug text-[color:var(--ink)]">
+            {venueLine(event)}
+            {distance && <span className="text-[color:var(--muted)]"> · {distance}</span>}
+          </p>
+          {seasonShape && (
+            <p className="mt-1 text-sm font-semibold leading-snug text-[color:var(--ink)]">{seasonShape}</p>
           )}
-          <p className="t-mono mt-1 line-clamp-2 text-xs uppercase tracking-wider text-[color:var(--faint)]">
+          {seasonDates && <p className="text-sm leading-snug text-[color:var(--ink)]">{seasonDates}</p>}
+          <p className="t-mono mt-1.5 line-clamp-2 text-xs uppercase tracking-wider text-[color:var(--ink)]">
             {audienceLine(event)}
           </p>
         </div>
-      </div>
 
-      <div
-        className={
-          'mt-auto flex shrink-0 items-center justify-between gap-3 border-t-2 border-[color:var(--line)] px-5 py-3 ' +
-          (wide
-            ? 'sm:mt-0 sm:w-56 sm:flex-col sm:items-end sm:justify-center sm:gap-1.5 sm:border-l-2 sm:border-t-0 sm:text-right'
-            : '')
-        }
-      >
-        <span className={`t-mono font-bold text-[color:var(--coral-ink)] ${wide ? 'text-base' : 'text-sm'}`}>
-          {formatMoney(event.entry_fee_cents, event.fee_basis)}
-          {priceStepNote(event) && (
-            <span className="block text-[10px] font-normal uppercase tracking-wider text-[color:var(--muted)]">
-              {priceStepNote(event)}
+        {/* Price top right, organizer bottom right. */}
+        <div
+          className={`mt-4 flex shrink-0 items-end justify-between gap-3 ${
+            wide ? 'sm:mt-0 sm:w-48 sm:flex-col sm:items-end sm:justify-between sm:text-right' : ''
+          }`}
+        >
+          <span className={`t-mono font-bold text-[color:var(--coral-ink)] ${wide ? 'text-base' : 'text-sm'}`}>
+            {formatMoney(event.entry_fee_cents, event.fee_basis)}
+            {stepNote && (
+              <span className="block text-[10px] font-normal uppercase tracking-wider text-[color:var(--muted)]">
+                {stepNote}
+              </span>
+            )}
+          </span>
+          {event.organizer_name && (
+            <span className="max-w-[12rem] break-words text-right text-xs leading-snug text-[color:var(--ink)]">
+              {event.organizer_name}
             </span>
           )}
-        </span>
-        <span className="t-mono min-w-0 truncate text-xs text-[color:var(--faint)]">
-          {distance ?? event.organizer_name ?? ''}
-        </span>
+        </div>
       </div>
     </Link>
   );

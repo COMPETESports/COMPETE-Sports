@@ -1,0 +1,307 @@
+[
+ {
+  "type": "league",
+  "nights": [
+   "2026-11-15",
+   "2026-11-22",
+   "2026-11-29",
+   "2026-12-06",
+   "2026-12-13",
+   "2026-12-20",
+   "2026-12-27",
+   "2027-01-03",
+   "2027-01-10",
+   "2027-01-17"
+  ],
+  "name": "Sunday Indoor Coed Sand Volleyball @ King Louie's \u2014 Fall/Winter",
+  "venue": "kinglouie",
+  "fee": 79,
+  "fee_basis": "per_player",
+  "url": "https://lxcsports.leaguelab.com/league/107701/details",
+  "start_time": "10:15",
+  "playoffs": true,
+  "tiers": [],
+  "notes": "Season already under way (started Nov 15, 2026); listed for the organizer's history. Indoor sand courts. Divisions: Just For Fun (D, beginner) entered as C; Intermediate (C-) and Intermediate Upper (C) entered as A; Experienced (C+, intermediate/advanced) entered as AA. Ages 18 and up (two divisions list all ages). Games 10:15 AM \u2013 5:00 PM. Co-ed 6s: at most 6 on the court, at least 2 women. 7 regular-season games plus at least 1 tournament game; team shirts, music, champ prizes. Teams lock in a spot with a $49 deposit. Individuals $79.",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-sixes",
+    "divisions": [
+     "c",
+     "a",
+     "aa"
+    ]
+   }
+  ],
+  "end_time": "17:00"
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-17",
+   "2027-01-24",
+   "2027-01-31",
+   "2027-02-07",
+   "2027-02-14",
+   "2027-02-21",
+   "2027-02-28",
+   "2027-03-07",
+   "2027-03-14",
+   "2027-03-21"
+  ],
+  "name": "Sunday Indoor Coed Sand Volleyball @ King Louie's \u2014 Winter/Spring",
+  "venue": "kinglouie",
+  "fee": 79,
+  "fee_basis": "per_player",
+  "url": "https://lxcsports.leaguelab.com/league/109030/details",
+  "start_time": "11:15",
+  "playoffs": true,
+  "tiers": [],
+  "notes": "Indoor sand courts. Divisions: Just For Fun (D, beginner) entered as C; Intermediate (C-) and Intermediate Upper (C) entered as A; Experienced (C+, intermediate/advanced) entered as AA. Ages 18 and up (two divisions list all ages). Games 11:15 AM \u2013 5:15 PM. Co-ed 6s: at most 6 on the court, at least 2 women. 7 regular-season games plus at least 1 tournament game; team shirts, music, champ prizes. Teams lock in a spot with a $49 deposit. The team total isn't published on the listing; individuals $79.",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-sixes",
+    "divisions": [
+     "c",
+     "a",
+     "aa"
+    ]
+   }
+  ],
+  "end_time": "17:15"
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2026-12-19",
+   "2027-01-03",
+   "2027-01-10",
+   "2027-01-17",
+   "2027-01-24",
+   "2027-01-31",
+   "2027-02-06",
+   "2027-02-13"
+  ],
+  "name": "Saturday Coed Sand Volleyball (inside court) @ \"R\" Place Pub",
+  "venue": "rplace",
+  "fee": 349,
+  "fee_basis": "per_team",
+  "url": "https://lxcsports.leaguelab.com/league/105671/details",
+  "start_time": "16:00",
+  "playoffs": true,
+  "tiers": [
+   {
+    "label": "Early bird",
+    "price": 274,
+    "ends_on": "2026-12-16"
+   }
+  ],
+  "notes": "Inside sand court. Plays Saturday Dec 19, then Sundays Jan 3 \u2013 Jan 31, then Saturdays Feb 6 and 13 (as LXC lists the dates). Division: Beginner/Intermediate (entered as B). Ages 18 and up. Start times 4:00, 5:00 and 5:45 PM. Co-ed 6s: at most 6 on the court, at least 2 women. 7 regular-season games plus at least 1 tournament game; team shirts, music, champ prizes. Teams lock in a spot with a $49 deposit. Early bird $274/team through Dec 16, then $349. Individuals $64.",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-sixes",
+    "divisions": [
+     "b"
+    ]
+   }
+  ],
+  "mixed_days": true
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-04-12",
+   "2027-04-19",
+   "2027-04-26",
+   "2027-05-03",
+   "2027-05-10",
+   "2027-05-17",
+   "2027-05-24",
+   "2027-05-31",
+   "2027-06-07"
+  ],
+  "name": "Monday Coed Sand Volleyball @ \"R\" Place Pub",
+  "venue": "rplace",
+  "fee": 379,
+  "fee_basis": "per_team",
+  "url": "https://lxcsports.leaguelab.com/league/107685/details",
+  "start_time": "18:00",
+  "playoffs": true,
+  "tiers": [
+   {
+    "label": "Early bird",
+    "price": 359,
+    "ends_on": "2027-04-05"
+   }
+  ],
+  "notes": "Division: Beginner/Intermediate (entered as B). Ages 18 and up. Games 6:00 \u2013 9:45 PM. Co-ed 6s: at most 6 on the court, at least 2 women. 7 regular-season games plus at least 1 tournament game; team shirts, music, champ prizes. Teams lock in a spot with a $49 deposit. $359/team through Apr 5, then $379. Individuals $69.",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-sixes",
+    "divisions": [
+     "b"
+    ]
+   }
+  ],
+  "end_time": "21:45"
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-04-13",
+   "2027-04-20",
+   "2027-04-27",
+   "2027-05-04",
+   "2027-05-11",
+   "2027-05-18",
+   "2027-05-25",
+   "2027-06-01",
+   "2027-06-08"
+  ],
+  "name": "Tuesday Coed Sand Volleyball @ \"R\" Place Pub",
+  "venue": "rplace",
+  "fee": 379,
+  "fee_basis": "per_team",
+  "url": "https://lxcsports.leaguelab.com/league/107686/details",
+  "start_time": "18:00",
+  "playoffs": true,
+  "tiers": [
+   {
+    "label": "Early bird",
+    "price": 359,
+    "ends_on": "2027-04-06"
+   }
+  ],
+  "notes": "Division: Beginner/Intermediate (entered as B). Ages 18 and up. Games 6:00 \u2013 9:45 PM. Co-ed 6s: at most 6 on the court, at least 2 women. 7 regular-season games plus at least 1 tournament game; team shirts, music, champ prizes. Teams lock in a spot with a $49 deposit. $359/team through Apr 6, then $379. Individuals $64.",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-sixes",
+    "divisions": [
+     "b"
+    ]
+   }
+  ],
+  "end_time": "21:45"
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-04-07",
+   "2027-04-14",
+   "2027-04-21",
+   "2027-04-28",
+   "2027-05-05",
+   "2027-05-12",
+   "2027-05-19",
+   "2027-05-26"
+  ],
+  "name": "Wednesday Coed Sand Volleyball @ King Louie's",
+  "venue": "kinglouie",
+  "fee": 399,
+  "fee_basis": "per_team",
+  "url": "https://lxcsports.leaguelab.com/league/107690/details",
+  "start_time": "18:30",
+  "playoffs": true,
+  "tiers": [
+   {
+    "label": "Early bird",
+    "price": 369,
+    "ends_on": "2027-04-04"
+   }
+  ],
+  "notes": "Divisions: Social (D, beginner/intermediate) entered as B; Intermediate (C-) and Intermediate Upper (C) entered as A. Ages 18 and up (one division lists all ages). Games 6:30 \u2013 9:30 PM. Co-ed 6s: at most 6 on the court, at least 2 women. 7 regular-season games plus at least 1 tournament game; team shirts, music, champ prizes. Teams lock in a spot with a $49 deposit. $369/team through Apr 4, then $399. Individuals $74.",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-sixes",
+    "divisions": [
+     "b",
+     "a"
+    ]
+   }
+  ],
+  "end_time": "21:30"
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-04-08",
+   "2027-04-15",
+   "2027-04-22",
+   "2027-04-29",
+   "2027-05-06",
+   "2027-05-13",
+   "2027-05-20",
+   "2027-05-27",
+   "2027-06-03"
+  ],
+  "name": "Thursday Coed Sand Volleyball @ King Louie's",
+  "venue": "kinglouie",
+  "fee": 399,
+  "fee_basis": "per_team",
+  "url": "https://lxcsports.leaguelab.com/league/107692/details",
+  "start_time": "18:30",
+  "playoffs": true,
+  "tiers": [
+   {
+    "label": "Early bird",
+    "price": 369,
+    "ends_on": "2027-04-01"
+   }
+  ],
+  "notes": "Division: Beginner/Intermediate (entered as B). Ages 18 and up. Games 6:30 \u2013 9:30 PM. Co-ed 6s: at most 6 on the court, at least 2 women. 7 regular-season games plus at least 1 tournament game; team shirts, music, champ prizes. Teams lock in a spot with a $49 deposit. $369/team through Apr 1, then $399.",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-sixes",
+    "divisions": [
+     "b"
+    ]
+   }
+  ],
+  "end_time": "21:30"
+ },
+ {
+  "type": "league",
+  "nights": [
+   "2027-04-09",
+   "2027-04-16",
+   "2027-04-23",
+   "2027-04-30",
+   "2027-05-07",
+   "2027-05-14",
+   "2027-05-21",
+   "2027-05-28",
+   "2027-06-04"
+  ],
+  "name": "Friday Coed Sand Volleyball @ King Louie's",
+  "venue": "kinglouie",
+  "fee": 399,
+  "fee_basis": "per_team",
+  "url": "https://lxcsports.leaguelab.com/league/107689/details",
+  "start_time": "18:30",
+  "playoffs": true,
+  "tiers": [
+   {
+    "label": "Early bird",
+    "price": 369,
+    "ends_on": "2027-04-02"
+   }
+  ],
+  "notes": "Division: Social (D, beginner/intermediate) entered as B. Ages 18 and up (listing also shows all ages). Games 6:30 \u2013 9:30 PM. Co-ed 6s: at most 6 on the court, at least 2 women. 7 regular-season games plus at least 1 tournament game; team shirts, music, champ prizes. Teams lock in a spot with a $49 deposit. $369/team through Apr 2, then $399. Individuals $74.",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-sixes",
+    "divisions": [
+     "b"
+    ]
+   }
+  ],
+  "end_time": "21:30"
+ }
+]
