@@ -105,8 +105,10 @@ export default async function OrganizerPage({ params }: { params: Promise<{ slug
             Upcoming <span>{events.length}</span>
           </h2>
           {events.length ? (
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              {events.map((e) => <EventCard key={e.id} event={e} />)}
+            // One card per row, the same wide card as Find events (Tom,
+            // 9 Dec): two-up cut titles and squeezed the price.
+            <div className="mt-4 grid gap-4">
+              {events.map((e) => <EventCard key={e.id} event={e} wide />)}
             </div>
           ) : (
             <p className="mt-4 text-sm text-[color:var(--muted)]">

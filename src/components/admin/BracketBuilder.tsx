@@ -39,7 +39,7 @@ export interface SubFormatOption {
   registers_as: 'individual' | 'partner';
   requires_surface: string | null;
   requires_gender: string | null;
-  /** 038: false puts it in the searchable "Other" box instead of a chip.
+  /** 038: once split chips from an "Other" box; since 9 Dec all share one search and this only orders matches.
    *  Absent (before 038) counts as common. */
   is_common?: boolean;
 }
@@ -144,16 +144,16 @@ export function BracketBuilder({
       (sf.requires_gender === null || sf.requires_gender === activeGender),
   );
 
-  // Common ones are chips; the rest wait in a search box (Tom, 8 Dec:
-  // "a drop down menu of 'other' sub formats for organizers to search and
-  // choose from"), so the chip row stays short as the list grows.
-  const commonSubs = forContext.filter((sf) => sf.is_common !== false);
-  const otherSubs = forContext.filter((sf) => sf.is_common === false);
-  const pickedOther = otherSubs.find((sf) => sf.slug === subFormat) ?? null;
+  // All sub-formats share one search (Tom, 9 Dec); is_common is no longer
+  // read here. Common ones are listed first in a match.
+  const pickedSub = forContext.find((sf) => sf.slug === subFormat) ?? null;
   const q = otherQuery.trim().toLowerCase();
-  const otherMatches = q
-    ? otherSubs.filter((sf) => sf.name.toLowerCase().includes(q)).slice(0, 8)
-    : otherSubs.slice(0, 8);
+  const subMatches = q
+    ? forContext
+        .filter((sf) => sf.name.toLowerCase().includes(q))
+        .sort((x, y) => Number(y.is_common !== false) - Number(x.is_common !== false))
+        .slice(0, 8)
+    : [];
   const exactMatch = allSubs.some((sf) => sf.name.toLowerCase() === q);
 
   const addNewSub = () => {
@@ -314,32 +314,16 @@ export function BracketBuilder({
           ))}
         </Row>
 
-        {forContext.length > 0 && (
+        {/* One search box for every sub-format (Tom, 9 Dec 2026): surface,
+            gender, format and division cover the common choices, and
+            everything else (KOB, blind draws, gender-blind, age brackets,
+            high-low nets…) is found by typing. The list keeps growing as
+            staff add what organizers run. */}
+        {(forContext.length > 0 || canAddSubFormat) && (
           <Row label="Sub-format">
-            {commonSubs.map((sf) => (
-              <Chip
-                key={sf.slug}
-                on={subFormat === sf.slug}
-                tone="indoor"
-                // Clicking the chosen one clears it. Sub-format is
-                // optional and most brackets have none, so getting back to
-                // none must be as easy as getting to one.
-                onClick={() => setSubFormat(subFormat === sf.slug ? null : sf.slug)}
-              >
-                {sf.name}
-              </Chip>
-            ))}
-            <span className="t-mono self-center pl-1 text-[10px] uppercase tracking-wider text-[color:var(--faint)]">
-              optional
-            </span>
-          </Row>
-        )}
-
-        {(otherSubs.length > 0 || canAddSubFormat) && (
-          <Row label="Other">
-            {pickedOther ? (
+            {pickedSub ? (
               <Chip on tone="indoor" onClick={() => setSubFormat(null)}>
-                {pickedOther.name} ✕
+                {pickedSub.name} ✕
               </Chip>
             ) : (
               <div className="w-full">
@@ -350,17 +334,18 @@ export function BracketBuilder({
                     setOtherQuery(e.target.value);
                     setAddError('');
                   }}
-                  placeholder="Search other sub-formats — gender-blind, age 40+, King & Queen of the Court…"
-                  aria-label="Search other sub-formats"
+                  placeholder="Optional — search: blind draw, King of the Beach, gender-blind, age 40+…"
+                  aria-label="Search sub-formats"
                   className="field mb-1.5 w-full text-sm"
                 />
                 <div className="flex flex-wrap gap-1.5">
-                  {otherMatches.map((sf) => (
-                    <Chip key={sf.slug} on={false} tone="indoor" onClick={() => setSubFormat(sf.slug)}>
-                      {sf.name}
-                    </Chip>
-                  ))}
-                  {q && otherMatches.length === 0 && !canAddSubFormat && (
+                  {q &&
+                    subMatches.map((sf) => (
+                      <Chip key={sf.slug} on={false} tone="indoor" onClick={() => { setSubFormat(sf.slug); setOtherQuery(''); }}>
+                        {sf.name}
+                      </Chip>
+                    ))}
+                  {q && subMatches.length === 0 && !canAddSubFormat && (
                     <span className="text-xs text-[color:var(--faint)]">
                       Not listed — describe it in the notes and we’ll add it.
                     </span>

@@ -120,8 +120,7 @@ export function StateMap({
           })}
 
           {/* Counts, white, at the centre of each state (Tom, 9 Dec 2026).
-              A dark outline drawn under the glyphs keeps white readable on
-              the lightest fills too. LABEL_AT moves a few labels whose
+              LABEL_AT moves a few labels whose
               geometric centre falls in water or on a thin edge. */}
           {US_STATES.map((shape) => {
             const count = byState.get(shape.code);
@@ -135,11 +134,14 @@ export function StateMap({
                 textAnchor="middle"
                 dominantBaseline="central"
                 className="pointer-events-none t-mono"
-                fontSize={22}
-                fontWeight={700}
+                fontSize={14}
+                fontWeight={600}
                 fill="#ffffff"
-                stroke="var(--void)"
-                strokeWidth={4.5}
+                // A thin, half-transparent edge rather than the bold outline
+                // (Tom, 9 Dec: that looked goofy). Without any edge, white
+                // vanishes on the lemon Midwest fills.
+                stroke="rgba(11,7,17,0.55)"
+                strokeWidth={2.5}
                 strokeLinejoin="round"
                 paintOrder="stroke"
               >
@@ -176,8 +178,8 @@ export function StateMap({
                 y={c.y}
                 dominantBaseline="central"
                 className="t-mono"
-                fontSize={17}
-                fontWeight={700}
+                fontSize={12}
+                fontWeight={600}
                 fill="#ffffff"
               >
                 <tspan fill={active === c.code ? '#ffffff' : 'var(--muted)'}>{c.code}</tspan> {c.upcoming}
@@ -239,7 +241,7 @@ function callouts(counts: StateCount[]) {
     .map((s) => ({ ...s, ...byCode.get(s.code)!, y: 0 }));
   let prev = 150;
   for (const r of rows) {
-    r.y = Math.max(r.cy, prev + 22);
+    r.y = Math.max(r.cy, prev + 17);
     prev = r.y;
   }
   return rows;

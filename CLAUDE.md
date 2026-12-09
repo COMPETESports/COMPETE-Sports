@@ -167,10 +167,11 @@ with the last day each applies. `normalise()` swaps in today's price
 (`price-tiers.ts`, Eastern date) so every card and page shows what a
 player would pay today; `PriceSchedule` lists the steps on the event page.
 
-**Sub-formats: common and other** (Tom, 8 Dec 2026; 038). KOB, QOB, the
-blind draws and Shorties are chips; everything else (`is_common = false`)
-is in the bracket builder's searchable "Other" box, and staff can add a
-new one there. A bracket is unique on format + division + sub-format.
+**Sub-formats: one search** (Tom, 9 Dec 2026; superseding 8 Dec's chips +
+"Other"). Every sub-format is found by typing in the bracket builder's
+Sub-format box; `is_common` only orders the matches. Staff can add a new
+one there, and the list is meant to keep growing (High-Low Nets added
+9 Dec for MSOE). A bracket is unique on format + division + sub-format.
 
 **Colour is semantic.** Each playing surface owns a neon hue everywhere it
 appears: beach orange, grass green, indoor blue, turf purple (also the
@@ -449,7 +450,11 @@ are entered too (organizer history). UI round from Tom's feedback: event
 cards (white text, organizer bottom right, no price divider, league on two
 lines), organizer notes as a list (`note-lines.ts`), fee box
 (`FeeHeadline` + table `PriceSchedule`), map counts white and centred
-with north-east callouts (`StateMap.tsx`).
+with north-east callouts (`StateMap.tsx`). Second round the same day:
+one sub-format search, map numbers smaller (14, thin soft edge),
+organizer shares the card's bottom row with the format line so it stays on
+one line, event-page values white with the next night in blue, organizer
+profile lists events one per row.
 
 **Open for 9 Dec:** Tom reviews and gives feedback, then approval of the
 drafts. Merge the two Waupaca organizer

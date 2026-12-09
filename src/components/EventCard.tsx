@@ -64,6 +64,16 @@ export function EventCard({ event, wide = false }: { event: DiscoveryEvent; wide
     : '';
   const seasonDates = isLeague ? formatDateRange(event.starts_on, event.ends_on) : '';
   const stepNote = priceStepNote(event);
+  const price = (
+    <span className={`t-mono block whitespace-nowrap font-bold text-[color:var(--coral-ink)] ${wide ? 'text-base' : 'text-sm'}`}>
+      {formatMoney(event.entry_fee_cents, event.fee_basis)}
+      {stepNote && (
+        <span className="block text-[10px] font-normal uppercase tracking-wider text-[color:var(--muted)]">
+          {stepNote}
+        </span>
+      )}
+    </span>
+  );
 
   return (
     /* w-full matters: the card is a Link, which sizes to its content unless
@@ -98,52 +108,50 @@ export function EventCard({ event, wide = false }: { event: DiscoveryEvent; wide
         </span>
       </div>
 
-      <div className={`flex min-w-0 flex-1 flex-col p-5 ${wide ? 'sm:flex-row sm:gap-6' : ''}`}>
-        <div className="min-w-0 flex-1">
-          <div className="mb-2 flex flex-wrap items-center gap-1.5">
-            {/* Every card names its type, so a tournament reads as plainly as a league. */}
-            <span className="chip-accent">{eventTypeLabel[event.event_type] ?? 'Tournament'}</span>
-            {event.surface_names.map((name, i) => (
-              <span key={name} className={surfaceChip[event.surface_slugs[i]] ?? 'chip-muted'}>
-                {name}
-              </span>
-            ))}
-            <span className="chip-muted">{statusChip}</span>
+      {/* Two bands (Tom, 9 Dec). Top: the details, with the price top right
+          on a wide card. Bottom: the format line on the left and the
+          organizer on the right, sharing one row, so a long organizer name
+          uses the free space beside it and stays on one line unless it
+          truly can't fit. On a narrow card the price joins the bottom band. */}
+      <div className="flex min-w-0 flex-1 flex-col p-5">
+        <div className="flex min-w-0 gap-6">
+          <div className="min-w-0 flex-1">
+            <div className="mb-2 flex flex-wrap items-center gap-1.5">
+              {/* Every card names its type, so a tournament reads as plainly as a league. */}
+              <span className="chip-accent">{eventTypeLabel[event.event_type] ?? 'Tournament'}</span>
+              {event.surface_names.map((name, i) => (
+                <span key={name} className={surfaceChip[event.surface_slugs[i]] ?? 'chip-muted'}>
+                  {name}
+                </span>
+              ))}
+              <span className="chip-muted">{statusChip}</span>
+            </div>
+
+            <h3 className="t-head line-clamp-2 text-lg leading-snug text-[color:var(--ink)] group-hover:text-[color:var(--surf-ink)]">
+              {event.name}
+            </h3>
+
+            <p className="mt-2 text-[15px] leading-snug text-[color:var(--ink)]">
+              {venueLine(event)}
+              {distance && <span className="text-[color:var(--muted)]"> · {distance}</span>}
+            </p>
+            {seasonShape && (
+              <p className="mt-1 text-sm font-semibold leading-snug text-[color:var(--ink)]">{seasonShape}</p>
+            )}
+            {seasonDates && <p className="mt-1.5 text-sm leading-snug text-[color:var(--ink)]">{seasonDates}</p>}
           </div>
 
-          <h3 className="t-head line-clamp-2 text-lg leading-snug text-[color:var(--ink)] group-hover:text-[color:var(--surf-ink)]">
-            {event.name}
-          </h3>
-
-          <p className="mt-2 text-[15px] leading-snug text-[color:var(--ink)]">
-            {venueLine(event)}
-            {distance && <span className="text-[color:var(--muted)]"> · {distance}</span>}
-          </p>
-          {seasonShape && (
-            <p className="mt-1 text-sm font-semibold leading-snug text-[color:var(--ink)]">{seasonShape}</p>
-          )}
-          {seasonDates && <p className="text-sm leading-snug text-[color:var(--ink)]">{seasonDates}</p>}
-          <p className="t-mono mt-1.5 line-clamp-2 text-xs uppercase tracking-wider text-[color:var(--ink)]">
-            {audienceLine(event)}
-          </p>
+          {wide && <div className="hidden shrink-0 text-right sm:block">{price}</div>}
         </div>
 
-        {/* Price top right, organizer bottom right. */}
-        <div
-          className={`mt-4 flex shrink-0 items-end justify-between gap-3 ${
-            wide ? 'sm:mt-0 sm:w-48 sm:flex-col sm:items-end sm:justify-between sm:text-right' : ''
-          }`}
-        >
-          <span className={`t-mono font-bold text-[color:var(--coral-ink)] ${wide ? 'text-base' : 'text-sm'}`}>
-            {formatMoney(event.entry_fee_cents, event.fee_basis)}
-            {stepNote && (
-              <span className="block text-[10px] font-normal uppercase tracking-wider text-[color:var(--muted)]">
-                {stepNote}
-              </span>
-            )}
-          </span>
+        <p className="t-mono mt-1.5 line-clamp-2 text-xs uppercase tracking-wider text-[color:var(--ink)]">
+          {audienceLine(event)}
+        </p>
+
+        <div className="mt-auto flex items-end justify-between gap-4 pt-3">
+          <div className={wide ? 'sm:hidden' : ''}>{price}</div>
           {event.organizer_name && (
-            <span className="max-w-[12rem] break-words text-right text-xs leading-snug text-[color:var(--ink)]">
+            <span className="ml-auto max-w-[70%] text-right text-xs leading-snug text-[color:var(--ink)]">
               {event.organizer_name}
             </span>
           )}

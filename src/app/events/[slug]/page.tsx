@@ -249,7 +249,7 @@ export default async function EventDetailPage({
             <h2 className="t-kicker mb-4 text-[color:var(--muted)]">Where</h2>
             <p className="t-head text-lg">{event.venue_name ?? 'Venue to be announced'}</p>
             {event.address_line && (
-              <p className="mt-1 text-sm leading-relaxed text-[color:var(--muted)]">{event.address_line}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[color:var(--ink)]">{event.address_line}</p>
             )}
             {/* Source addresses usually already carry the city and state, so
                 the second line is only shown when it adds something. */}
@@ -258,7 +258,7 @@ export default async function EventDetailPage({
               event.city &&
               event.address_line.toLowerCase().includes(event.city.toLowerCase())
             ) && (
-              <p className="mt-1 text-sm text-[color:var(--muted)]">
+              <p className="mt-1 text-sm text-[color:var(--ink)]">
                 {[event.city, event.state, event.postal_code].filter(Boolean).join(', ')}
               </p>
             )}
@@ -401,7 +401,7 @@ function Detail({
   return (
     <div>
       <dt className="t-mono text-[10px] uppercase tracking-[0.15em] text-[color:var(--faint)]">{label}</dt>
-      <dd className={`mt-1 ${small ? 'text-sm' : 'text-base'} text-[color:var(--muted)]`}>{value}</dd>
+      <dd className={`mt-1 ${small ? 'text-sm' : 'text-base'} text-[color:var(--ink)]`}>{value}</dd>
     </div>
   );
 }
@@ -445,10 +445,16 @@ function LeagueScheduleSection({
             <li
               key={row.plays_on}
               className={`flex items-baseline justify-between gap-3 py-2 text-sm ${
-                past ? 'text-[color:var(--faint)]' : 'text-[color:var(--muted)]'
+                // White for nights to come, dimmer for nights played, and the
+                // next night in the same blue as the organizer link (Tom, 9 Dec).
+                isNext
+                  ? 'font-semibold text-[color:var(--surf-ink)]'
+                  : past
+                    ? 'text-[color:var(--muted)]'
+                    : 'text-[color:var(--ink)]'
               }`}
             >
-              <span className={row.skipped ? 'line-through' : isNext ? 'font-semibold text-[color:var(--ink)]' : ''}>
+              <span className={row.skipped ? 'line-through' : ''}>
                 {formatDate(row.plays_on, 'short')}
               </span>
               <span className="t-mono text-right text-[11px] uppercase tracking-wider">

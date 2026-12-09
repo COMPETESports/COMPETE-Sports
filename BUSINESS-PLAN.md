@@ -440,7 +440,8 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 8 Dec 2026 | Waupaca Boatride 2027 entered now from the 2026 pattern rather than waiting for spring registration; fees left blank until published | Tom |
 | 9 Dec 2026 | Organizer skill levels map to divisions by default: Recreational → B, Intermediate → A | Tom |
 | 9 Dec 2026 | Events already under way are still entered: they become history on the organizer's profile, which shows prospective partners that COMPETE already holds their data | Tom |
-| 9 Dec 2026 | Event cards: body text in the same off-white as the title, organizer bottom right, no divider beside the price, league shape and date range on separate lines. Organizer notes shown as a list. Map counts white and centred, small north-east states labelled from the Atlantic | Tom |
+| 9 Dec 2026 | **One sub-format search** replaces the common chips + "Other" box: surface, gender, format and division cover the basics; every other sub-format is found by search and the list keeps growing (first new one: High-Low Nets, for MSOE's Friday coed quads) | Tom |
+| 9 Dec 2026 | Event cards in the same off-white as the title, organizer bottom right, no divider beside the price, league shape and date range on separate lines. Organizer notes shown as a list. Map counts white and centred, small north-east states labelled from the Atlantic | Tom |
 | 8 Dec 2026 | Drafts are approved only after Tom's own review and feedback (not approved on 8 Dec) | Tom |
 
 ---
