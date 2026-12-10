@@ -1,5 +1,6 @@
 'use server';
 
+import { payoutProblems, readPayouts, readPrizes } from './payouts';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
@@ -655,6 +656,14 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
     return { ok: false, message: tierProblem, fieldErrors: { price_tiers: tierProblem } };
   }
 
+  // Payouts by bracket and place, and non-cash prizes (039, Tom 10 Dec).
+  const payouts = readPayouts(formData.get('payouts'));
+  const prizes = readPrizes(formData.get('prizes'));
+  const payoutProblem = payoutProblems(payouts);
+  if (payoutProblem) {
+    return { ok: false, message: payoutProblem, fieldErrors: { payouts: payoutProblem } };
+  }
+
 
   if (input.id) {
     const [row] = await sql<{ id: string }[]>`
@@ -779,6 +788,28 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
     }
   }
 
+  // Payouts and prizes (039): replaced wholesale, like the price schedule.
+  let payoutWarning = '';
+  try {
+    await sql`delete from event_payouts where event_id = ${eventId}`;
+    await sql`delete from event_prizes where event_id = ${eventId}`;
+    for (const [i, p] of payouts.entries()) {
+      await sql`
+        insert into event_payouts (event_id, bracket_label, amount_cents, places, sort_order)
+        values (${eventId}, ${p.bracket_label}, ${p.amount_cents}, ${sql.json(p.places as unknown as Parameters<typeof sql.json>[0])}, ${i})`;
+    }
+    for (const [i, p] of prizes.entries()) {
+      await sql`
+        insert into event_prizes (event_id, bracket_label, description, sort_order)
+        values (${eventId}, ${p.bracket_label}, ${p.description}, ${i})`;
+    }
+  } catch (e) {
+    if (payouts.length || prizes.length) {
+      console.error('payouts/prizes save failed', e);
+      payoutWarning = ' Its payouts and prizes were NOT saved — has migration 039 been run?';
+    }
+  }
+
   // A weekend is one event per day (Tom, 8 Dec 2026); the series name
   // ties the days back together. A name that exists joins that series, a
   // new name makes one, and a blank box takes the event out of its series.
@@ -839,7 +870,7 @@ async function persistEvent(formData: FormData, mode: SaveMode): Promise<ActionS
           : 'Created and live on the site.'
         : input.id
           ? 'Updated. Still a draft, so not public yet.'
-          : 'Created as a draft, so not public yet.') + seriesWarning + tierWarning,
+          : 'Created as a draft, so not public yet.') + seriesWarning + tierWarning + payoutWarning,
     saved: { id: eventId, slug: saved?.slug ?? '', status },
   };
 }
@@ -1095,6 +1126,36 @@ export async function setEventStatus(id: string, status: string): Promise<void> 
 
   revalidatePath('/');
   revalidatePath('/admin/events');
+}
+
+/**
+ * Change many events' status at once, from the ticked rows on Admin →
+ * Events (Tom, 10 Dec 2026: approving drafts one by one). Same rules as
+ * setEventStatus: published_at is stamped the first time an event goes
+ * live. Returns how many rows changed.
+ */
+export async function setEventsStatus(ids: string[], status: string): Promise<{ ok: boolean; message: string }> {
+  if (!(await isSignedIn())) return { ok: false, message: 'Sign in first.' };
+  if (!['draft', 'pending', 'approved', 'declined', 'cancelled', 'archived'].includes(status)) {
+    return { ok: false, message: 'Unknown status.' };
+  }
+  const clean = [...new Set((ids ?? []).filter((id) => /^[0-9a-f-]{36}$/i.test(id)))];
+  if (!clean.length) return { ok: false, message: 'Tick at least one event.' };
+  if (clean.length > 500) return { ok: false, message: 'Up to 500 at a time.' };
+
+  const rows = await sql`
+    update events set
+      status = ${status},
+      published_at = case
+        when ${status} = 'approved' and published_at is null then now()
+        else published_at end
+    where id in ${sql(clean)}
+    returning id`;
+
+  revalidatePath('/');
+  revalidatePath('/events');
+  revalidatePath('/admin/events');
+  return { ok: true, message: `${rows.length} ${rows.length === 1 ? 'event' : 'events'} set to ${status}.` };
 }
 
 /** Adds or removes an event from the homepage Featured rail. */

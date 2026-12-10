@@ -798,3 +798,34 @@ export async function getPriceSteps(
     return [];
   }
 }
+
+/**
+ * An event's payouts and prizes (039), in display order. Empty before the
+ * migration has run.
+ */
+export async function getPayoutsAndPrizes(
+  eventId: string,
+): Promise<{ payouts: import('./payouts').Payout[]; prizes: import('./payouts').Prize[] }> {
+  try {
+    const [payouts, prizes] = await Promise.all([
+      sql<{ bracket_label: string | null; amount_cents: number; places: unknown }[]>`
+        select bracket_label, amount_cents, places from event_payouts
+        where event_id = ${eventId} order by sort_order, created_at`,
+      sql<{ bracket_label: string | null; description: string }[]>`
+        select bracket_label, description from event_prizes
+        where event_id = ${eventId} order by sort_order, created_at`,
+    ]);
+    return {
+      payouts: payouts.map((r) => ({
+        bracket_label: r.bracket_label,
+        amount_cents: Number(r.amount_cents),
+        places: (Array.isArray(r.places) ? r.places : typeof r.places === 'string' ? JSON.parse(r.places) : [])
+          .map((p: { place: number; amount_cents: number }) => ({ place: Number(p.place), amount_cents: Number(p.amount_cents) }))
+          .sort((a: { place: number }, b: { place: number }) => a.place - b.place),
+      })),
+      prizes: prizes.map((r) => ({ bracket_label: r.bracket_label, description: r.description })),
+    };
+  } catch {
+    return { payouts: [], prizes: [] };
+  }
+}

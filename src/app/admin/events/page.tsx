@@ -1,3 +1,4 @@
+import { BulkSelectAll, BulkStatusBar } from '@/components/admin/BulkStatus';
 import { today } from '@/lib/dates';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -190,10 +191,15 @@ export default async function AdminEventsPage({
         </button>
       </form>
 
-      <div className="panel mt-5 overflow-x-auto">
+      <BulkStatusBar />
+
+      <div className="panel mt-3 overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead>
             <tr className="border-b-2 border-[color:var(--line)]">
+              <th className="w-10 py-3 pl-4">
+                <BulkSelectAll />
+              </th>
               {(
                 [
                   ['Event', 'name'],
@@ -236,6 +242,15 @@ export default async function AdminEventsPage({
                   : String(row.starts_on).slice(0, 10);
               return (
                 <tr key={row.id} className="border-b border-[color:var(--line)]">
+                  <td className="py-3 pl-4">
+                    <input
+                      type="checkbox"
+                      data-bulk
+                      value={row.id}
+                      aria-label={`Select ${row.name}`}
+                      className="h-4 w-4 accent-[color:var(--surf-ink)]"
+                    />
+                  </td>
                   <td className="px-4 py-3">
                     <Link
                       href={`/admin/events/${row.id}`}
@@ -311,7 +326,7 @@ export default async function AdminEventsPage({
             })}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-[color:var(--faint)]">
+                <td colSpan={8} className="px-4 py-10 text-center text-[color:var(--faint)]">
                   Nothing matches that filter.
                 </td>
               </tr>

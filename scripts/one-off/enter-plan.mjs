@@ -29,7 +29,7 @@ const ids = async (table, slugs) => new Map((await sql`select slug, id from ${sq
 const fmt = await ids('formats', [...new Set(plan.flatMap((e) => e.brackets.map((b) => b.format)))]);
 const div = await ids('divisions', ['open', 'aaa', 'aa', 'a', 'bb', 'bbb', 'b', 'c', 'masters']);
 const surf = await ids('surfaces', ['beach', 'grass', 'indoor', 'turf']);
-const sub = await ids('sub_formats', ['shorties', 'kob', 'qob', 'solo-blind-draw', 'partner-blind-draw', 'age-40-plus', 'age-50-plus', 'age-60-plus', 'gender-blind']);
+const sub = await ids('sub_formats', ['shorties', 'kob', 'qob', 'solo-blind-draw', 'partner-blind-draw', 'age-40-plus', 'age-45-plus', 'age-50-plus', 'age-55-plus', 'age-60-plus', 'age-65-plus', 'gender-blind']);
 for (const e of plan) for (const b of e.brackets) {
   if (b.subFormat && !sub.get(b.subFormat)) throw new Error('unknown sub-format ' + b.subFormat);
   if (!fmt.get(b.format)) throw new Error('unknown format ' + b.format);

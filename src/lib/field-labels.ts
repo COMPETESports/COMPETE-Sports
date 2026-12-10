@@ -22,7 +22,7 @@ export const FIELD_LABELS: Record<string, string> = {
   playoffs: 'Playoffs',
   entry_fee: 'Entry fee',
   fee_basis: 'Fee basis',
-  payout_text: 'Payout / prizes',
+  payout_text: 'Payout notes',
   event_page_url: 'Event / registration page',
   flyer_url: 'Flyer image URL',
   notes: 'Notes shown to players',

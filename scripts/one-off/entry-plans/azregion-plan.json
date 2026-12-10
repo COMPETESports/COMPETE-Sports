@@ -1,0 +1,31 @@
+[
+ {
+  "date": "2026-12-13",
+  "name": "AZ Region Pueblo: Adult Co-ed 6s Volleyball Tournament",
+  "venue": "atomic",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLScV3-zsXKaVMqFeWusajkfa2l4qIq-8MsLE8MVVXCBQNa88Aw/viewform",
+  "fee": 140,
+  "fee_basis": "per_team",
+  "tiers": [
+   {
+    "label": "Pre-registration",
+    "price": 125,
+    "ends_on": "2026-12-12"
+   }
+  ],
+  "start_time": "09:00",
+  "end_time": "16:00",
+  "deadline": "2026-12-10",
+  "suggested": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": [
+     "b"
+    ]
+   }
+  ],
+  "notes": "B-level co-ed 6s: three men and three women, alternating on the court. USA Volleyball co-ed rules. Self-officiated. The winning team gets its entry fee refunded. $125 per team pre-registered; $140 per team on the day. Pre-registration is required; the site director's Facebook post (Dec 6) says walk-ups won't be accepted. 4 to 8 teams; 5 were committed as of Dec 6. Every player needs an Arizona Region membership for insurance: $20 one-event pass (once per season) or $75 full season. No roster or uniform requirements. Runs 9:00 AM \u2013 4:00 PM."
+ }
+]

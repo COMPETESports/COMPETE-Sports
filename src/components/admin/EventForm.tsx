@@ -30,6 +30,8 @@ import type { ParsedListing } from '@/lib/parse-listing';
 import type { SeriesOption } from '@/lib/event-series';
 import { thursdayBefore } from '@/lib/registration-default';
 import { PriceSteps, type PriceStepInput } from './PriceSteps';
+import { PayoutsPrizes, bracketLabels } from './PayoutsPrizes';
+import type { PayoutInput, PrizeInput } from '@/lib/payouts';
 
 const WEEK = [
   { n: 0, short: 'Sun' }, { n: 1, short: 'Mon' }, { n: 2, short: 'Tue' },
@@ -81,6 +83,9 @@ export interface EventFormValues {
   registration_deadline_suggested?: boolean;
   /** Earlier prices (038). The entry fee is the regular price after them. */
   price_tiers?: PriceStepInput[];
+  /** Cash payouts by bracket and place, and non-cash prizes (039). */
+  payouts?: PayoutInput[];
+  prizes?: PrizeInput[];
   /** League only. 0 = Sunday. See 015_league_schedule.sql. */
   league_days: number[];
   league_weeks: string;
@@ -127,6 +132,8 @@ type TextKey = Exclude<
   | 'is_ongoing'
   | 'registration_deadline_suggested'
   | 'price_tiers'
+  | 'payouts'
+  | 'prizes'
 >;
 
 /**
@@ -235,7 +242,7 @@ export function EventForm({
 
   const set = (
     key: keyof EventFormValues,
-    value: string | string[] | number[] | boolean | BracketGroup[] | LeagueDate[] | PriceStepInput[],
+    value: string | string[] | number[] | boolean | BracketGroup[] | LeagueDate[] | PriceStepInput[] | PayoutInput[] | PrizeInput[],
   ) => {
     setV((prev) => ({ ...prev, [key]: value }));
     setAutoFilled((prev) => {
@@ -867,8 +874,19 @@ export function EventForm({
             error={err('price_tiers')}
           />
 
-          <Field label="Payout / prizes" error={err('payout_text')} auto={isAuto('payout_text')}>
-            <input name="payout_text" {...text('payout_text')} className="field" />
+          <PayoutsPrizes
+            payouts={v.payouts ?? []}
+            prizes={v.prizes ?? []}
+            onPayouts={(next) => set('payouts', next)}
+            onPrizes={(next) => set('prizes', next)}
+            brackets={bracketLabels(v.brackets, options.formats, options.subFormats, options.divisions)}
+            error={err('payouts')}
+          />
+
+          {/* The old single box (before 039) stays for anything the rows
+              can't say: "based on 8 teams per division", "70% payback". */}
+          <Field label="Payout notes" error={err('payout_text')} auto={isAuto('payout_text')}>
+            <input name="payout_text" {...text('payout_text')} placeholder="Based on 8 teams per division" className="field" />
           </Field>
         </Section>
         <Section title="Who can play">

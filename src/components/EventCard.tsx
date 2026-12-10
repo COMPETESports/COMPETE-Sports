@@ -148,10 +148,14 @@ export function EventCard({ event, wide = false }: { event: DiscoveryEvent; wide
           {audienceLine(event)}
         </p>
 
-        <div className="mt-auto flex items-end justify-between gap-4 pt-3">
+        {/* flex-wrap + a minimum width on the organizer: when the price and
+            its early-bird note leave too little room (three cards a row), the
+            organizer drops to its own line instead of being squeezed to a
+            letter per line (Tom, 10 Dec). */}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-4 gap-y-1.5 pt-3">
           <div className={wide ? 'sm:hidden' : ''}>{price}</div>
           {event.organizer_name && (
-            <span className="ml-auto max-w-[70%] text-right text-xs leading-snug text-[color:var(--ink)]">
+            <span className="ml-auto min-w-[9rem] max-w-full text-right text-xs leading-snug text-[color:var(--ink)]">
               {event.organizer_name}
             </span>
           )}

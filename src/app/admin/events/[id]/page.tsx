@@ -13,7 +13,8 @@ import {
 import { EventForm } from '@/components/admin/EventForm';
 import { ReviewSubmission } from '@/components/admin/ReviewSubmission';
 import { sql } from '@/lib/db';
-import { getPriceSteps, isDeadlineSuggested } from '@/lib/queries';
+import { getPayoutsAndPrizes, getPriceSteps, isDeadlineSuggested } from '@/lib/queries';
+import { payoutsToInput } from '@/lib/payouts';
 import { listSeriesOptions, seriesNameForEvent, staffSeriesDays } from '@/lib/event-series';
 
 export const dynamic = 'force-dynamic';
@@ -84,6 +85,7 @@ export default async function EditEventPage({
   ]);
   const deadlineSuggested = row.registration_deadline ? await isDeadlineSuggested(id) : false;
   const priceSteps = await getPriceSteps(id);
+  const money = await getPayoutsAndPrizes(id);
 
   return (
     <div className="wrap max-w-3xl py-10">
@@ -192,6 +194,8 @@ export default async function EditEventPage({
           series_name: seriesName,
           registration_deadline_suggested: deadlineSuggested,
           price_tiers: priceSteps,
+          payouts: payoutsToInput(money.payouts),
+          prizes: money.prizes.map((p) => ({ bracket: p.bracket_label ?? '', description: p.description })),
           league_days: row.league_days ?? [],
           league_weeks: row.league_weeks === null ? '' : String(row.league_weeks),
           league_dates: leagueDates,

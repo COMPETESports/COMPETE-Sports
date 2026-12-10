@@ -434,6 +434,8 @@ The other 2027 listings are juniors-only (skipped).
 
 | Date | Event | By |
 |---|---|---|
+| 9 Dec 2026 | Phoenix Snowbird Masters Feb 20–21, 2027 (new organizer AZ VB Masters; new sub-formats Age 45+/55+/65+) and A Very Merry Chucktown Dec 12–13 (from Tom's screenshots) — 4 **drafts** | Claude |
+| 9 Dec 2026 | AZ Region Pueblo Co-ed 6s, Sun Dec 13 (Glendale AZ), from Tom's flyer + Facebook post; new organizer Arizona Region of USA Volleyball — **draft** | Claude |
 | 9 Dec 2026 | CCA Sports 24 (18 leagues, 6 tournaments), Springfield-Greene 3, LXC 8 and Williamson County 3 leagues — **drafts** | Claude |
 | 8 Dec 2026 | Waupaca Boatride 8 days (Jul 7–11, 2027) from the 2026 pattern — **drafts**, fees blank | Claude |
 | 8 Dec 2026 | SSOVA 73 days (Dec 19, 2026 – Dec 19, 2027), Hyden Beach 4, Pottstown Rumble 4 — all **drafts**, awaiting Tom's approval | Claude |

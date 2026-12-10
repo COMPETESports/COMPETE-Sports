@@ -1,0 +1,64 @@
+[
+ {
+  "date": "2026-12-12",
+  "name": "A Very Merry Chucktown 2026 \u2014 Reverse Co-ed 2s",
+  "venue": "gahagan",
+  "url": "https://volleyballlife.com/event/42887",
+  "fee": 30,
+  "fee_basis": "per_player",
+  "check_in_time": "08:30",
+  "deadline": "2026-12-10",
+  "suggested": true,
+  "series": "A Very Merry Chucktown 2026",
+  "brackets": [
+   {
+    "surface": "grass",
+    "format": "reverse-coed-doubles",
+    "divisions": [
+     "bb",
+     "a",
+     "aa",
+     "open"
+    ]
+   }
+  ],
+  "notes": "Saturday: reverse co-ed doubles, divisions BB, A, AA and Open. A juniors 2s division also plays Saturday (not listed here: COMPETE is for adults). Grass doubles, Wilson OPTX ball, AVP rules; AVP membership required. Check-in 8:30 AM. $30 per player, paid by Venmo (@chucktownvolleyball) by Dec 10 or cash at check-in; electronic payments after Dec 10 add a $5 late fee. Registering on volleyballlife.com also charges $2.75 per player ($5.50 per team) in AVP and VBL affiliation fees, separate from the entry fee. Wear your ugliest Christmas or holiday sweater \u2014 prizes for the ugliest. Last Chucktown tournament of the year."
+ },
+ {
+  "date": "2026-12-13",
+  "name": "A Very Merry Chucktown 2026 \u2014 Men's & Women's 2s",
+  "venue": "gahagan",
+  "url": "https://volleyballlife.com/event/42887",
+  "fee": 30,
+  "fee_basis": "per_player",
+  "check_in_time": "08:30",
+  "deadline": "2026-12-10",
+  "suggested": true,
+  "series": "A Very Merry Chucktown 2026",
+  "brackets": [
+   {
+    "surface": "grass",
+    "format": "mens-doubles",
+    "divisions": [
+     "b",
+     "bb",
+     "a",
+     "aa",
+     "open"
+    ]
+   },
+   {
+    "surface": "grass",
+    "format": "womens-doubles",
+    "divisions": [
+     "b",
+     "bb",
+     "a",
+     "aa",
+     "open"
+    ]
+   }
+  ],
+  "notes": "Sunday: men's and women's doubles, divisions B, BB, A, AA and Open. Grass doubles, Wilson OPTX ball, AVP rules; AVP membership required. Check-in 8:30 AM. $30 per player, paid by Venmo (@chucktownvolleyball) by Dec 10 or cash at check-in; electronic payments after Dec 10 add a $5 late fee. Registering on volleyballlife.com also charges $2.75 per player ($5.50 per team) in AVP and VBL affiliation fees, separate from the entry fee. Wear your ugliest Christmas or holiday sweater \u2014 prizes for the ugliest. Last Chucktown tournament of the year."
+ }
+]

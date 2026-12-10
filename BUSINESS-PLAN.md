@@ -442,6 +442,8 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 9 Dec 2026 | Events already under way are still entered: they become history on the organizer's profile, which shows prospective partners that COMPETE already holds their data | Tom |
 | 9 Dec 2026 | **One sub-format search** replaces the common chips + "Other" box: surface, gender, format and division cover the basics; every other sub-format is found by search and the list keeps growing (first new one: High-Low Nets, for MSOE's Friday coed quads) | Tom |
 | 9 Dec 2026 | Event cards in the same off-white as the title, organizer bottom right, no divider beside the price, league shape and date range on separate lines. Organizer notes shown as a list. Map counts white and centred, small north-east states labelled from the Atlantic | Tom |
+| 10 Dec 2026 | **Payouts and prizes are separate** (039): cash payouts per bracket with the pool and its split by place (e.g. $1,000 pot: Men's Open $600 = 1st $400 / 2nd $200; Women's Open $400 = 1st $300 / 2nd $100), total pot added up; non-cash prizes as descriptions per bracket. The old text box stays as "Payout notes" | Tom |
+| 10 Dec 2026 | Staff can change many events' status at once (tick boxes on Admin → Events). Price schedules always show cents so the column lines up | Tom |
 | 8 Dec 2026 | Drafts are approved only after Tom's own review and feedback (not approved on 8 Dec) | Tom |
 
 ---
@@ -531,7 +533,9 @@ its date is moved, with a "moved from" note, rather than left stale.
 | T9 | Check the email preview page (Admin → /admin/email-preview) and a real confirm email | T | Open |
 | T10 | Event series umbrella: group per-day events under one name (Waupaca Boatride 2027; SSOVA's ~70 days) | C | Built and pushed 8 Dec (036) |
 | T11 | Price schedules and "Other" sub-formats: run 038, then `scripts/one-off/after-038.mjs` loads SSOVA's early-bird prices | T + C | ✅ Done 8 Dec: 037 + 038 run, 63 SSOVA schedules, Pottstown deadlines |
-| T12 | Review and approve the 127 drafted events (SSOVA 73, Hyden 4, Pottstown 4, Waupaca 8, CCA 24, Springfield 3, LXC 8, Williamson 3). Hyden's Dec 12 event and Springfield's leagues both close Fri Dec 11 | T | Open — Tom reviewing |
+| T12 | Review and approve the 132 drafted events (SSOVA 73, Hyden 4, Pottstown 4, Waupaca 8, CCA 24, Springfield 3, LXC 8, Williamson 3, AZ Region 1 — Dec 13, Chucktown 2 — Dec 12–13, Snowbird Masters 2). Hyden's Dec 12 event and Springfield's leagues both close Fri Dec 11 | T | Open — Tom reviewing |
+| T14 | Review the ideas from SpikePunk (competitor, reviewed 9 Dec) in `docs/claude/competitors.md`: visible "not confirmed by the organizer" source label + Report-a-problem link, search content (guides, scene pages), brand voice, "I'm going" count, browse-by-state list. Decide which to build | T + C | Open |
+| T15 | Run migration 039 (payouts and prizes) in the Supabase SQL Editor | T | Open |
 | T13 | Waupaca has two organizer records ("Waupaca Boatride", "Waupaca Boatride Volleyball Tournament"): merge? | T | Open |
 
 ### For the lawyer, when engaged
@@ -569,3 +573,4 @@ account (§E). Also: highlights (user video) before that feature is built.
 | 8 Dec 2026 | One-event-per-day rule logged; T10 (event series) added |
 | 8 Dec 2026 | Events entered (81 drafts); SSOVA records merged; "Other" sub-formats and price schedules decided and built (038); T11, T12 added |
 | 8 Dec 2026 | End of session: T11 closed; Waupaca entered (8 drafts), T12 widened to 89, T13 added; edit-page hang fixed (pool 20) |
+| 10 Dec 2026 | Competitor note added (SpikePunk, `docs/claude/competitors.md`); T14 added. Payouts/prizes split (039 written, not yet run), bulk status change, card and price-schedule fixes |

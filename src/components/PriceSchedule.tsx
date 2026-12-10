@@ -2,6 +2,13 @@ import type { DiscoveryEvent } from '@/lib/types';
 import { formatDate } from '@/lib/format';
 import { todayEastern } from '@/lib/price-tiers';
 
+/** "$73.00" — the schedule always shows cents, so its prices line up
+ *  (Tom, 10 Dec: "$46.50, $73.00, $93.00"). */
+function cents(c: number | null | undefined): string {
+  if (c === null || c === undefined) return '—';
+  return `$${(c / 100).toFixed(2)}`;
+}
+
 /** "$45" — whole dollars stay whole. */
 function dollars(cents: number | null | undefined): string {
   if (cents === null || cents === undefined) return '—';
@@ -74,21 +81,23 @@ export function PriceSchedule({ event }: { event: DiscoveryEvent }) {
         {rows.map((r) => (
           <li
             key={r.key}
-            className={`grid grid-cols-[1fr_auto_auto] items-baseline gap-x-3 rounded-md px-2 py-1 ${
+            className={`flex items-baseline justify-between gap-3 rounded-md px-2 py-1.5 ${
               r.now
-                ? 'bg-[color:var(--raised)] font-bold text-[color:var(--ink)] ring-1 ring-[color:var(--coral-ink)]'
+                ? 'bg-[color:var(--raised)] text-[color:var(--ink)] ring-1 ring-[color:var(--coral-ink)]'
                 : r.over
                   ? 'text-[color:var(--faint)] line-through'
                   : 'text-[color:var(--ink)]'
             }`}
           >
-            {/* The outline marks today's row; the headline above names it. */}
+            {/* Label with its date beneath, price on the right edge: every
+                price lines up in one column whatever the label's length
+                (Tom, 10 Dec). The outline marks today's row. */}
             <span className="min-w-0">
-              {r.label}
+              <span className={r.now ? 'font-bold' : ''}>{r.label}</span>
               {r.now && <span className="sr-only"> (current price)</span>}
+              <span className="t-mono block text-xs text-[color:var(--muted)]">{r.when}</span>
             </span>
-            <span className="t-mono tabular-nums">{dollars(r.price)}</span>
-            <span className="t-mono text-xs tabular-nums text-[color:var(--muted)]">{r.when}</span>
+            <span className={`t-mono shrink-0 tabular-nums ${r.now ? 'font-bold' : ''}`}>{cents(r.price)}</span>
           </li>
         ))}
       </ul>

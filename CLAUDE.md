@@ -277,6 +277,7 @@ The ones worth reading, and only when a task needs them:
 - `docs/claude/scheduled-tasks.md` — what runs on its own, and the session
   routines
 - `docs/claude/running-locally.md` — migrations and the dev server
+- `docs/claude/competitors.md` — competitors reviewed (SpikePunk, 9 Dec) and ideas for Tom to review
 - `decisions-locked.md`, `design-system.md`, `dictionary.md`
 
 The SOW PDF is `docs/project-files/COMPETE SOW _ 09.2026.pdf`. It is a
@@ -424,6 +425,20 @@ assurance check** — standing instruction, 15 Nov 2026.
    free, no notifications: what was done, tomorrow's tasks (Tom's and the
    next session's), and the build-progress link.
 
+## State, as of 10 Dec 2026 (mid-session — payouts, bulk status)
+
+**Migration 039 (payouts and prizes) is written, NOT yet run** — Tom
+runs it. Until then the form shows the payout rows but a save with any
+says "NOT saved — has migration 039 been run?". **Next free number is
+040** (player profile round two). Built 10 Dec (uncommitted at time of
+writing): payouts by bracket and place + prizes (`payouts.ts`,
+`PayoutsPrizes.tsx` on the form, `PayoutTable.tsx` on the event page;
+the old box is now "Payout notes"); bulk status change on Admin → Events
+(`BulkStatus.tsx`, `setEventsStatus`); narrow cards wrap the organizer
+below the price; price schedule always shows cents, prices in one
+column. Competitor notes: `docs/claude/competitors.md` (T14). 91 unit
+tests pass.
+
 ## State, as of 8 Dec 2026 (end of session — events, series, price schedules)
 
 **Migrations 001–038 all run** (016 deleted on purpose). **Next is 039**
@@ -444,7 +459,7 @@ deadlines), Waupaca 8 (from the 2026 pattern, fees blank). Entry scripts:
 **9 Dec:** +38 drafts (CCA Sports 24, Springfield-Greene 3, LXC 8,
 Williamson 3); every event on events-to-enter.md is now in. `enter-plan.mjs`
 saves leagues, mixed-weekday seasons (`mixed_days`) and price tiers.
-**127 drafts** await Tom (Hyden Dec 12 and Springfield both close Fri
+**132 drafts** from 8–9 Dec await Tom (148 drafts in the table in all), incl. AZ Region Dec 13, A Very Merry Chucktown Dec 12–13, Phoenix Snowbird Masters Feb 20–21 (Hyden Dec 12 and Springfield both close Fri
 Dec 11). Tom's rules: Recreational → B, Intermediate → A; running events
 are entered too (organizer history). UI round from Tom's feedback: event
 cards (white text, organizer bottom right, no price divider, league on two

@@ -1492,6 +1492,18 @@ else means failure.
 Severity ratings assume worst-case use. Judge by whether our app actually
 uses the affected part.
 
+
+**Payout pool** — one bracket's share of an event's cash payout, with how it
+splits by place ("Men's Doubles · Open: $600 — 1st $400, 2nd $200"). The
+pools add up to the **total pot**. Stored in `event_payouts` (039).
+
+**Prize** — something given rather than cash (backpack, volleyball, merch),
+optionally tied to a bracket. Stored in `event_prizes` (039). Cash goes in
+payouts, everything else in prizes.
+
+**Bulk status** — ticking several events on Admin → Events and setting
+them all to one status (approved, archived…) in one go.
+
 ---
 
 *Ask any time a word isn't here and I'll add it.*

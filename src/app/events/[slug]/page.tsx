@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getEventBySlug, getLeagueSchedule, getNearbyEvents, isDeadlineSuggested } from '@/lib/queries';
+import { getEventBySlug, getLeagueSchedule, getPayoutsAndPrizes, getNearbyEvents, isDeadlineSuggested } from '@/lib/queries';
 import { today } from '@/lib/dates';
 import {
   formatClock,
@@ -30,6 +30,7 @@ import { GENDER_LABELS } from '@/lib/types';
 import { getSeriesForEvent } from '@/lib/event-series';
 import { SeriesDays } from '@/components/SeriesDays';
 import { FeeHeadline, PriceSchedule } from '@/components/PriceSchedule';
+import { PayoutTable } from '@/components/PayoutTable';
 import { noteLines } from '@/lib/note-lines';
 
 export const dynamic = 'force-dynamic';
@@ -71,11 +72,12 @@ export default async function EventDetailPage({
 
   const isLeague = event.event_type === 'league' || event.event_type === 'open_play';
   const isOpenPlay = event.event_type === 'open_play';
-  const [nearby, schedule, series, deadlineSuggested] = await Promise.all([
+  const [nearby, schedule, series, deadlineSuggested, money] = await Promise.all([
     getNearbyEvents(event),
     isLeague ? getLeagueSchedule(event.id) : Promise.resolve([]),
     getSeriesForEvent(event.id),
     event.registration_deadline ? isDeadlineSuggested(event.id) : Promise.resolve(false),
+    getPayoutsAndPrizes(event.id),
   ]);
   const now = today();
   const league = isLeague ? leagueStatus(event.league_nights, now) : null;
@@ -312,9 +314,6 @@ export default async function EventDetailPage({
                   small
                 />
               )}
-              {event.payout_text && (
-                <Detail label="Payout / prizes" value={event.payout_text} small />
-              )}
               {event.organizer_name && (
                 organizerLink ? (
                   <div>
@@ -346,6 +345,9 @@ export default async function EventDetailPage({
               and sends you to their page.
             </p>
           </div>
+
+          {/* Cash payouts and prizes, apart from the fee (039, Tom 10 Dec). */}
+          <PayoutTable payouts={money.payouts} prizes={money.prizes} notes={event.payout_text} />
 
           {organizerLink?.email && (
             <div className="panel p-5">

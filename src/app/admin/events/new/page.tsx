@@ -8,7 +8,8 @@ import { EventForm, type EventFormValues } from '@/components/admin/EventForm';
 import { EMPTY_EVENT as EMPTY } from '@/lib/event-form-empty';
 import { organizerFull, organizerVenues } from '@/lib/organizers-admin';
 import { sql } from '@/lib/db';
-import { getPriceSteps } from '@/lib/queries';
+import { getPayoutsAndPrizes, getPriceSteps } from '@/lib/queries';
+import { payoutsToInput } from '@/lib/payouts';
 import { listSeriesOptions, seriesNameForEvent } from '@/lib/event-series';
 
 export const dynamic = 'force-dynamic';
@@ -104,6 +105,11 @@ export default async function NewEventPage({
       // their early-bird dates. Its dates are checked against the new
       // start date when the copy is saved.
       price_tiers: await getPriceSteps(source.id),
+      // Payouts and prizes carry over too: a weekend's days usually share them.
+      ...(await getPayoutsAndPrizes(source.id).then((m) => ({
+        payouts: payoutsToInput(m.payouts),
+        prizes: m.prizes.map((p) => ({ bracket: p.bracket_label ?? '', description: p.description })),
+      }))),
       league_dates: [],
       status: 'draft',
     };
