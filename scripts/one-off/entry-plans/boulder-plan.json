@@ -1,0 +1,23 @@
+[
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-06"
+  ],
+  "name": "Winter Indoor League — Wednesday Coed 6's",
+  "venue": "ebcc",
+  "fee": 545,
+  "fee_basis": "per_team",
+  "url": "https://bouldercolorado.gov/services/volleyball-adult",
+  "deadline": "2026-12-22",
+  "playoffs": false,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "City of Boulder winter indoor league. Games begin the week of January 4th, 2027 (Wednesday night); the city has not published the season length or game times — schedules are posted one week before the first game. Full-team registration only, $545 per team. Registration opened 11/17 and closes 12/22; a $20 fee applies to teams registering after the deadline. Thursday Women's 6's also runs at the same center. Not part of a team? The city's three recreation centers run drop-in volleyball."
+ }
+]

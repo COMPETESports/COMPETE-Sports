@@ -537,7 +537,7 @@ its date is moved, with a "moved from" note, rather than left stale.
 | T12 | Review and approve the 132 drafted events (SSOVA 73, Hyden 4, Pottstown 4, Waupaca 8, CCA 24, Springfield 3, LXC 8, Williamson 3, AZ Region 1 — Dec 13, Chucktown 2 — Dec 12–13, Snowbird Masters 2). Hyden's Dec 12 event and Springfield's leagues both close Fri Dec 11 | T | Open — Tom reviewing |
 | T14 | Review the ideas from SpikePunk (competitor, reviewed 9 Dec) in `docs/claude/competitors.md`: visible "not confirmed by the organizer" source label + Report-a-problem link, search content (guides, scene pages), brand voice, "I'm going" count, browse-by-state list. Decide which to build | T + C | Open |
 | T15 | Run migration 039 (payouts and prizes) in the Supabase SQL Editor | T | ✅ Done 10 Dec |
-| T16 | Run migration 040 (age divisions) | T | Open |
+| T16 | Run migration 040 (age divisions) | T | ✅ Done 10 Dec |
 | T13 | Waupaca has two organizer records ("Waupaca Boatride", "Waupaca Boatride Volleyball Tournament"): merge? | T | Open |
 
 ### For the lawyer, when engaged

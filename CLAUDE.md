@@ -428,12 +428,17 @@ assurance check** — standing instruction, 15 Nov 2026.
 ## State, as of 10 Dec 2026 (mid-session — payouts, bulk status)
 
 **Migrations 001–039 all run** (039 payouts and prizes, run 10 Dec).
-**040 (age divisions) written, Tom to run**; next free number 041
+**040 (age divisions) run 10 Dec** (18 brackets moved, 0 age sub-formats left); next free number 041
 (player profile round two). Second round 10 Dec: age groups are
 divisions now (`isAgeDivision`, dropdown in the bracket builder; the six
 age sub-formats are moved and deleted by 040); payouts get a Total pot
 calculator (not saved) and × on any place after 1st; "Entry fee
-schedule"; the "adult recreational events only" line removed from the form. Built 10 Dec
+schedule"; the "adult recreational events only" line removed from the form. Map fill (10 Dec): +3 drafts in new states —
+Boulder CO (Wed coed 6s league, first night Jan 6; season length not
+published), Culpeper VA (Sun coed 6s, Feb 7–Mar 21), Manchester IA (Wed
+coed 6s, running). Footer now "COMPETE SPORTS" + "Discover your next
+competition…". Leads not entered (format unstated): La Quinta CA league,
+Palm Desert CA Men's/Women's Open Feb 21, Olympia WA 4v4 leagues. Built 10 Dec
 (committed 59ce6cc): payouts by bracket and place + prizes (`payouts.ts`,
 `PayoutsPrizes.tsx` on the form, `PayoutTable.tsx` on the event page;
 the old box is now "Payout notes"); bulk status change on Admin → Events

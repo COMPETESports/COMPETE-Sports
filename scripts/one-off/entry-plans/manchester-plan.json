@@ -1,0 +1,38 @@
+[
+ {
+  "type": "league",
+  "nights": [
+   "2026-12-02",
+   "2026-12-09",
+   "2026-12-16",
+   "2026-12-23",
+   "2026-12-30",
+   "2027-01-06",
+   "2027-01-13",
+   "2027-01-20",
+   "2027-01-27",
+   "2027-02-03",
+   "2027-02-10",
+   "2027-02-17",
+   "2027-02-24",
+   "2027-03-03",
+   "2027-03-10"
+  ],
+  "name": "Adult Competitive Coed Volleyball League (Wednesdays)",
+  "venue": "manchester-ms",
+  "fee": 175,
+  "fee_basis": "per_team",
+  "url": "https://www.active.com/manchester-ia/volleyball/volleyball-camps/adult-coed-volleyball-2026",
+  "start_time": "19:00",
+  "end_time": "21:00",
+  "playoffs": false,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "City of Manchester Parks & Recreation coed league, Wednesday evenings at the Middle School Gym (1101 Doctor Street), games at 7:00 and 8:00 PM. Six-person teams (3 men / 3 women); a team may play with as few as four. Listed November 18, 2026 – March 10, 2027; games start after Thanksgiving and season length depends on the number of teams, so holiday weeks off are not published. $175 per team, due before the season starts; team registration only, limited to 10 teams. Registration has closed for this season. No team? The city tries to place individual players — call Parks & Recreation. A Monday recreational (less competitive) league also runs at the same gym."
+ }
+]

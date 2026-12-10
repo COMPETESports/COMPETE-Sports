@@ -147,10 +147,11 @@ function SiteFooter() {
       <div className="wrap py-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm">
-            <p className="t-display t-logo text-2xl">COMPETE</p>
+            <p className="t-display t-logo text-2xl">COMPETE SPORTS</p>
+            {/* Tom, 10 Dec 2026. */}
             <p className="mt-2 text-sm leading-relaxed text-white/75">
-              Adult recreational sports, one place to find them. Built for the
-              players who still set an alarm on a Saturday.
+              Discover your next competition. Built for the players who still
+              set an alarm on a weekend.
             </p>
           </div>
           <div className="flex flex-col gap-2 text-sm text-white/75">

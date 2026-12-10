@@ -1,0 +1,30 @@
+[
+ {
+  "type": "league",
+  "nights": [
+   "2027-02-07",
+   "2027-02-14",
+   "2027-02-21",
+   "2027-02-28",
+   "2027-03-07",
+   "2027-03-14",
+   "2027-03-21"
+  ],
+  "name": "Adult Co-ed Volleyball League (18+)",
+  "venue": "culpeper-fh",
+  "fee": 70,
+  "fee_basis": "per_player",
+  "url": "https://www.active.com/culpeper-va/volleyball/volleyball-leagues/volleyball-league-adult-ages-18-2027",
+  "start_time": "14:00",
+  "end_time": "18:00",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Culpeper County Parks & Recreation co-ed 6v6 league for adults 18+, Sundays between 2:00 and 6:00 PM at the Culpeper County Fieldhouse, February 7 – March 21, 2027. Five weeks of regular season play, then an end-of-season tournament. Every game officiated by a certified volleyball official. Teams need at least six players (at least two women), at most 12. Best two of three: games one and two to 25, a third game to 15 (win by two). Everyone registers individually, $70 per player; name your team and captain when registering, or put \"NO TEAM\" to be drafted onto one. Online registration had not opened on 10 Dec 2026. No uniforms provided."
+ }
+]
