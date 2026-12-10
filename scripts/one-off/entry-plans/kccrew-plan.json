@@ -1,0 +1,33 @@
+[
+ {
+  "type": "league",
+  "nights": [
+   "2027-01-17",
+   "2027-01-24",
+   "2027-01-31",
+   "2027-02-07",
+   "2027-02-14",
+   "2027-02-21",
+   "2027-02-28",
+   "2027-03-07"
+  ],
+  "name": "CoEd 6v6 Intermediate Indoor Volleyball \u2014 Hy-Vee Arena (Sundays)",
+  "venue": "hyvee-arena",
+  "fee": null,
+  "fee_basis": "per_team",
+  "url": "https://kccrewleagues.com",
+  "start_time": "18:00",
+  "end_time": "21:00",
+  "playoffs": true,
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-sixes",
+    "divisions": [
+     "a"
+    ]
+   }
+  ],
+  "notes": "KC Crew co-ed 6v6 intermediate indoor league at Hy-Vee Arena, Sundays 6:00\u20139:00 PM, January 17 \u2013 February 28, 2027, with the end-of-season tournament on Sunday, March 7. Fee not published where we could read it; see kccrewleagues.com."
+ }
+]

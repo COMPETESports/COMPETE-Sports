@@ -1,0 +1,19 @@
+[
+ {
+  "date": "2026-12-12",
+  "name": "Santa's Surprise SIXES Tournament",
+  "fee": 30,
+  "fee_basis": "per_player",
+  "start_time": "07:00",
+  "url": "https://www.facebook.com/sandvolleyballlouisville",
+  "venue": "6pack",
+  "brackets": [
+   {
+    "surface": "beach",
+    "format": "coed-sixes",
+    "divisions": []
+   }
+  ],
+  "notes": "Coed sixes with a white-elephant twist: sign up as a coed duo, bring a $10 wrapped gift, and on the day duos are drawn by gift exchange to form teams of six. Two levels: C(+) (players who usually play C sixes, or doubles and quads players who don't often play sixes) and D (players from 6 Pack's D-level leagues). 30 duos per level, 5 teams each. $30 per person plus the gift. Sign up in the Facebook event's Discussion tab with your partner's name and your level; partner TBDs were due December 9."
+ }
+]

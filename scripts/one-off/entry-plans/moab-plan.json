@@ -1,0 +1,20 @@
+[
+ {
+  "date": "2027-01-31",
+  "name": "Coed 4v4 Volleyball Fundraiser Tournament \u2014 Moab",
+  "fee": 100,
+  "fee_basis": "per_team",
+  "start_time": "12:00",
+  "end_time": "19:00",
+  "url": null,
+  "venue": "moab-center-gym",
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-quads",
+    "divisions": []
+   }
+  ],
+  "notes": "Competitive coed 4v4 division. $100 per team. 12:00 PM to about 7:00 PM at the Center Street Gym. A fundraiser for a local player's soccer tournament trip to Phoenix; donations welcome. To register, contact the organizer by phone (on the flyer, posted in the Utah Volleyball Group on Facebook)."
+ }
+]

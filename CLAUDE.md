@@ -445,8 +445,16 @@ gender chips (?g=mens) when an organizer runs 2+ genders. Public
 organizer page: Venues panel replaced by "Find them" digital footprint
 (website, Facebook, Instagram, TikTok, email; `social-links.ts`). Staff
 socials in Digital presence show publicly (a claimed organizer's own win);
-staff email only with "Show this email on their public page" (041 —
-written, Tom to run; next free 042). 97 unit tests. Built 10 Dec
+staff email only with "Show this email on their public page" (041 run
+10 Dec; next free 042; SSOVA's email shown). From Tom's screenshots 10 Dec:
++5 drafts — Lincoln Invitational Feb 27 (Springfield IL), KC Crew Sunday
+coed 6s at Hy-Vee Arena Jan 17–Mar 7, 6 Pack Santa's Sixes Dec 12
+(Louisville), BG New Year Blind Draw Jan 2 (Bowling Green KY), Moab UT
+coed 4v4 Jan 31 (first Utah event). Not entered: Scheels Sports Park winter
+league (night/format unpublished; lead in its organizer notes), Kingdom
+Beach (youth only), STL Sandbar 2027 passes (no session dates; three
+duplicate STL Sandbar organizer records to merge). "Registration opens"
+announcements saved as a revenue idea (BUSINESS-PLAN §4). 97 unit tests. Built 10 Dec
 (committed 59ce6cc): payouts by bracket and place + prizes (`payouts.ts`,
 `PayoutsPrizes.tsx` on the form, `PayoutTable.tsx` on the event page;
 the old box is now "Payout notes"); bulk status change on Admin → Events

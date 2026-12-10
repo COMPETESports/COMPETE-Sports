@@ -179,5 +179,40 @@
     "city": "Manchester",
     "state": "IA",
     "postal_code": "52057"
+  },
+  "scheels-dome": {
+    "name": "Scheels Sports Park — Springfield Clinic Dome",
+    "address_line": "3751 Imagineer Dr",
+    "city": "Springfield",
+    "state": "IL",
+    "postal_code": "62711"
+  },
+  "hyvee-arena": {
+    "name": "Hy-Vee Arena",
+    "address_line": "1800 Genessee St",
+    "city": "Kansas City",
+    "state": "MO",
+    "postal_code": "64102"
+  },
+  "6pack": {
+    "name": "6 Pack Volleyball",
+    "address_line": "4026 S Third St",
+    "city": "Louisville",
+    "state": "KY",
+    "postal_code": "40214"
+  },
+  "south-warren-hs": {
+    "name": "South Warren High School",
+    "address_line": "8140 Nashville Rd",
+    "city": "Bowling Green",
+    "state": "KY",
+    "postal_code": "42101"
+  },
+  "moab-center-gym": {
+    "name": "Center Street Gym",
+    "address_line": "203 E Center St",
+    "city": "Moab",
+    "state": "UT",
+    "postal_code": "84532"
   }
 }

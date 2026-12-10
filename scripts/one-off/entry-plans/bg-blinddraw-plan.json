@@ -1,0 +1,20 @@
+[
+ {
+  "date": "2027-01-02",
+  "name": "BG New Year Blind Draw \u2014 Couples Quads",
+  "fee": 30,
+  "fee_basis": "per_player",
+  "start_time": "09:00",
+  "url": null,
+  "venue": "south-warren-hs",
+  "brackets": [
+   {
+    "surface": "indoor",
+    "format": "coed-quads",
+    "subFormat": "partner-blind-draw",
+    "divisions": []
+   }
+  ],
+  "notes": "Couples quads blind draw: sign up as a couple (one man, one woman); each couple is drawn with another couple to make a team of four. $30 per person ($60 per couple preferred), paid by Venmo \u2014 see the Facebook event \"BG New Year Blind Draw\". First 30 couples (60 players). Start 9:00 AM."
+ }
+]

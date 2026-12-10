@@ -201,6 +201,14 @@ could plausibly arrive:
    player base, sold against an audience COMPETE can prove.
 4. **One paid player subscription**, highly considered. Features, price and
    billing period not defined.
+5. **"Registration opens" announcements** (idea, Tom, 10 Dec 2026). Big
+   events publish a date when registration opens (Pottstown Rumble is the
+   example). A "Coming soon · registration opens Jan 15" listing, and a
+   section of them, lets an organizer promote the event before it can take
+   entries and drive sign-ups on day one; players can follow it and be
+   told when it opens. A natural paid promotion for organizers. Not built;
+   price undecided like everything else. Needs: an "opens on" date on the
+   event, a public section, and (later) a notice to followers on the day.
 
 **Honest arithmetic** (`operating-rhythm.md`, 21 Oct): listing fees of
 $10–20 a year do not reach a full-time income. 1,000 paying organizers at
@@ -447,6 +455,7 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 10 Dec 2026 | **Age groups are divisions** (040): Masters (55+) and Age 40+–65+ chosen from an "Age divisions" dropdown, no longer sub-formats. Price schedule renamed "Entry fee schedule". Payout form gets a Total pot that counts down as brackets are assigned (a calculator; players see the assigned total) | Tom |
 | 10 Dec 2026 | Long organizer schedules: next 3 events as cards, then month by month (collapsed, first month open) as one-line rows; gender chips when an organizer runs several. Month, not season. Footer: COMPETE SPORTS, "Discover your next competition" | Tom |
 | 10 Dec 2026 | Public organizer page shows their **digital footprint** (website, Facebook, Instagram, TikTok, email) instead of venues. Socials are public by nature and show from staff research; an email shows only when staff or the organizer choose to (041) | Tom |
+| 10 Dec 2026 | Revenue idea recorded: **"Registration opens" announcements** — a future-event listing and section that promotes an event before registration opens (e.g. Pottstown Rumble). §4 item 5; not built, no price | Tom |
 | 8 Dec 2026 | Drafts are approved only after Tom's own review and feedback (not approved on 8 Dec) | Tom |
 
 ---
@@ -540,7 +549,7 @@ its date is moved, with a "moved from" note, rather than left stale.
 | T14 | Review the ideas from SpikePunk (competitor, reviewed 9 Dec) in `docs/claude/competitors.md`: visible "not confirmed by the organizer" source label + Report-a-problem link, search content (guides, scene pages), brand voice, "I'm going" count, browse-by-state list. Decide which to build | T + C | Open |
 | T15 | Run migration 039 (payouts and prizes) in the Supabase SQL Editor | T | ✅ Done 10 Dec |
 | T16 | Run migration 040 (age divisions) | T | ✅ Done 10 Dec |
-| T17 | Run migration 041 (public footprint: staff email toggle, TikTok for claimed organizers) | T | Open |
+| T17 | Run migration 041 (public footprint: staff email toggle, TikTok for claimed organizers) | T | ✅ Done 10 Dec |
 | T13 | Waupaca has two organizer records ("Waupaca Boatride", "Waupaca Boatride Volleyball Tournament"): merge? | T | Open |
 
 ### For the lawyer, when engaged
