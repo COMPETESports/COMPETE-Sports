@@ -445,6 +445,7 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 10 Dec 2026 | **Payouts and prizes are separate** (039): cash payouts per bracket with the pool and its split by place (e.g. $1,000 pot: Men's Open $600 = 1st $400 / 2nd $200; Women's Open $400 = 1st $300 / 2nd $100), total pot added up; non-cash prizes as descriptions per bracket. The old text box stays as "Payout notes" | Tom |
 | 10 Dec 2026 | Staff can change many events' status at once (tick boxes on Admin → Events). Price schedules always show cents so the column lines up | Tom |
 | 10 Dec 2026 | **Age groups are divisions** (040): Masters (55+) and Age 40+–65+ chosen from an "Age divisions" dropdown, no longer sub-formats. Price schedule renamed "Entry fee schedule". Payout form gets a Total pot that counts down as brackets are assigned (a calculator; players see the assigned total) | Tom |
+| 10 Dec 2026 | Long organizer schedules: next 3 events as cards, then month by month (collapsed, first month open) as one-line rows; gender chips when an organizer runs several. Month, not season. Footer: COMPETE SPORTS, "Discover your next competition" | Tom |
 | 8 Dec 2026 | Drafts are approved only after Tom's own review and feedback (not approved on 8 Dec) | Tom |
 
 ---

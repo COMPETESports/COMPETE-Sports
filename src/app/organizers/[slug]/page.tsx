@@ -6,6 +6,9 @@ import { getPublicOrganizer, isFollowing } from '@/lib/organizer-pages';
 import { getOrganizerUpcomingEvents } from '@/lib/queries';
 import { displayPhone } from '@/lib/phone';
 import { EventCard } from '@/components/EventCard';
+import { EventRow } from '@/components/EventRow';
+import { GENDER_LABEL, gendersOffered, groupSchedule } from '@/lib/schedule-groups';
+import { today } from '@/lib/dates';
 import { FollowButton } from '@/components/FollowButton';
 import { ShareButton } from '@/components/ShareButton';
 
@@ -39,12 +42,25 @@ export async function generateMetadata({
  * What it never shows: ratings or reviews, comments, anything from the
  * CRM, or an email or phone the organizer has not chosen to show.
  */
-export default async function OrganizerPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function OrganizerPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ g?: string }>;
+}) {
   const { slug } = await params;
+  const { g } = await searchParams;
   const org = await getPublicOrganizer(slug);
   if (!org) notFound();
 
-  const [events, account] = await Promise.all([getOrganizerUpcomingEvents(org.id), currentAccount()]);
+  const [allEvents, account] = await Promise.all([getOrganizerUpcomingEvents(org.id), currentAccount()]);
+  // Gender chips (Tom, 10 Dec): only when the organizer runs more than one.
+  const genders = gendersOffered(allEvents);
+  const gender = g && genders.includes(g) ? g : null;
+  const events = gender ? allEvents.filter((e) => e.genders?.includes(gender)) : allEvents;
+  const todayIso = today();
+  const { next, months } = groupSchedule(events, todayIso);
   const following = account ? await isFollowing(account.id, org.id) : false;
   const where = [org.city, org.state].filter(Boolean).join(', ');
   const pastSeasons = org.seasons;
@@ -104,15 +120,58 @@ export default async function OrganizerPage({ params }: { params: Promise<{ slug
           <h2 className="list-head">
             Upcoming <span>{events.length}</span>
           </h2>
+          {genders.length > 1 && (
+            <nav aria-label="Show events for" className="mt-4 flex flex-wrap gap-2">
+              {[null, ...genders].map((x) => (
+                <Link
+                  key={x ?? 'all'}
+                  href={x ? `/organizers/${org.slug}?g=${x}` : `/organizers/${org.slug}`}
+                  scroll={false}
+                  aria-current={gender === x ? 'true' : undefined}
+                  className={`chip !px-3.5 !py-1 !text-xs ${
+                    gender === x
+                      ? 'border-[color:var(--surf-ink)] bg-[color:var(--raised)] text-[color:var(--surf-ink)]'
+                      : 'border-[color:var(--line-strong)] text-[color:var(--muted)] hover:text-[color:var(--ink)]'
+                  }`}
+                >
+                  {x ? GENDER_LABEL[x] : 'All'}
+                </Link>
+              ))}
+            </nav>
+          )}
           {events.length ? (
-            // One card per row, the same wide card as Find events (Tom,
-            // 9 Dec): two-up cut titles and squeezed the price.
-            <div className="mt-4 grid gap-4">
-              {events.map((e) => <EventCard key={e.id} event={e} wide />)}
-            </div>
+            <>
+              {/* The next few as full cards (one per row, Tom 9 Dec); a long
+                  schedule continues month by month, the first month open
+                  (Tom, 10 Dec: SSOVA lists ~70). */}
+              <div className="mt-4 grid gap-4">
+                {next.map((e) => <EventCard key={e.id} event={e} wide />)}
+              </div>
+              {months.length > 0 && (
+                <div className="mt-8 space-y-3">
+                  <p className="t-kicker text-[color:var(--muted)]">Later</p>
+                  {months.map((m, i) => (
+                    <details key={m.key} open={i === 0} className="panel group">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
+                        <span className="t-head text-lg">{m.label}</span>
+                        <span className="t-mono flex items-center gap-3 text-xs uppercase tracking-wider text-[color:var(--muted)]">
+                          {m.events.length} {m.events.length === 1 ? 'event' : 'events'}
+                          <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
+                        </span>
+                      </summary>
+                      <ul className="divide-y divide-[color:var(--line)] border-t border-[color:var(--line)] px-1 py-1">
+                        {m.events.map((e) => <EventRow key={e.id} event={e} todayIso={todayIso} />)}
+                      </ul>
+                    </details>
+                  ))}
+                </div>
+              )}
+            </>
           ) : (
             <p className="mt-4 text-sm text-[color:var(--muted)]">
-              Nothing upcoming listed right now. Follow to hear when the next one is posted.
+              {gender
+                ? `Nothing ${GENDER_LABEL[gender]} listed right now.`
+                : 'Nothing upcoming listed right now. Follow to hear when the next one is posted.'}
             </p>
           )}
         </section>

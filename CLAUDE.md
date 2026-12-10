@@ -438,7 +438,10 @@ Boulder CO (Wed coed 6s league, first night Jan 6; season length not
 published), Culpeper VA (Sun coed 6s, Feb 7–Mar 21), Manchester IA (Wed
 coed 6s, running). Footer now "COMPETE SPORTS" + "Discover your next
 competition…". Leads not entered (format unstated): La Quinta CA league,
-Palm Desert CA Men's/Women's Open Feb 21, Olympia WA 4v4 leagues. Built 10 Dec
+Palm Desert CA Men's/Women's Open Feb 21, Olympia WA 4v4 leagues. Organizer pages: over 6 upcoming
+events → next 3 as cards, then one collapsible section per month of
+one-line rows (`schedule-groups.ts`, `EventRow.tsx`), first month open;
+gender chips (?g=mens) when an organizer runs 2+ genders. 95 unit tests. Built 10 Dec
 (committed 59ce6cc): payouts by bracket and place + prizes (`payouts.ts`,
 `PayoutsPrizes.tsx` on the form, `PayoutTable.tsx` on the event page;
 the old box is now "Payout notes"); bulk status change on Admin → Events
