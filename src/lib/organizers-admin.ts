@@ -933,6 +933,7 @@ export async function organizerFull(id: string) {
            x.category, x.address, x.postal_code, x.courts, x.offerings,
            x.booking_platform, x.phone, x.email,
            x.instagram, x.facebook, x.tiktok, x.social,
+           coalesce((to_jsonb(x)->>'show_email_public')::boolean, false) as show_email_public,
            x.status_note, x.next_action, x.next_action_on::text,
            x.notes, x.confidence_score, x.verified_at::text, x.last_contacted_at::text,
            x.legacy_status, coalesce(x.needs_review, false) as needs_review,
@@ -989,6 +990,8 @@ export async function saveOrganizerProfile(
   const sports = f.sport_slugs.length ? f.sport_slugs : null;
   const surfaces = f.surface_slugs.length ? f.surface_slugs : null;
 
+  const showEmailPublic = !!f.show_email_public && !!orNull(f.email);
+
   await sql`
     insert into organizer_private (
       organizer_id, category, sport_slugs, surface_slugs, address, postal_code, courts,
@@ -1020,6 +1023,10 @@ export async function saveOrganizerProfile(
       -- CRM form already used.
       verified_at = now(),
       updated_at = now()`;
+
+  // 041: separate, so a save before the migration still goes through.
+  await sql`update organizer_private set show_email_public = ${showEmailPublic} where organizer_id = ${id}`
+    .catch(() => undefined);
 
   revalidatePath(`/admin/organizers/${id}`);
   revalidatePath('/admin/organizers');

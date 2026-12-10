@@ -247,7 +247,7 @@ src/lib/
   organizer-venue-options.ts  which venues to offer once an organizer is picked
   read-flyer.ts        the vision model that reads an event flyer
   crm.ts               RETIRED 9 Nov — reads work, all writes refuse
-supabase/           001 → 040, run in order. 016 is DELETED, not missing —
+supabase/           001 → 041, run in order. 016 is DELETED, not missing —
                     020 superseded it; the gap in the numbering is deliberate.
 docs/claude/        the long-form project docs (moved from claude.ai, 1 Dec)
 docs/project-files/ the SOW PDF
@@ -441,7 +441,12 @@ competition…". Leads not entered (format unstated): La Quinta CA league,
 Palm Desert CA Men's/Women's Open Feb 21, Olympia WA 4v4 leagues. Organizer pages: over 6 upcoming
 events → next 3 as cards, then one collapsible section per month of
 one-line rows (`schedule-groups.ts`, `EventRow.tsx`), first month open;
-gender chips (?g=mens) when an organizer runs 2+ genders. 95 unit tests. Built 10 Dec
+gender chips (?g=mens) when an organizer runs 2+ genders. Public
+organizer page: Venues panel replaced by "Find them" digital footprint
+(website, Facebook, Instagram, TikTok, email; `social-links.ts`). Staff
+socials in Digital presence show publicly (a claimed organizer's own win);
+staff email only with "Show this email on their public page" (041 —
+written, Tom to run; next free 042). 97 unit tests. Built 10 Dec
 (committed 59ce6cc): payouts by bracket and place + prizes (`payouts.ts`,
 `PayoutsPrizes.tsx` on the form, `PayoutTable.tsx` on the event page;
 the old box is now "Payout notes"); bulk status change on Admin → Events

@@ -446,6 +446,7 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 10 Dec 2026 | Staff can change many events' status at once (tick boxes on Admin → Events). Price schedules always show cents so the column lines up | Tom |
 | 10 Dec 2026 | **Age groups are divisions** (040): Masters (55+) and Age 40+–65+ chosen from an "Age divisions" dropdown, no longer sub-formats. Price schedule renamed "Entry fee schedule". Payout form gets a Total pot that counts down as brackets are assigned (a calculator; players see the assigned total) | Tom |
 | 10 Dec 2026 | Long organizer schedules: next 3 events as cards, then month by month (collapsed, first month open) as one-line rows; gender chips when an organizer runs several. Month, not season. Footer: COMPETE SPORTS, "Discover your next competition" | Tom |
+| 10 Dec 2026 | Public organizer page shows their **digital footprint** (website, Facebook, Instagram, TikTok, email) instead of venues. Socials are public by nature and show from staff research; an email shows only when staff or the organizer choose to (041) | Tom |
 | 8 Dec 2026 | Drafts are approved only after Tom's own review and feedback (not approved on 8 Dec) | Tom |
 
 ---
@@ -539,6 +540,7 @@ its date is moved, with a "moved from" note, rather than left stale.
 | T14 | Review the ideas from SpikePunk (competitor, reviewed 9 Dec) in `docs/claude/competitors.md`: visible "not confirmed by the organizer" source label + Report-a-problem link, search content (guides, scene pages), brand voice, "I'm going" count, browse-by-state list. Decide which to build | T + C | Open |
 | T15 | Run migration 039 (payouts and prizes) in the Supabase SQL Editor | T | ✅ Done 10 Dec |
 | T16 | Run migration 040 (age divisions) | T | ✅ Done 10 Dec |
+| T17 | Run migration 041 (public footprint: staff email toggle, TikTok for claimed organizers) | T | Open |
 | T13 | Waupaca has two organizer records ("Waupaca Boatride", "Waupaca Boatride Volleyball Tournament"): merge? | T | Open |
 
 ### For the lawyer, when engaged

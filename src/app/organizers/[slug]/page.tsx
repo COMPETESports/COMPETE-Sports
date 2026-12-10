@@ -9,6 +9,7 @@ import { EventCard } from '@/components/EventCard';
 import { EventRow } from '@/components/EventRow';
 import { GENDER_LABEL, gendersOffered, groupSchedule } from '@/lib/schedule-groups';
 import { today } from '@/lib/dates';
+import { footprint } from '@/lib/social-links';
 import { FollowButton } from '@/components/FollowButton';
 import { ShareButton } from '@/components/ShareButton';
 
@@ -71,11 +72,12 @@ export default async function OrganizerPage({
     org.players_saved > 0 && `${org.players_saved} ${org.players_saved === 1 ? 'player' : 'players'} saved an event`,
   ].filter(Boolean);
 
-  const links = [
-    org.website_url && { href: org.website_url, label: 'Website' },
-    org.instagram_url && { href: org.instagram_url, label: 'Instagram' },
-    org.facebook_url && { href: org.facebook_url, label: 'Facebook' },
-  ].filter((l): l is { href: string; label: string } => !!l);
+  const links = footprint({
+    web: org.website_url,
+    facebook: org.facebook_url,
+    instagram: org.instagram_url,
+    tiktok: org.tiktok_url,
+  });
 
   return (
     <>
@@ -184,38 +186,41 @@ export default async function OrganizerPage({
             </div>
           )}
 
+          {/* Their digital footprint, in place of the venue list (Tom,
+              10 Dec 2026): where players can follow and reach them. */}
           {(links.length > 0 || org.email || org.phone) && (
             <div className="panel p-5">
-              <p className="t-kicker mb-2 text-[color:var(--muted)]">Find them</p>
-              <ul className="grid gap-1.5 text-sm">
+              <p className="t-kicker mb-3 text-[color:var(--muted)]">Find them</p>
+              <ul className="grid gap-2.5 text-sm">
                 {links.map((l) => (
-                  <li key={l.label}>
-                    <a href={l.href} target="_blank" rel="noopener noreferrer nofollow"
-                       className="text-[color:var(--surf-ink)] hover:underline">{l.label} ↗</a>
+                  <li key={l.kind}>
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="group flex items-baseline justify-between gap-3"
+                    >
+                      <span className="text-[color:var(--muted)]">{l.name}</span>
+                      <span className="min-w-0 truncate text-right font-semibold text-[color:var(--surf-ink)] group-hover:underline">
+                        {l.label} ↗
+                      </span>
+                    </a>
                   </li>
                 ))}
                 {org.email && (
-                  <li>
-                    <a href={`mailto:${org.email}`} className="break-all text-[color:var(--surf-ink)] hover:underline">
+                  <li className="flex items-baseline justify-between gap-3">
+                    <span className="text-[color:var(--muted)]">Email</span>
+                    <a href={`mailto:${org.email}`} className="min-w-0 break-all text-right font-semibold text-[color:var(--surf-ink)] hover:underline">
                       {org.email}
                     </a>
                   </li>
                 )}
-                {org.phone && <li className="text-[color:var(--muted)]">{displayPhone(org.phone)}</li>}
-              </ul>
-            </div>
-          )}
-
-          {org.venues.length > 0 && (
-            <div className="panel p-5">
-              <p className="t-kicker mb-2 text-[color:var(--muted)]">Venues</p>
-              <ul className="grid gap-1.5 text-sm">
-                {org.venues.map((v) => (
-                  <li key={v.id}>
-                    <span className="font-semibold">{v.name}</span>
-                    <span className="text-[color:var(--muted)]"> · {v.city}, {v.state}{v.is_home && ' · home'}</span>
+                {org.phone && (
+                  <li className="flex items-baseline justify-between gap-3">
+                    <span className="text-[color:var(--muted)]">Phone</span>
+                    <span className="font-semibold">{displayPhone(org.phone)}</span>
                   </li>
-                ))}
+                )}
               </ul>
             </div>
           )}

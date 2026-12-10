@@ -155,7 +155,8 @@ export async function savePage(_prev: HostState, data: FormData): Promise<HostSt
   const website = cleanUrl(str(data, 'website_url'));
   const instagram = cleanUrl(str(data, 'instagram_url'));
   const facebook = cleanUrl(str(data, 'facebook_url'));
-  if (website === false || instagram === false || facebook === false) {
+  const tiktok = cleanUrl(str(data, 'tiktok_url'));
+  if (website === false || instagram === false || facebook === false || tiktok === false) {
     return { error: 'One of the links doesn’t look right.' };
   }
 
@@ -170,6 +171,7 @@ export async function savePage(_prev: HostState, data: FormData): Promise<HostSt
     websiteUrl: website,
     instagramUrl: instagram,
     facebookUrl: facebook,
+    tiktokUrl: tiktok,
   });
   revalidatePath('/account/host');
   revalidatePath(`/organizers/${org.slug}`);

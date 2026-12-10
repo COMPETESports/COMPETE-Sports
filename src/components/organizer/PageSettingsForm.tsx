@@ -40,6 +40,10 @@ export function PageSettingsForm({ profile }: { profile: OrganizerHome['profile'
         <input name="facebook_url" defaultValue={profile.facebook_url ?? ''} className="field" placeholder="facebook.com/yourclub" />
       </label>
       <label className="grid">
+        <span className="label">TikTok</span>
+        <input name="tiktok_url" defaultValue={profile.tiktok_url ?? ''} className="field" placeholder="tiktok.com/@yourclub" />
+      </label>
+      <label className="grid">
         <span className="label">Email</span>
         <input name="contact_email" type="email" defaultValue={profile.contact_email} className="field" required />
       </label>

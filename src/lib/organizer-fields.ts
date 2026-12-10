@@ -130,6 +130,8 @@ export interface OrganizerProfileForm {
   booking_platform: string;
   phone: string;
   email: string;
+  /** 041: show `email` on the public organizer page. Private by default. */
+  show_email_public?: boolean;
   instagram: string;
   facebook: string;
   tiktok: string;

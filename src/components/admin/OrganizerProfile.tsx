@@ -277,6 +277,18 @@ export function InfoPanel({
           on={(x) => set('booking_platform', x)} hint="LeagueApps, paper, none…" />
         <Field label="Phone" v={form.phone} on={(x) => set('phone', x)} type="tel" />
         <Field label="Email" v={form.email} on={(x) => set('email', x)} type="email" />
+        {/* CRM details stay private unless someone chooses otherwise (041,
+            Tom 10 Dec 2026: SSOVA's published address). */}
+        <label className="flex items-center gap-2 self-end pb-2 text-sm text-[color:var(--muted)]">
+          <input
+            type="checkbox"
+            checked={!!form.show_email_public}
+            onChange={(e) => set('show_email_public', e.target.checked)}
+            disabled={!form.email.trim()}
+            className="h-4 w-4"
+          />
+          Show this email on their public page
+        </label>
       </div>
 
       {/* Looked up rather than typed. Every venue in this database sat

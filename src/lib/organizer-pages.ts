@@ -712,12 +712,13 @@ export interface PublicOrganizer {
   phone: string | null;
   instagram_url: string | null;
   facebook_url: string | null;
+  /** 041. The organizer's own (claimed) link wins over the one staff recorded. */
+  tiktok_url: string | null;
   running_since: number | null;
   events_all_time: number;
   players_saved: number;
   followers: number;
   seasons: { year: number; events: number }[];
-  venues: { id: string; name: string; city: string; state: string; is_home: boolean }[];
 }
 
 /**
@@ -729,7 +730,11 @@ export interface PublicOrganizer {
  * from the CRM is read here.
  */
 export async function getPublicOrganizer(slug: string): Promise<PublicOrganizer | null> {
-  const [row] = await sql<Omit<PublicOrganizer, 'seasons' | 'venues'>[]>`
+  // Digital footprint (041, Tom 10 Dec 2026): socials are public by nature,
+  // so staff-recorded ones show when the organizer hasn't set their own.
+  // Email shows only when someone chose to show it. Before 041 runs, the
+  // older query (no TikTok, no staff email) is used instead.
+  const full = (with041: boolean) => sql<Omit<PublicOrganizer, 'seasons'>[]>`
     select o.id, o.slug, o.name, o.website_url,
            (h.account_id is not null) as managed,
            h.about,
@@ -741,9 +746,12 @@ export async function getPublicOrganizer(slug: string): Promise<PublicOrganizer 
              (select v.state from events e2 join venues v on v.id = e2.venue_id
                where e2.organizer_id = o.id and e2.status in ('approved','archived')
                order by e2.starts_on desc limit 1)) as state,
-           case when h.show_email then h.contact_email end as email,
+           case when h.show_email then h.contact_email
+                ${with041 ? sql`when x.show_email_public then x.email` : sql``} end as email,
            case when h.show_phone then h.contact_phone end as phone,
-           h.instagram_url, h.facebook_url,
+           coalesce(h.instagram_url, x.instagram) as instagram_url,
+           coalesce(h.facebook_url, x.facebook) as facebook_url,
+           ${with041 ? sql`coalesce(h.tiktok_url, x.tiktok)` : sql`x.tiktok`} as tiktok_url,
            (select extract(year from min(e.starts_on))::int from events e
              where e.organizer_id = o.id and e.status in ('approved','archived')) as running_since,
            (select count(*)::int from events e
@@ -753,24 +761,18 @@ export async function getPublicOrganizer(slug: string): Promise<PublicOrganizer 
            (select count(*)::int from organizer_follows f where f.organizer_id = o.id) as followers
       from organizers o
       left join host_profiles h on h.organizer_id = o.id
+      left join organizer_private x on x.organizer_id = o.id
      where o.slug = ${slug}
        and exists (select 1 from events e where e.organizer_id = o.id
                     and e.status in ('approved','archived'))`;
+  const [row] = await full(true).catch(() => full(false));
   if (!row) return null;
   const seasons = await sql<{ year: number; events: number }[]>`
     select extract(year from starts_on)::int as year, count(*)::int as events
       from events
      where organizer_id = ${row.id} and status in ('approved','archived')
      group by 1 order by 1 desc`;
-  const venues = await sql<PublicOrganizer['venues']>`
-    select v.id, v.name, v.city, v.state, ov.is_home
-      from organizer_venues ov join venues v on v.id = ov.venue_id
-     where ov.organizer_id = ${row.id}
-     order by ov.is_home desc,
-              (select count(*) from events e where e.organizer_id = ${row.id} and e.venue_id = v.id) desc,
-              v.name
-     limit 12`;
-  return { ...row, seasons: [...seasons], venues: [...venues] };
+  return { ...row, seasons: [...seasons] };
 }
 
 /**
@@ -810,6 +812,7 @@ export interface OrganizerHome {
     contact_email: string; contact_phone: string | null;
     show_email: boolean; show_phone: boolean;
     instagram_url: string | null; facebook_url: string | null; website_url: string | null;
+    tiktok_url: string | null;
   };
 }
 
@@ -843,7 +846,8 @@ export async function getOrganizerHome(organizerId: string, accountId: string): 
      order by ov.is_home desc, v.name`;
   const [profile] = await sql<OrganizerHome['profile'][]>`
     select h.about, h.city, h.state, h.contact_email, h.contact_phone,
-           h.show_email, h.show_phone, h.instagram_url, h.facebook_url, o.website_url
+           h.show_email, h.show_phone, h.instagram_url, h.facebook_url, o.website_url,
+           to_jsonb(h)->>'tiktok_url' as tiktok_url
       from host_profiles h join organizers o on o.id = h.organizer_id
      where h.organizer_id = ${organizerId} and h.account_id = ${accountId}`;
   return { ...stats, events: [...events], venues: [...venues], profile };
@@ -935,6 +939,7 @@ export interface PageSettings {
   websiteUrl: string | null;
   instagramUrl: string | null;
   facebookUrl: string | null;
+  tiktokUrl?: string | null;
 }
 
 export async function savePageSettings(
@@ -955,4 +960,7 @@ export async function savePageSettings(
       await tx`update organizers set website_url = ${p.websiteUrl} where id = ${organizerId}`;
     }
   });
+  // 041: outside the transaction, so a save before the migration stands.
+  await sql`update host_profiles set tiktok_url = ${p.tiktokUrl ?? null}
+             where account_id = ${accountId} and organizer_id = ${organizerId}`.catch(() => undefined);
 }
