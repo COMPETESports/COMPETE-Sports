@@ -1504,6 +1504,14 @@ payouts, everything else in prizes.
 **Bulk status** — ticking several events on Admin → Events and setting
 them all to one status (approved, archived…) in one go.
 
+
+**Age division** — Masters (55+) and Age 40+ to 65+: divisions about age,
+not skill, picked from the "Age divisions" dropdown in the bracket builder
+(040). Before 10 Dec the ages were sub-formats.
+
+**Entry fee schedule** — the early-bird / regular price steps of an event
+(was "Price schedule").
+
 ---
 
 *Ask any time a word isn't here and I'll add it.*

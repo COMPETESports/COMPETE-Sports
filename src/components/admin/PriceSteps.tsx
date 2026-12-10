@@ -54,7 +54,7 @@ export function PriceSteps({
 
   return (
     <fieldset className="sm:col-span-2">
-      <legend className="label">Price schedule</legend>
+      <legend className="label">Entry fee schedule</legend>
       <p className="mb-2 text-xs text-[color:var(--muted)]">
         {steps.length
           ? `Entry fee above is the regular price, after the last date here. Players always see today’s price.`

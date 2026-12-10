@@ -444,6 +444,7 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 9 Dec 2026 | Event cards in the same off-white as the title, organizer bottom right, no divider beside the price, league shape and date range on separate lines. Organizer notes shown as a list. Map counts white and centred, small north-east states labelled from the Atlantic | Tom |
 | 10 Dec 2026 | **Payouts and prizes are separate** (039): cash payouts per bracket with the pool and its split by place (e.g. $1,000 pot: Men's Open $600 = 1st $400 / 2nd $200; Women's Open $400 = 1st $300 / 2nd $100), total pot added up; non-cash prizes as descriptions per bracket. The old text box stays as "Payout notes" | Tom |
 | 10 Dec 2026 | Staff can change many events' status at once (tick boxes on Admin → Events). Price schedules always show cents so the column lines up | Tom |
+| 10 Dec 2026 | **Age groups are divisions** (040): Masters (55+) and Age 40+–65+ chosen from an "Age divisions" dropdown, no longer sub-formats. Price schedule renamed "Entry fee schedule". Payout form gets a Total pot that counts down as brackets are assigned (a calculator; players see the assigned total) | Tom |
 | 8 Dec 2026 | Drafts are approved only after Tom's own review and feedback (not approved on 8 Dec) | Tom |
 
 ---
@@ -535,7 +536,8 @@ its date is moved, with a "moved from" note, rather than left stale.
 | T11 | Price schedules and "Other" sub-formats: run 038, then `scripts/one-off/after-038.mjs` loads SSOVA's early-bird prices | T + C | ✅ Done 8 Dec: 037 + 038 run, 63 SSOVA schedules, Pottstown deadlines |
 | T12 | Review and approve the 132 drafted events (SSOVA 73, Hyden 4, Pottstown 4, Waupaca 8, CCA 24, Springfield 3, LXC 8, Williamson 3, AZ Region 1 — Dec 13, Chucktown 2 — Dec 12–13, Snowbird Masters 2). Hyden's Dec 12 event and Springfield's leagues both close Fri Dec 11 | T | Open — Tom reviewing |
 | T14 | Review the ideas from SpikePunk (competitor, reviewed 9 Dec) in `docs/claude/competitors.md`: visible "not confirmed by the organizer" source label + Report-a-problem link, search content (guides, scene pages), brand voice, "I'm going" count, browse-by-state list. Decide which to build | T + C | Open |
-| T15 | Run migration 039 (payouts and prizes) in the Supabase SQL Editor | T | Open |
+| T15 | Run migration 039 (payouts and prizes) in the Supabase SQL Editor | T | ✅ Done 10 Dec |
+| T16 | Run migration 040 (age divisions) | T | Open |
 | T13 | Waupaca has two organizer records ("Waupaca Boatride", "Waupaca Boatride Volleyball Tournament"): merge? | T | Open |
 
 ### For the lawyer, when engaged

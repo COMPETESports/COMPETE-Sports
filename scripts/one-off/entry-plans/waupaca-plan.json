@@ -168,20 +168,17 @@
    {
     "surface": "grass",
     "format": "mens-triples",
-    "divisions": [],
-    "subFormat": "age-40-plus"
+    "divisions": ["age-40-plus"]
    },
    {
     "surface": "grass",
     "format": "womens-triples",
-    "divisions": [],
-    "subFormat": "age-40-plus"
+    "divisions": ["age-40-plus"]
    },
    {
     "surface": "grass",
     "format": "mens-triples",
-    "divisions": [],
-    "subFormat": "age-50-plus"
+    "divisions": ["age-50-plus"]
    },
    {
     "surface": "beach",

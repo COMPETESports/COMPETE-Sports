@@ -908,9 +908,6 @@ export function EventForm({
             onChange={(next) => set('brackets', next)}
             error={err('brackets') ?? err('formats') ?? err('divisions')}
           />
-          <p className="t-mono sm:col-span-2 text-[11px] uppercase tracking-wider text-[color:var(--faint)]">
-            COMPETE lists adult recreational events only.
-          </p>
         </Section>
         <Section title="Venue">
           {/* One box for both: our venues first, then Google. Picking a

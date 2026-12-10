@@ -11,7 +11,7 @@
  * label here (shown as "no longer a bracket") rather than vanishing.
  */
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { BracketGroup, DivisionOption, FormatOption, SubFormatOption } from './BracketBuilder';
 import {
   dollarsToCents,
@@ -69,10 +69,18 @@ export function PayoutsPrizes({
   error?: string;
 }) {
   const stored = useMemo(() => payoutsFromInput(payouts), [payouts]);
-  const pot = totalPot(stored);
+  const assigned = totalPot(stored);
+  // The organizer's total pot (Tom, 10 Dec): a calculator only, not saved.
+  // What players see is the sum of the brackets, so nothing unassigned is
+  // ever shown as prize money. Opens at the saved total when editing.
+  const [potText, setPotText] = useState(() => (assigned ? (assigned / 100).toFixed(2) : ''));
+  const pot = dollarsToCents(potText);
+  const left = pot === null ? null : pot - assigned;
 
   const setPayout = (i: number, patch: Partial<PayoutInput>) =>
     onPayouts(payouts.map((p, j) => (j === i ? { ...p, ...patch } : p)));
+  const dropPlace = (i: number, k: number) =>
+    setPayout(i, { places: payouts[i].places.filter((_, j) => j !== k) });
   const setPlace = (i: number, k: number, value: string) => {
     const places = [...payouts[i].places];
     places[k] = value;
@@ -89,9 +97,29 @@ export function PayoutsPrizes({
         <legend className="label">Payouts (cash)</legend>
         <p className="mb-2 text-xs text-[color:var(--muted)]">
           {brackets.length
-            ? 'Pick a bracket, give its share of the pot, then how it splits by place. The total pot adds itself up.'
+            ? 'Enter the total pot, then give each bracket its share and split it by place. The pot counts down as you go.'
             : 'Add the brackets under “Who can play” first; they appear here to choose from.'}
         </p>
+
+        <div className="mb-3 flex flex-wrap items-center gap-3">
+          <label className="flex items-center gap-2 text-sm text-[color:var(--muted)]">
+            Total pot
+            <Money label="Total pot" value={potText} onChange={setPotText} placeholder="1,000.00" />
+          </label>
+          {left !== null && (
+            <span
+              className={`t-mono text-sm ${
+                left < 0 ? 'text-[color:var(--coral-ink)]' : left === 0 ? 'text-[color:var(--surf-ink)]' : 'text-[color:var(--ink)]'
+              }`}
+            >
+              {left === 0
+                ? '✓ All of it assigned'
+                : left > 0
+                  ? `${money(left)} left to assign`
+                  : `${money(-left)} over the pot`}
+            </span>
+          )}
+        </div>
 
         {payouts.length > 0 && (
           <ul className="mb-2 space-y-3">
@@ -99,7 +127,7 @@ export function PayoutsPrizes({
               const amount = dollarsToCents(p.amount);
               const split = p.places.reduce((s, x) => s + (dollarsToCents(x) ?? 0), 0);
               const over = amount !== null && split > amount;
-              const places = p.places.length ? p.places : ['', ''];
+              const places = p.places.length ? p.places : [''];
               const gone = p.bracket && !brackets.includes(p.bracket);
               return (
                 <li key={i} className="border border-[color:var(--line)] p-3">
@@ -134,10 +162,24 @@ export function PayoutsPrizes({
                   </div>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     {places.map((x, k) => (
-                      <label key={k} className="flex items-center gap-1.5 text-xs text-[color:var(--muted)]">
-                        {ordinal(k + 1)}
-                        <Money label={`${ordinal(k + 1)} place, payout ${i + 1}`} value={x} onChange={(v) => setPlace(i, k, v)} small />
-                      </label>
+                      <span key={k} className="flex items-center gap-1.5 text-xs text-[color:var(--muted)]">
+                        <label className="flex items-center gap-1.5">
+                          {ordinal(k + 1)}
+                          <Money label={`${ordinal(k + 1)} place, payout ${i + 1}`} value={x} onChange={(v) => setPlace(i, k, v)} small />
+                        </label>
+                        {/* Any place after 1st can be taken off (Tom, 10 Dec);
+                            the places after it move up one. */}
+                        {k > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => dropPlace(i, k)}
+                            aria-label={`Remove ${ordinal(k + 1)} place from payout ${i + 1}`}
+                            className="px-1 text-base leading-none text-[color:var(--faint)] hover:text-[color:var(--coral-ink)]"
+                          >
+                            ×
+                          </button>
+                        )}
+                      </span>
                     ))}
                     {places.length < 8 && (
                       <button
@@ -168,9 +210,9 @@ export function PayoutsPrizes({
           >
             + Add {payouts.length ? 'another' : 'a'} payout
           </button>
-          {pot > 0 && (
+          {assigned > 0 && (
             <span className="t-mono text-sm text-[color:var(--ink)]">
-              Total pot <b>{money(pot)}</b>
+              Assigned <b>{money(assigned)}</b>
             </span>
           )}
         </div>

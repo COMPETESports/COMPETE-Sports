@@ -76,7 +76,7 @@ export function PriceSchedule({ event }: { event: DiscoveryEvent }) {
 
   return (
     <div className="mt-4">
-      <p className="t-kicker mb-2 text-[color:var(--muted)]">Price schedule</p>
+      <p className="t-kicker mb-2 text-[color:var(--muted)]">Entry fee schedule</p>
       <ul className="space-y-1 text-sm">
         {rows.map((r) => (
           <li

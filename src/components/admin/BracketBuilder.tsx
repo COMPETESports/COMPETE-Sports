@@ -80,6 +80,9 @@ const SIZE_NAMES: Record<number, string> = {
   6: 'Sixes (6v6)',
 };
 
+/** Masters and the age groups (040): offered in a dropdown, not as chips. */
+export const isAgeDivision = (slug: string): boolean => slug === 'masters' || slug.startsWith('age-');
+
 const sizeLabel = (f: FormatOption): string =>
   (f.team_size !== null && SIZE_NAMES[f.team_size]) || f.name;
 
@@ -378,7 +381,7 @@ export function BracketBuilder({
         )}
 
         <Row label="Divisions">
-          {divisions.map((d) => (
+          {divisions.filter((d) => !isAgeDivision(d.slug)).map((d) => (
             <Chip
               key={d.slug}
               on={picked.includes(d.slug)}
@@ -388,6 +391,35 @@ export function BracketBuilder({
               {d.name}
             </Chip>
           ))}
+          {/* Masters and the age groups sit in a dropdown, not as chips
+              (Tom, 10 Dec 2026; migration 040). A picked one shows as a
+              chip beside it, and a click on that chip takes it off. */}
+          {divisions.some((d) => isAgeDivision(d.slug)) && (
+            <select
+              aria-label="Age divisions"
+              value=""
+              onChange={(e) => {
+                if (e.target.value && !picked.includes(e.target.value)) toggleDivision(e.target.value);
+              }}
+              className="field !w-auto !py-1.5 text-sm"
+            >
+              <option value="">Age divisions…</option>
+              {divisions
+                .filter((d) => isAgeDivision(d.slug))
+                .map((d) => (
+                  <option key={d.slug} value={d.slug} disabled={picked.includes(d.slug)}>
+                    {d.name}
+                  </option>
+                ))}
+            </select>
+          )}
+          {divisions
+            .filter((d) => isAgeDivision(d.slug) && picked.includes(d.slug))
+            .map((d) => (
+              <Chip key={d.slug} on tone="beach" onClick={() => toggleDivision(d.slug)}>
+                {d.name} ×
+              </Chip>
+            ))}
         </Row>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">

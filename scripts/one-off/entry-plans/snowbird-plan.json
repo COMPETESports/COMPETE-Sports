@@ -15,62 +15,52 @@
    {
     "surface": "indoor",
     "format": "mens-sixes",
-    "divisions": [],
-    "subFormat": "age-45-plus"
+    "divisions": ["age-45-plus"]
    },
    {
     "surface": "indoor",
     "format": "mens-sixes",
-    "divisions": [],
-    "subFormat": "age-50-plus"
+    "divisions": ["age-50-plus"]
    },
    {
     "surface": "indoor",
     "format": "mens-sixes",
-    "divisions": [],
-    "subFormat": "age-55-plus"
+    "divisions": ["age-55-plus"]
    },
    {
     "surface": "indoor",
     "format": "mens-sixes",
-    "divisions": [],
-    "subFormat": "age-60-plus"
+    "divisions": ["age-60-plus"]
    },
    {
     "surface": "indoor",
     "format": "mens-sixes",
-    "divisions": [],
-    "subFormat": "age-65-plus"
+    "divisions": ["age-65-plus"]
    },
    {
     "surface": "indoor",
     "format": "womens-sixes",
-    "divisions": [],
-    "subFormat": "age-45-plus"
+    "divisions": ["age-45-plus"]
    },
    {
     "surface": "indoor",
     "format": "womens-sixes",
-    "divisions": [],
-    "subFormat": "age-50-plus"
+    "divisions": ["age-50-plus"]
    },
    {
     "surface": "indoor",
     "format": "womens-sixes",
-    "divisions": [],
-    "subFormat": "age-55-plus"
+    "divisions": ["age-55-plus"]
    },
    {
     "surface": "indoor",
     "format": "womens-sixes",
-    "divisions": [],
-    "subFormat": "age-60-plus"
+    "divisions": ["age-60-plus"]
    },
    {
     "surface": "indoor",
     "format": "womens-sixes",
-    "divisions": [],
-    "subFormat": "age-65-plus"
+    "divisions": ["age-65-plus"]
    }
   ],
   "notes": "Saturday: men's and women's 6-on-6. First annual, USA Volleyball sanctioned. Age divisions 45+, 50+, 55+, 60+ and 65+ (players 45\u201380); divisions may be combined depending on registration. Officiated matches. Teams wear uniform tops with numbers and similar shorts. Doors open 7:30 AM, captains' meeting 8:00 AM, play starts 8:30 AM. $300 per team. Individuals can register free on the team finder (AZ VB Masters) to be matched with a team. Refunds: 100% if the event is cancelled; 100% if you withdraw at least 48 hours before; 50% if you withdraw within 48 hours."
@@ -91,32 +81,27 @@
    {
     "surface": "indoor",
     "format": "coed-sixes",
-    "divisions": [],
-    "subFormat": "age-45-plus"
+    "divisions": ["age-45-plus"]
    },
    {
     "surface": "indoor",
     "format": "coed-sixes",
-    "divisions": [],
-    "subFormat": "age-50-plus"
+    "divisions": ["age-50-plus"]
    },
    {
     "surface": "indoor",
     "format": "coed-sixes",
-    "divisions": [],
-    "subFormat": "age-55-plus"
+    "divisions": ["age-55-plus"]
    },
    {
     "surface": "indoor",
     "format": "coed-sixes",
-    "divisions": [],
-    "subFormat": "age-60-plus"
+    "divisions": ["age-60-plus"]
    },
    {
     "surface": "indoor",
     "format": "coed-sixes",
-    "divisions": [],
-    "subFormat": "age-65-plus"
+    "divisions": ["age-65-plus"]
    }
   ],
   "notes": "Sunday: co-ed 6-on-6, 3 men and 3 women. First annual, USA Volleyball sanctioned. Age divisions 45+, 50+, 55+, 60+ and 65+ (players 45\u201380); divisions may be combined depending on registration. Officiated matches. Teams wear uniform tops with numbers and similar shorts. Doors open 7:30 AM, captains' meeting 8:00 AM, play starts 8:30 AM. $300 per team. Individuals can register free on the team finder (AZ VB Masters) to be matched with a team. Refunds: 100% if the event is cancelled; 100% if you withdraw at least 48 hours before; 50% if you withdraw within 48 hours."

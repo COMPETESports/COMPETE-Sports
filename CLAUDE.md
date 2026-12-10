@@ -86,7 +86,7 @@ npm run data:history  && npm run db:seed:history # 2022-24 archive
 | **Surface** | Beach · Grass · Turf · Indoor |
 | **Format** | Doubles (2v2) · Triples or Trips (3v3) · Quads (4v4) · Sixes (6v6) · Blind Draw |
 | **Gender** | Men's · Women's · Co-ed · Reverse Co-ed |
-| **Division** | Open · AAA · AA · A · BBB · BB · B · Masters (55+) |
+| **Division** | Open · AAA · AA · A · BBB · BB · B · C, plus age divisions in a dropdown: Masters (55+), Age 40+ / 45+ / 50+ / 55+ / 60+ / 65+ (040) |
 
 **"Division" means the competitive skill tier.** Gender is a separate axis.
 An earlier pass renamed the UI to "Skill level" on the reasoning that
@@ -247,7 +247,7 @@ src/lib/
   organizer-venue-options.ts  which venues to offer once an organizer is picked
   read-flyer.ts        the vision model that reads an event flyer
   crm.ts               RETIRED 9 Nov — reads work, all writes refuse
-supabase/           001 → 038, run in order. 016 is DELETED, not missing —
+supabase/           001 → 040, run in order. 016 is DELETED, not missing —
                     020 superseded it; the gap in the numbering is deliberate.
 docs/claude/        the long-form project docs (moved from claude.ai, 1 Dec)
 docs/project-files/ the SOW PDF
@@ -427,11 +427,14 @@ assurance check** — standing instruction, 15 Nov 2026.
 
 ## State, as of 10 Dec 2026 (mid-session — payouts, bulk status)
 
-**Migration 039 (payouts and prizes) is written, NOT yet run** — Tom
-runs it. Until then the form shows the payout rows but a save with any
-says "NOT saved — has migration 039 been run?". **Next free number is
-040** (player profile round two). Built 10 Dec (uncommitted at time of
-writing): payouts by bracket and place + prizes (`payouts.ts`,
+**Migrations 001–039 all run** (039 payouts and prizes, run 10 Dec).
+**040 (age divisions) written, Tom to run**; next free number 041
+(player profile round two). Second round 10 Dec: age groups are
+divisions now (`isAgeDivision`, dropdown in the bracket builder; the six
+age sub-formats are moved and deleted by 040); payouts get a Total pot
+calculator (not saved) and × on any place after 1st; "Entry fee
+schedule"; the "adult recreational events only" line removed from the form. Built 10 Dec
+(committed 59ce6cc): payouts by bracket and place + prizes (`payouts.ts`,
 `PayoutsPrizes.tsx` on the form, `PayoutTable.tsx` on the event page;
 the old box is now "Payout notes"); bulk status change on Admin → Events
 (`BulkStatus.tsx`, `setEventsStatus`); narrow cards wrap the organizer
