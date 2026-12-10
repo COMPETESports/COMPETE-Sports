@@ -40,22 +40,22 @@ Nothing is charged at launch, and pricing is held until after launch and tractio
 payments. It links out to whatever the organizer already uses. That is a
 sequencing choice, not a permanent limit (§6).
 
-**Where it stands (live site, read 7 Dec 2026, 10:52 PM Central):**
+**Where it stands (live site, read 10 Dec 2026, 4:02 PM Central):**
 
 | | |
 |---|---|
-| Upcoming events listed | **59**, in 14 states |
-| Events in 2027 | **28** |
-| Events, all seasons (incl. 2022–24 archive) | 598 |
-| Organizations in the CRM | 1,582 (108 with a listed event) |
-| Venues | 193 (72 with an exact map pin) |
+| Upcoming events listed | **138**, in 17 states (63 more waiting as drafts) |
+| Events in 2027 | **107** |
+| Events, all seasons (incl. 2022–24 archive) | 693 |
+| Organizations in the CRM | 1,591 (111 with a listed event) |
+| Venues | 221 (72 with an exact map pin) |
 | Player accounts | Test accounts only (Tom, Skylar). Skylar's account was closed and she re-registered with the same email, 7 Dec |
 
 **Launch is defined as three things** (decided 31 Oct 2026):
 
-| | Status, 7 Dec |
+| | Status, 10 Dec |
 |---|---|
-| 1. 2027 events in the database | 🟡 28 so far — spring/summer still thin |
+| 1. 2027 events in the database | 🟡 107 listed — spring/summer still thin; goal: one event in every state |
 | 2. joincompete.com pointed at the site | ✅ Live |
 | 3. Lawyer review of privacy policy and terms finished | 🔴 Not started — counsel not yet engaged |
 
@@ -588,3 +588,4 @@ account (§E). Also: highlights (user video) before that feature is built.
 | 8 Dec 2026 | Events entered (81 drafts); SSOVA records merged; "Other" sub-formats and price schedules decided and built (038); T11, T12 added |
 | 8 Dec 2026 | End of session: T11 closed; Waupaca entered (8 drafts), T12 widened to 89, T13 added; edit-page hang fixed (pool 20) |
 | 10 Dec 2026 | Competitor note added (SpikePunk, `docs/claude/competitors.md`); T14 added. Payouts/prizes split (039 written, not yet run), bulk status change, card and price-schedule fixes |
+| 10 Dec 2026 | 039, 040, 041 run. Age divisions, payouts Total pot, organizer schedules by month, digital footprint on organizer pages. Map fill: +8 drafts (CO, VA, IA, UT new). Rules: organizer skill words → divisions; general emails shown publicly. Revenue idea 5 ("Registration opens"). §1 numbers re-read |

@@ -148,6 +148,18 @@ Short version — do not rebuild these without Tom reopening them:
 - Where a control fires, record what it did, at the time it did it — do not
   infer it later from state.
 
+**Organizer skill words → divisions** (Tom, 10 Dec 2026; replaces the
+9 Dec rule). When an organizer only says competitive / intermediate /
+recreational: Competitive or Power → **Open**; Intermediate (alone) or
+High intermediate → **A**; Low intermediate → **BB**; Recreation(al) →
+**B**. A stated division (AA, BB…) always wins.
+
+**Organizer emails on public pages** (Tom, 10 Dec 2026): a general address
+with no person's name in it (info@, questions@, director@, a club-name
+Gmail) is shown — tick "Show this email on their public page". An address
+with a person's name (bob@, david.polk@) stays private unless Tom says
+otherwise. Phones stay private.
+
 **One event per day** (Tom, 8 Dec 2026). A tournament weekend or festival
 is entered as one event per day, because each day has its own offerings and
 players register by day (SSOVA: men's/women's Saturday, coed Sunday). Use
@@ -425,7 +437,15 @@ assurance check** — standing instruction, 15 Nov 2026.
    free, no notifications: what was done, tomorrow's tasks (Tom's and the
    next session's), and the build-progress link.
 
-## State, as of 10 Dec 2026 (mid-session — payouts, bulk status)
+## State, as of 10 Dec 2026 (end of session — payouts, ages, organizer pages, map fill)
+
+**Live 10 Dec 4:02 PM Central (/api/stats):** 138 upcoming in 17 states,
+107 in 2027, 693 all seasons, 1,591 orgs (111 listed), 221 venues. **63
+drafts** await Tom's approval (7 start within 3 days: Chucktown Dec
+12–13, Hyden Dec 12, 6 Pack Dec 12…). Migrations 001–041 all run; next
+free **042**. Moab's "Competitive" set to Open under the new rule; 6
+general organizer emails switched to public.
+
 
 **Migrations 001–039 all run** (039 payouts and prizes, run 10 Dec).
 **040 (age divisions) run 10 Dec** (18 brackets moved, 0 age sub-formats left); next free number 041
@@ -484,7 +504,7 @@ deadlines), Waupaca 8 (from the 2026 pattern, fees blank). Entry scripts:
 Williamson 3); every event on events-to-enter.md is now in. `enter-plan.mjs`
 saves leagues, mixed-weekday seasons (`mixed_days`) and price tiers.
 **132 drafts** from 8–9 Dec await Tom (148 drafts in the table in all), incl. AZ Region Dec 13, A Very Merry Chucktown Dec 12–13, Phoenix Snowbird Masters Feb 20–21 (Hyden Dec 12 and Springfield both close Fri
-Dec 11). Tom's rules: Recreational → B, Intermediate → A; running events
+Dec 11). Tom's rules (superseded 10 Dec, see Conventions): Recreational → B, Intermediate → A; running events
 are entered too (organizer history). UI round from Tom's feedback: event
 cards (white text, organizer bottom right, no price divider, league on two
 lines), organizer notes as a list (`note-lines.ts`), fee box

@@ -1512,6 +1512,18 @@ not skill, picked from the "Age divisions" dropdown in the bracket builder
 **Entry fee schedule** — the early-bird / regular price steps of an event
 (was "Price schedule").
 
+**Digital footprint** — an organizer's website, Facebook, Instagram,
+TikTok and (when shown) email, in the "Find them" panel on their public
+page. Replaced the Venues list, 10 Dec.
+
+**Show this email on their public page** — the tick box beside Email on
+an organizer's staff profile (041). Rule: general addresses (info@,
+questions@, a club Gmail) are shown; addresses with a person's name are not.
+
+**Registration opens announcement** — an idea (not built): a listing that
+promotes an event before its registration opens, so organizers can drive
+day-one sign-ups. Business plan §4, revenue idea 5.
+
 ---
 
 *Ask any time a word isn't here and I'll add it.*

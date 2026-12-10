@@ -56,7 +56,8 @@ and the Women's Winter 2027 league), Spooky Nook Winter Coed League.
 > Mar 7, 2027; Sundays skip Feb 14) and **6 monthly tournaments** at AVC
 > (Jan 8, Feb 5, Mar 5, Apr 9, May 7, Jun 11). The Dec 4 tournament had
 > passed. Fee = team total; deposit and individual price in notes.
-> Divisions (Tom, 9 Dec): Recreational → B, Intermediate → A,
+> Divisions (Tom, 10 Dec — current rule): Competitive / Power → Open; Intermediate or High intermediate → A; Low intermediate → BB; Recreational → B.
+> Divisions (Tom, 9 Dec, superseded): Recreational → B, Intermediate → A,
 > Competitive → AA. Playoffs ticked where the listing states a post-season. 12 new
 > venues; Fishers Community Center is pinned to the city (ZIP not
 > confirmed) and The Ark has no street number published. Plan:
