@@ -552,7 +552,7 @@ its date is moved, with a "moved from" note, rather than left stale.
 | T15 | Run migration 039 (payouts and prizes) in the Supabase SQL Editor | T | ✅ Done 10 Dec |
 | T16 | Run migration 040 (age divisions) | T | ✅ Done 10 Dec |
 | T17 | Run migration 041 (public footprint: staff email toggle, TikTok for claimed organizers) | T | ✅ Done 10 Dec |
-| T18 | Run migration 042 (CRM: touch points, next actions, summary) | T | Open |
+| T18 | Run migration 042 (CRM: touch points, next actions, summary) | T | ✅ Done 11 Dec |
 | T13 | Waupaca has two organizer records ("Waupaca Boatride", "Waupaca Boatride Volleyball Tournament"): merge? | T | Open |
 
 ### For the lawyer, when engaged

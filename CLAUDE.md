@@ -442,8 +442,8 @@ assurance check** — standing instruction, 15 Nov 2026.
 ## State, as of 11 Dec 2026 (in progress — CRM pipeline)
 
 **Pipeline tab rebuilt as a CRM** (Tom, 11 Dec: "like Salesforce,
-HubSpot, Pipedrive"). Migration **042 written, Tom to run** (next free
-043): `organizer_activities` (each touch point its own row, date + time,
+HubSpot, Pipedrive"). Migration **042 run 11 Dec** (next free
+043; triggers tested in a rolled-back transaction, Claude draft tested): `organizer_activities` (each touch point its own row, date + time,
 kind, outcome, contact), `organizer_tasks` (next actions with due date/
 time, Google Calendar link, done not deleted; a trigger mirrors the
 earliest open one onto `organizer_private.next_action`), and

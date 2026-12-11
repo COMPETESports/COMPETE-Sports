@@ -125,7 +125,7 @@ export function summaryPrompt(input: {
     `Pipeline stage: ${input.stage}${input.confidence ? ` · confidence ${input.confidence} of 5` : ''}`,
     input.background ? `Background notes:\n${input.background}` : null,
     `Touch points, oldest first:\n${lines.length ? lines.join('\n') : '(none logged yet)'}`,
-    input.openTasks.length ? `Open next actions:\n${input.openTasks.map((t) => `- ${t.title}${t.due_on ? ` (due ${t.due_on})` : ''}`).join('\n')}` : null,
+    input.openTasks.length ? `Open next actions:\n${input.openTasks.map((t) => `- ${t.title}${t.due_on ? ` (due ${dueLabel(t).text})` : ''}`).join('\n')}` : null,
     `Write a short summary (at most 120 words) in plain sentences, under these four headings, each on its own line followed by one or two sentences:
 Where we stand:
 Interest in listing events on COMPETE:
