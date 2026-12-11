@@ -12,6 +12,8 @@ import { MoveEvents } from '@/components/admin/MoveEvents';
 import { venuesForOrganizer } from '@/lib/organizer-venue-options';
 import { getOrganizerAccess } from '@/lib/organizer-pages';
 import { OrganizerAccess } from '@/components/admin/OrganizerAccess';
+import { loadCrm } from '@/lib/crm-activity';
+import { CrmSide, CrmTimeline } from '@/components/admin/CrmPanel';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Organizer', robots: { index: false, follow: false } };
@@ -45,6 +47,7 @@ export default async function OrganizerPage({
     organizerCategories(),
     getOrganizerAccess(id),
   ]);
+  const crm = await loadCrm(id);
 
   // organizerProfile already proved this organizer exists and the caller
   // is signed in, so this is belt and braces -- but it narrows `full` for
@@ -210,6 +213,15 @@ export default async function OrganizerPage({
         historySlot={historySlot}
         infoSlot={access && o.slug ? <OrganizerAccess organizerId={o.id} slug={o.slug} access={access} /> : null}
         initial={initial}
+        crmMain={crm.ready ? (
+          <CrmTimeline organizerId={o.id} activities={crm.activities}
+            contacts={full.contacts.map((c) => ({ id: c.id, name: c.name, is_primary: c.is_primary }))} />
+        ) : undefined}
+        crmSide={crm.ready ? (
+          <CrmSide organizerId={o.id} organizerName={o.name} phone={str(full.row.phone) || null}
+            tasks={crm.tasks} summary={crm.summary} summaryAt={crm.summary_at}
+            summarySource={crm.summary_source} activityCount={crm.activities.length} />
+        ) : undefined}
       />
 
       <DeleteOrganizer id={o.id} name={o.name} events={total} />

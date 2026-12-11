@@ -1016,13 +1016,26 @@ export async function saveOrganizerProfile(
       instagram = excluded.instagram, facebook = excluded.facebook,
       tiktok = excluded.tiktok, social = excluded.social,
       status = excluded.status, status_note = excluded.status_note,
-      next_action = excluded.next_action, next_action_on = excluded.next_action_on,
+      -- After 042 the next action belongs to organizer_tasks (a trigger
+      -- mirrors the earliest open one here), so the form must not overwrite it.
+      next_action = case when to_regclass('public.organizer_tasks') is null
+                         then excluded.next_action else organizer_private.next_action end,
+      next_action_on = case when to_regclass('public.organizer_tasks') is null
+                            then excluded.next_action_on else organizer_private.next_action_on end,
       notes = excluded.notes,
       confidence_score = excluded.confidence_score,
       -- Saving the profile by hand IS the verification. Same rule the
       -- CRM form already used.
       verified_at = now(),
-      updated_at = now()`;
+      updated_at = now()
+    returning (xmax = 0) as inserted`
+    .then(async ([r]) => {
+      // A brand-new organization's next action becomes its first task (042).
+      if (r?.inserted && orNull(f.next_action)) {
+        await sql`insert into organizer_tasks (organizer_id, title, due_on)
+                  values (${id}, ${orNull(f.next_action)!.slice(0, 200)}, ${due})`.catch(() => undefined);
+      }
+    });
 
   // 041: separate, so a save before the migration still goes through.
   await sql`update organizer_private set show_email_public = ${showEmailPublic} where organizer_id = ${id}`

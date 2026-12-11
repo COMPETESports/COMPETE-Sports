@@ -456,6 +456,8 @@ Dated, newest last. A later line can supersede an earlier one; both stay.
 | 10 Dec 2026 | Long organizer schedules: next 3 events as cards, then month by month (collapsed, first month open) as one-line rows; gender chips when an organizer runs several. Month, not season. Footer: COMPETE SPORTS, "Discover your next competition" | Tom |
 | 10 Dec 2026 | Public organizer page shows their **digital footprint** (website, Facebook, Instagram, TikTok, email) instead of venues. Socials are public by nature and show from staff research; an email shows only when staff or the organizer choose to (041) | Tom |
 | 10 Dec 2026 | Revenue idea recorded: **"Registration opens" announcements** — a future-event listing and section that promotes an event before registration opens (e.g. Pottstown Rumble). §4 item 5; not built, no price | Tom |
+| 11 Dec 2026 | Organizer pipeline becomes a real CRM (Salesforce/HubSpot/Pipedrive pattern): each touch point saved on its own with date and time, next actions with calendar links, a Claude-drafted summary of interest in listing and partnering (042) | Tom |
+| 11 Dec 2026 | EIN: online, fax and phone all failed; SS-4 goes by mail. Business bank account waits on it (moved to 18 Jan) | Tom |
 | 8 Dec 2026 | Drafts are approved only after Tom's own review and feedback (not approved on 8 Dec) | Tom |
 
 ---
@@ -550,6 +552,7 @@ its date is moved, with a "moved from" note, rather than left stale.
 | T15 | Run migration 039 (payouts and prizes) in the Supabase SQL Editor | T | ✅ Done 10 Dec |
 | T16 | Run migration 040 (age divisions) | T | ✅ Done 10 Dec |
 | T17 | Run migration 041 (public footprint: staff email toggle, TikTok for claimed organizers) | T | ✅ Done 10 Dec |
+| T18 | Run migration 042 (CRM: touch points, next actions, summary) | T | Open |
 | T13 | Waupaca has two organizer records ("Waupaca Boatride", "Waupaca Boatride Volleyball Tournament"): merge? | T | Open |
 
 ### For the lawyer, when engaged

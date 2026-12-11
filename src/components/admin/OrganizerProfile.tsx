@@ -68,7 +68,11 @@ type TabId = 'info' | 'contacts' | 'pipeline' | 'venues' | 'history';
 export function OrganizerProfile({
   id, initial, contacts, sports, surfaces, offeringsNote,
   venueAddresses, venuesSlot, historySlot, eventCount, categories = [], infoSlot,
+  crmMain, crmSide,
 }: {
+  /** 042: the touch-point timeline (left) and summary + next actions (right) on Pipeline. */
+  crmMain?: React.ReactNode;
+  crmSide?: React.ReactNode;
   /** Shown at the top of Organization Information: who runs the page and who claimed it. */
   infoSlot?: React.ReactNode;
   /** Types already in use, most common first, for the Type picker. */
@@ -130,7 +134,7 @@ export function OrganizerProfile({
         </section>
       )}
 
-      {tab === 'pipeline' && <PipelinePanel id={id} form={form} setForm={setForm} />}
+      {tab === 'pipeline' && <PipelinePanel id={id} form={form} setForm={setForm} crmMain={crmMain} crmSide={crmSide} />}
 
       {tab === 'venues' && <div>{venuesSlot}</div>}
       {tab === 'history' && <div>{historySlot}</div>}
@@ -397,16 +401,61 @@ export function InfoPanel({
  * because its event links back to the profile.
  */
 export function PipelinePanel({
-  id, form, setForm,
+  id, form, setForm, crmMain, crmSide,
 }: {
   id: string | null;
   form: OrganizerProfileForm;
   setForm: SetForm;
+  crmMain?: React.ReactNode;
+  crmSide?: React.ReactNode;
 }) {
   const set = <K extends keyof OrganizerProfileForm>(k: K, v: OrganizerProfileForm[K]) =>
     setForm((p) => ({ ...p, [k]: v }));
+
+  // 042 (Tom, 11 Dec 2026): the CRM layout. Stage across the top like
+  // Pipedrive; touch points on the left, each saved on its own; summary,
+  // next actions and the deal details on the right.
+  if (crmMain && crmSide) {
+    return (
+      <div className="mt-5 grid gap-5">
+        <StageBar value={form.status} on={(x) => set('status', x)} />
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+          <div className="min-w-0">{crmMain}</div>
+          <div className="grid min-w-0 content-start gap-5">
+            {crmSide}
+            <section className="panel grid gap-4 p-5">
+              <h2 className="t-head text-base">Details</h2>
+              <Pick label="Confidence" v={form.confidence_score}
+                on={(x) => set('confidence_score', x)}
+                options={[['', 'Not judged yet'], ...CONFIDENCE]}
+                hint="Whether it is going anywhere — separate from the stage" />
+              <Field label="Why" v={form.status_note} on={(x) => set('status_note', x)}
+                hint="Especially for “not a fit”, so the same dead end is not walked twice" />
+              <label className="grid gap-1">
+                <span className="t-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[color:var(--faint)]">
+                  Background notes
+                </span>
+                <textarea rows={5} value={form.notes}
+                  onChange={(e) => set('notes', e.target.value)} className="field-area" />
+                <span className="text-[11px] text-[color:var(--faint)]">
+                  Standing facts about them. Conversations go in a touch point.
+                </span>
+              </label>
+              <p className="text-[11px] text-[color:var(--faint)]">Stage, confidence, why and notes save with the Save bar.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <section className="panel mt-5 p-5">
+      {id && (
+        <p className="tone-warn mb-4 rounded-lg p-3 text-xs">
+          Touch points, next actions and the summary appear here once migration 042 has run.
+        </p>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <Pick label="Status" v={form.status} on={(x) => set('status', x)}
           options={ORGANIZER_STATUSES.map((s) => [s, ORGANIZER_STATUS_LABEL[s]])}
@@ -441,6 +490,42 @@ export function PipelinePanel({
           onChange={(e) => set('notes', e.target.value)} className="field-area" />
       </label>
     </section>
+  );
+}
+
+/** The pipeline stages as one bar, the current one lit; click to move. */
+function StageBar({ value, on }: { value: string; on: (v: string) => void }) {
+  const live = ORGANIZER_STATUSES.filter((s) => s !== 'not_a_fit');
+  const at = live.indexOf(value as (typeof live)[number]);
+  return (
+    <div className="panel p-3">
+      <div className="flex flex-wrap items-stretch gap-1" role="radiogroup" aria-label="Pipeline stage">
+        {live.map((s, i) => {
+          const reached = at >= 0 && i <= at;
+          return (
+            <button key={s} type="button" role="radio" aria-checked={value === s} onClick={() => on(s)}
+              title={ORGANIZER_STATUS_HINT[s]}
+              className="t-head min-w-[7rem] flex-1 px-3 py-2 text-center text-xs"
+              style={{
+                clipPath: 'polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%)',
+                background: reached ? 'var(--surf-pale)' : 'var(--raised, #1f1830)',
+                color: value === s ? 'var(--ink)' : reached ? 'var(--surf-ink)' : 'var(--faint)',
+                fontWeight: value === s ? 700 : 500,
+              }}>
+              {ORGANIZER_STATUS_LABEL[s]}
+            </button>
+          );
+        })}
+        <button type="button" role="radio" aria-checked={value === 'not_a_fit'} onClick={() => on('not_a_fit')}
+          className="t-head rounded-full border px-3 py-2 text-xs"
+          style={value === 'not_a_fit'
+            ? { borderColor: 'var(--coral-ink)', color: 'var(--coral-ink)' }
+            : { borderColor: 'var(--line)', color: 'var(--faint)' }}>
+          Not a fit
+        </button>
+      </div>
+      <p className="mt-2 px-1 text-[11px] text-[color:var(--faint)]">{ORGANIZER_STATUS_HINT[value]}</p>
+    </div>
   );
 }
 

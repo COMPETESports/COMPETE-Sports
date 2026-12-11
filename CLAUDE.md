@@ -259,7 +259,9 @@ src/lib/
   organizer-venue-options.ts  which venues to offer once an organizer is picked
   read-flyer.ts        the vision model that reads an event flyer
   crm.ts               RETIRED 9 Nov — reads work, all writes refuse
-supabase/           001 → 041, run in order. 016 is DELETED, not missing —
+  crm-activity.ts      Pipeline CRM (042): touch points, next actions, Claude-drafted summary
+  crm-format.ts        its pure helpers (Central times, task calendar link, summary prompt)
+supabase/           001 → 042, run in order. 016 is DELETED, not missing —
                     020 superseded it; the gap in the numbering is deliberate.
 docs/claude/        the long-form project docs (moved from claude.ai, 1 Dec)
 docs/project-files/ the SOW PDF
@@ -436,6 +438,21 @@ assurance check** — standing instruction, 15 Nov 2026.
    21 Nov — not all-day), titled "End of day · <date> — <theme>",
    free, no notifications: what was done, tomorrow's tasks (Tom's and the
    next session's), and the build-progress link.
+
+## State, as of 11 Dec 2026 (in progress — CRM pipeline)
+
+**Pipeline tab rebuilt as a CRM** (Tom, 11 Dec: "like Salesforce,
+HubSpot, Pipedrive"). Migration **042 written, Tom to run** (next free
+043): `organizer_activities` (each touch point its own row, date + time,
+kind, outcome, contact), `organizer_tasks` (next actions with due date/
+time, Google Calendar link, done not deleted; a trigger mirrors the
+earliest open one onto `organizer_private.next_action`), and
+`organizer_private.summary` (Claude drafts it from the touch points on
+request; editable). Stage bar across the top. The old Notes box is now
+"Background notes". `CrmPanel.tsx`; profile Save no longer writes
+next_action once 042 exists. Before 042 runs the tab looks as before. EIN:
+fax rejected; SS-4 going by mail (Tom, 11 Dec); Together CU moved to
+18 Jan. 101 unit tests.
 
 ## State, as of 10 Dec 2026 (end of session — payouts, ages, organizer pages, map fill)
 

@@ -1524,6 +1524,21 @@ questions@, a club Gmail) are shown; addresses with a person's name are not.
 promotes an event before its registration opens, so organizers can drive
 day-one sign-ups. Business plan §4, revenue idea 5.
 
+**Touch point** — one contact with an organizer (call, email, text, video
+call, in person, social DM) or a note, saved on its own with the date and
+time it happened. Listed newest first under Activity on the Pipeline tab (042).
+
+**Next action** — a follow-up task for an organizer with a due date and
+optional time, and an "Add to Google Calendar" link. Ticked done, not
+deleted. The earliest open one is what the Organizers list sorts by.
+
+**Summary (pipeline)** — a short paragraph on where we stand with an
+organizer: interest in listing, in partnering, and the next step. Claude
+drafts it from the touch points when asked; staff can edit it.
+
+**Stage bar** — the pipeline stages (Prospect → Contacted → In
+conversation → Partner, or Not a fit) across the top of the Pipeline tab.
+
 ---
 
 *Ask any time a word isn't here and I'll add it.*
