@@ -40,11 +40,11 @@ Nothing is charged at launch, and pricing is held until after launch and tractio
 payments. It links out to whatever the organizer already uses. That is a
 sequencing choice, not a permanent limit (§6).
 
-**Where it stands (live site, read 10 Dec 2026, 4:02 PM Central):**
+**Where it stands (live site, read 11 Dec 2026, 10:30 PM Central):**
 
 | | |
 |---|---|
-| Upcoming events listed | **138**, in 17 states (63 more waiting as drafts) |
+| Upcoming events listed | **138**, in 17 states (drafts waiting, 3 of them for Sat 12 Dec) |
 | Events in 2027 | **107** |
 | Events, all seasons (incl. 2022–24 archive) | 693 |
 | Organizations in the CRM | 1,591 (111 with a listed event) |
@@ -592,3 +592,4 @@ account (§E). Also: highlights (user video) before that feature is built.
 | 8 Dec 2026 | End of session: T11 closed; Waupaca entered (8 drafts), T12 widened to 89, T13 added; edit-page hang fixed (pool 20) |
 | 10 Dec 2026 | Competitor note added (SpikePunk, `docs/claude/competitors.md`); T14 added. Payouts/prizes split (039 written, not yet run), bulk status change, card and price-schedule fixes |
 | 10 Dec 2026 | 039, 040, 041 run. Age divisions, payouts Total pot, organizer schedules by month, digital footprint on organizer pages. Map fill: +8 drafts (CO, VA, IA, UT new). Rules: organizer skill words → divisions; general emails shown publicly. Revenue idea 5 ("Registration opens"). §1 numbers re-read |
+| 11 Dec 2026 | Pipeline CRM built and 042 run (T18 closed); EIN by mail, bank to 18 Jan; §1 numbers re-read; Fri 11 tasks moved to Sat 12 / Mon 14 |

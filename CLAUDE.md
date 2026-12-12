@@ -439,7 +439,21 @@ assurance check** — standing instruction, 15 Nov 2026.
    free, no notifications: what was done, tomorrow's tasks (Tom's and the
    next session's), and the build-progress link.
 
-## State, as of 11 Dec 2026 (in progress — CRM pipeline)
+## State, as of 11 Dec 2026 (end of session — Pipeline CRM)
+
+**Live 11 Dec 10:30 PM Central (/api/stats):** 138 upcoming in 17 states,
+107 in 2027, 693 all seasons, 1,591 orgs (111 listed), 221 venues (72
+exact pins). Last commit 9834a8d. **Three weekend drafts still NOT
+approved** (AVPA King & Queen, A Very Merry Chucktown, 6 Pack Santa's
+Sixes, all Sat 12 Dec) — raise first next session. Tom left before
+confirming today's dated tasks; all moved to Sat 12 / Mon 14 with
+"moved from Fri 11 Dec" (calendar and progress page). Ask which got done.
+Tom hasn't yet seen the CRM signed in: calendar task Sat 8:30 AM (log
+SSOVA's Dec 9 text, draft the summary, delete Angry Dragon's old TEST
+touch point). Possible follow-up: a Pipedrive-style board across all
+organizers.
+
+### Built 11 Dec
 
 **Pipeline tab rebuilt as a CRM** (Tom, 11 Dec: "like Salesforce,
 HubSpot, Pipedrive"). Migration **042 run 11 Dec** (next free
